@@ -303,20 +303,6 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <link rel="dns-prefetch" href="https://drive.google.com" />
         <link rel="preconnect" href="https://lh3.googleusercontent.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
-        
-        {/* Google tag (gtag.js) */}
-        <Script 
-          src="https://www.googletagmanager.com/gtag/js?id=G-ZWRWC5Z63W" 
-          strategy="lazyOnload" 
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-ZWRWC5Z63W');
-          `}
-        </Script>
       </head>
       <body suppressHydrationWarning className="bg-white text-black min-h-screen flex flex-col">
         <CartProvider>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { RefreshCw, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
 
 const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
 const cleanBaseUrl = baseUrl.replace(/\/$/, '');
@@ -22,19 +23,51 @@ export const metadata: Metadata = {
     title: 'Refund Policy | Australian Prop Money',
     description: 'Read our refund and return policy for prop money au and prop australian money purchases.',
   },
-
 };
 
-
-
 export default function RefundPolicyPage() {
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'name': 'Home',
+        'item': cleanBaseUrl
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'name': 'Refund Policy',
+        'item': `${cleanBaseUrl}/refund-policy`
+      }
+    ]
+  };
+
+  const webpageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Australian Prop Money Refund Policy',
+    'description': 'Full terms and conditions for returning unopened replica currency stacks and exchange terms.',
+    'url': `${cleanBaseUrl}/refund-policy`,
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Australian Prop Money',
+      'url': cleanBaseUrl
+    }
+  };
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 animate-fade-in" id="refund-policy-page">
-      
-      <div className="space-y-4 text-center max-w-2xl mx-auto border-b pb-6">
-        <h1 className="font-serif font-bold text-3xl text-black">Refund & Return Policy</h1>
-        <p className="text-xs text-gray-400 uppercase tracking-widest font-mono">Australian Prop Money Quality Assurance</p>
-      </div>
+    <>
+      <JsonLd schema={breadcrumbSchema} />
+      <JsonLd schema={webpageSchema} />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 animate-fade-in" id="refund-policy-page">
+        
+        <div className="space-y-4 text-center max-w-2xl mx-auto border-b pb-6">
+          <h1 className="font-serif font-bold text-3xl text-black">Refund & Return Policy</h1>
+          <p className="text-xs text-gray-400 uppercase tracking-widest font-mono">Australian Prop Money Quality Assurance</p>
+        </div>
 
       <div className="space-y-8 text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl mx-auto">
         
@@ -90,7 +123,7 @@ export default function RefundPolicyPage() {
         </div>
 
       </div>
-
     </div>
+  </>
   );
 }

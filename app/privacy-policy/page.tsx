@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, EyeOff, Lock, Landmark } from 'lucide-react';
 import { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
 
 const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
 const cleanBaseUrl = baseUrl.replace(/\/$/, '');
@@ -22,19 +23,51 @@ export const metadata: Metadata = {
     title: 'Privacy Policy | Australian Prop Money',
     description: 'Our commitment to your privacy when purchasing australian prop money and au prop money.',
   },
-
 };
 
-
-
 export default function PrivacyPolicyPage() {
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'name': 'Home',
+        'item': cleanBaseUrl
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'name': 'Privacy Policy',
+        'item': `${cleanBaseUrl}/privacy-policy`
+      }
+    ]
+  };
+
+  const webpageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Australian Prop Money Privacy Policy',
+    'description': 'Information confidentiality standards and data protection protocols under the Privacy Act 1988 (Cth).',
+    'url': `${cleanBaseUrl}/privacy-policy`,
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Australian Prop Money',
+      'url': cleanBaseUrl
+    }
+  };
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 animate-fade-in" id="privacy-policy-page">
-      
-      <div className="space-y-4 text-center max-w-2xl mx-auto border-b pb-6">
-        <h1 className="font-serif font-bold text-3xl text-black">Privacy Policy</h1>
-        <p className="text-xs text-gray-400 uppercase tracking-widest font-mono">Australian Prop Money Confidentiality Charter</p>
-      </div>
+    <>
+      <JsonLd schema={breadcrumbSchema} />
+      <JsonLd schema={webpageSchema} />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 animate-fade-in" id="privacy-policy-page">
+        
+        <div className="space-y-4 text-center max-w-2xl mx-auto border-b pb-6">
+          <h1 className="font-serif font-bold text-3xl text-black">Privacy Policy</h1>
+          <p className="text-xs text-gray-400 uppercase tracking-widest font-mono">Australian Prop Money Confidentiality Charter</p>
+        </div>
 
       <div className="space-y-8 text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl mx-auto">
         
@@ -96,7 +129,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
       </div>
-
     </div>
+  </>
   );
 }

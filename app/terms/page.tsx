@@ -1,6 +1,7 @@
 import React from 'react';
 import { Scale, AlertTriangle, ShieldCheck, HelpCircle } from 'lucide-react';
 import { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
 
 const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
 const cleanBaseUrl = baseUrl.replace(/\/$/, '');
@@ -22,19 +23,51 @@ export const metadata: Metadata = {
     title: 'Terms of Service | Australian Prop Money',
     description: 'Terms of service and legal guidelines for purchasing and using our fake australian money prop products.',
   },
-
 };
 
-
-
 export default function TermsPage() {
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'name': 'Home',
+        'item': cleanBaseUrl
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'name': 'Terms of Service',
+        'item': `${cleanBaseUrl}/terms`
+      }
+    ]
+  };
+
+  const webpageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Australian Prop Money Terms of Service',
+    'description': 'Compliance terms, Crimes (Currency) Act 1981 disclaimers, and purchasing agreements for theatrical replica banknotes.',
+    'url': `${cleanBaseUrl}/terms`,
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Australian Prop Money',
+      'url': cleanBaseUrl
+    }
+  };
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 animate-fade-in" id="terms-page">
-      
-      <div className="space-y-4 text-center max-w-2xl mx-auto border-b pb-6">
-        <h1 className="font-serif font-bold text-3xl text-black">Terms of Use & Compliance Agreement</h1>
-        <p className="text-xs text-gray-400 uppercase tracking-widest font-mono">Australian Prop Money Federal Guidelines</p>
-      </div>
+    <>
+      <JsonLd schema={breadcrumbSchema} />
+      <JsonLd schema={webpageSchema} />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 animate-fade-in" id="terms-page">
+        
+        <div className="space-y-4 text-center max-w-2xl mx-auto border-b pb-6">
+          <h1 className="font-serif font-bold text-3xl text-black">Terms of Use & Compliance Agreement</h1>
+          <p className="text-xs text-gray-400 uppercase tracking-widest font-mono">Australian Prop Money Federal Guidelines</p>
+        </div>
 
       <div className="space-y-8 text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl mx-auto">
         
@@ -110,7 +143,7 @@ export default function TermsPage() {
         </div>
 
       </div>
-
     </div>
+  </>
   );
 }

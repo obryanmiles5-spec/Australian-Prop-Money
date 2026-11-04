@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Australian Prop Money | #1 Fake Australian Money Prop Notes & AU Prop Stacks',
     description: 'Buy premium Australian prop money, fake australian money prop notes, and prop bundles for film, TV, music videos, and photography. Non-glare matte paper conforming to RBA guidelines.',
-    url: `${cleanBaseUrl}/`,
+    url: cleanBaseUrl,
     type: 'website',
     images: [
       {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Truck, ShieldCheck, Mail, Landmark } from 'lucide-react';
 import { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
 
 const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
 const cleanBaseUrl = baseUrl.replace(/\/$/, '');
@@ -22,19 +23,51 @@ export const metadata: Metadata = {
     title: 'Shipping Policy | Australian Prop Money',
     description: 'Fast, discreet shipping for your australian prop money orders. Learn about our dispatch times and delivery options across Australia.',
   },
-
 };
 
-
-
 export default function ShippingPolicyPage() {
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'name': 'Home',
+        'item': cleanBaseUrl
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'name': 'Shipping Policy',
+        'item': `${cleanBaseUrl}/shipping-policy`
+      }
+    ]
+  };
+
+  const webpageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': 'Australian Prop Money Shipping Policy',
+    'description': 'Nationwide tracked dispatch standards and anonymous shipping details for replica film banknotes across Australia.',
+    'url': `${cleanBaseUrl}/shipping-policy`,
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Australian Prop Money',
+      'url': cleanBaseUrl
+    }
+  };
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 animate-fade-in" id="shipping-policy-page">
-      
-      <div className="space-y-4 text-center max-w-2xl mx-auto border-b pb-6">
-        <h1 className="font-serif font-bold text-3xl text-black">Shipping & Delivery Policy</h1>
-        <p className="text-xs text-gray-400 uppercase tracking-widest font-mono">Australian Prop Money Fulfillment Services</p>
-      </div>
+    <>
+      <JsonLd schema={breadcrumbSchema} />
+      <JsonLd schema={webpageSchema} />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 animate-fade-in" id="shipping-policy-page">
+        
+        <div className="space-y-4 text-center max-w-2xl mx-auto border-b pb-6">
+          <h1 className="font-serif font-bold text-3xl text-black">Shipping & Delivery Policy</h1>
+          <p className="text-xs text-gray-400 uppercase tracking-widest font-mono">Australian Prop Money Fulfillment Services</p>
+        </div>
 
       <div className="space-y-8 text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl mx-auto">
         
@@ -99,7 +132,7 @@ export default function ShippingPolicyPage() {
         </div>
 
       </div>
-
     </div>
+  </>
   );
 }
