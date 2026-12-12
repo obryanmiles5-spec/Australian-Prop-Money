@@ -322,23 +322,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     };
 
     try {
-      // 1. Dispatch order notification immediately via Resend API route
-      fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          orderId,
-          customerName: `${shippingInfo.firstName} ${shippingInfo.lastName}`,
-          customerEmail: shippingInfo.email,
-          totalAmount: total.toFixed(2),
-          shippingMethod,
-          shippingCost,
-          items: cart,
-          paymentMethod
-        })
-      }).catch(err => console.warn('Resend notification ping error:', err));
-
-      // 2. Dispatch full requisition email via send-email
+      // Dispatch consolidated order notification & confirmation through Zoho SMTP
       const res = await fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
