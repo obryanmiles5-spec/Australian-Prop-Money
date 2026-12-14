@@ -122,7 +122,7 @@ export default function HomePage() {
               title: 'Prop Money Australia',
               cta: 'Shop Prop Money Australia',
               icon: Sparkles,
-              image: 'https://lh3.googleusercontent.com/d/18Lkpjp0VSgrZ2CHuB0Yo_gK-1pHbP-hU=w1000',
+              image: '/images/hero-aus-prop-money.png',
               label: 'AUD Series'
             },
             {
@@ -130,7 +130,7 @@ export default function HomePage() {
               title: 'Prop Money Euro',
               cta: 'Browse Prop Money Euro',
               icon: Globe,
-              image: 'https://lh3.googleusercontent.com/d/1Ul3p4gB5lgf9blLh-oum3bm3VjFj1EL0=w1000',
+              image: '/images/hero-euro-prop-money.jpg',
               label: '€20 Euro Series'
             },
             {
@@ -148,7 +148,6 @@ export default function HomePage() {
                 key={cat.id}
                 id={`category-card-${cat.id}`}
                 className="h-full group flex flex-col rounded-lg overflow-hidden border border-gray-200/80 bg-white shadow-2xs hover:shadow-md hover:border-gold transition-all duration-300"
-                style={{ contentVisibility: 'auto' }}
               >
                 {/* WooCommerce Standard 1:1 Square Category Image */}
                 <Link
@@ -217,7 +216,7 @@ export default function HomePage() {
           {/* Visual Showcase (Image visible & full content show) */}
           <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[400px] lg:min-h-[480px] bg-zinc-900 flex items-center justify-center overflow-hidden">
             <Image
-              src="https://lh3.googleusercontent.com/d/1bb0IoCmrqAesCg3xCOnoT42Ake-o7cnQ"
+              src="/images/studio-cinematic-showcase.jpg"
               alt="A Grade Standards for Cinematic Production"
               fill
               loading="lazy"
@@ -321,7 +320,7 @@ export default function HomePage() {
             {/* Full Image Display (Uncropped, Full Contents Visible) */}
             <div className="relative w-full bg-[#0d0d0d] p-3 sm:p-6 flex items-center justify-center">
               <Image
-                src="https://lh3.googleusercontent.com/d/1M7oRix6yupBUKnWiiL7f91JJBSHV0p2Z"
+                src="/images/real-vs-prop-comparison.jpg"
                 alt="Real AU Bank Notes and Prop Notes - Full Visual Comparison"
                 width={1600}
                 height={900}

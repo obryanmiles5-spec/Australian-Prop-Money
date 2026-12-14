@@ -36,7 +36,7 @@ export default function VideosPage() {
     fps: '60 FPS',
     lens: 'ARRI Master Macro 100mm f/2.0',
     videoUrl: 'https://drive.google.com/file/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG/preview',
-    thumbnailUrl: 'https://lh3.googleusercontent.com/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG',
+    thumbnailUrl: '/images/video-4k-review-thumb.jpg',
     description: 'High-definition 4K camera testing and hands-on review of our high-grade Australian replica polymer bills ($20, $50, and $100 notes). Demonstrates non-glare matte finish, authentic thickness, realistic hand-feel, and anti-reflective coating under intense studio lighting rigs.'
   };
 

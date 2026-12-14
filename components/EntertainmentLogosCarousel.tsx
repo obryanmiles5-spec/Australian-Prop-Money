@@ -304,7 +304,7 @@ export default function EntertainmentLogosCarousel() {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0 select-none pointer-events-none">
         <Image
-          src="https://lh3.googleusercontent.com/d/1bb0IoCmrqAesCg3xCOnoT42Ake-o7cnQ"
+          src="/images/studio-cinematic-showcase.jpg"
           alt="Cinematic production backdrop"
           fill
           loading="lazy"

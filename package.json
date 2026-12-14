@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "NODE_ENV=production next build",
+    "postbuild": "node -e \"const fs=require('fs');if(fs.existsSync('.next/standalone')){if(fs.existsSync('public'))fs.cpSync('public','.next/standalone/public',{recursive:true});if(fs.existsSync('.next/static'))fs.cpSync('.next/static','.next/standalone/.next/static',{recursive:true});}\"",
     "start": "next start",
     "lint": "eslint .",
     "clean": "next clean"

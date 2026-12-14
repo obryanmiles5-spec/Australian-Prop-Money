@@ -51,7 +51,7 @@ const HERO_SLIDES: HeroSlide[] = [
         standards.
       </>
     ),
-    image: 'https://lh3.googleusercontent.com/d/18Lkpjp0VSgrZ2CHuB0Yo_gK-1pHbP-hU=w1920',
+    image: '/images/hero-aus-prop-money.png',
     imageAlt: 'Australian Prop Money Cinematic Hero Banner — Prop Money Australia',
     primaryCta: {
       label: 'Shop Collection',
@@ -83,7 +83,7 @@ const HERO_SLIDES: HeroSlide[] = [
         lighting glare while honoring European Central Bank reproduction rules.
       </>
     ),
-    image: 'https://lh3.googleusercontent.com/d/1Ul3p4gB5lgf9blLh-oum3bm3VjFj1EL0=w1920',
+    image: '/images/hero-euro-prop-money.jpg',
     imageAlt: '€20 Prop Money Euro Studio Banknote Hero Cover',
     primaryCta: {
       label: 'Browse Prop Money Euro',
@@ -116,7 +116,7 @@ const HERO_SLIDES: HeroSlide[] = [
         compliance markings.
       </>
     ),
-    image: 'https://lh3.googleusercontent.com/d/1-mNh6Bl56-pq6-GNFnZ9kUaqweH8IBUH=w1920',
+    image: '/images/hero-uk-prop-money.jpg',
     imageAlt: 'Prop Money UK Studio Banknote Hero Cover',
     primaryCta: {
       label: 'Browse Prop Money UK',

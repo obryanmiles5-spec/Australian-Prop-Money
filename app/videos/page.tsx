@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
 import ClientPage from './ClientPage';
 import JsonLd from '@/components/JsonLd';
-import { getBaseUrl } from '@/lib/seo';
+import { getBaseUrl, toAbsoluteUrl } from '@/lib/seo';
 
 const cleanBaseUrl = getBaseUrl();
+const videoThumbUrl = toAbsoluteUrl('/images/video-4k-review-thumb.jpg');
 
 export const metadata: Metadata = {
   title: '4K Prop Money Video Showcase',
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://lh3.googleusercontent.com/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG',
+        url: videoThumbUrl,
         width: 1200,
         height: 630,
         alt: 'Reviewing Prop Money Notes 20s, 50, and 100s',
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '4K Prop Money Video Showcase | Australian Prop Money',
     description: 'Watch our 4K studio camera test reviewing realistic Prop Money Australia notes ($20, $50, and $100) under studio lighting.',
-    images: ['https://lh3.googleusercontent.com/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG'],
+    images: [videoThumbUrl],
   },
 };
 
@@ -68,7 +69,7 @@ export default function Page() {
     '@type': 'VideoObject',
     'name': 'Reviewing Prop Money Notes 20s, 50, and 100s',
     'description': '4K macro camera test reviewing realistic Australian prop money notes ($20, $50, and $100 notes) under direct studio lighting.',
-    'thumbnailUrl': ['https://lh3.googleusercontent.com/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG'],
+    'thumbnailUrl': [videoThumbUrl],
     'uploadDate': '2026-07-20T10:00:00+10:00',
     'duration': 'PT4M15S',
     'embedUrl': 'https://drive.google.com/file/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG/preview',

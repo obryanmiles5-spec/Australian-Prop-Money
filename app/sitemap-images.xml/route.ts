@@ -11,27 +11,27 @@ export async function GET() {
   <url>
     <loc>${escapeXml(cleanBase)}</loc>
     <image:image>
-      <image:loc>${escapeXml('https://lh3.googleusercontent.com/d/18Lkpjp0VSgrZ2CHuB0Yo_gK-1pHbP-hU=w1920')}</image:loc>
+      <image:loc>${escapeXml(toAbsoluteUrl('/images/hero-aus-prop-money.png'))}</image:loc>
       <image:title>${escapeXml('Australian Prop Money — Flagship Prop Money Australia Hero')}</image:title>
       <image:caption>${escapeXml('Camera-ready Prop Money Australia $10–$100 AUD studio collection')}</image:caption>
     </image:image>
     <image:image>
-      <image:loc>${escapeXml('https://lh3.googleusercontent.com/d/1Ul3p4gB5lgf9blLh-oum3bm3VjFj1EL0=w1920')}</image:loc>
+      <image:loc>${escapeXml(toAbsoluteUrl('/images/hero-euro-prop-money.jpg'))}</image:loc>
       <image:title>${escapeXml('Prop Money Euro — €20 Cinema Studio Banknotes')}</image:title>
       <image:caption>${escapeXml('ECB-compliant €10–€200 Prop Money Euro printed on double-calendered matte paper')}</image:caption>
     </image:image>
     <image:image>
-      <image:loc>${escapeXml('https://lh3.googleusercontent.com/d/1-mNh6Bl56-pq6-GNFnZ9kUaqweH8IBUH=w1920')}</image:loc>
+      <image:loc>${escapeXml(toAbsoluteUrl('/images/hero-uk-prop-money.jpg'))}</image:loc>
       <image:title>${escapeXml('Prop Money UK — British Pound Sterling Studio Series')}</image:title>
       <image:caption>${escapeXml('Bank of England compliant £10–£50 Prop Money UK stacks for film and stage')}</image:caption>
     </image:image>
     <image:image>
-      <image:loc>${escapeXml('https://lh3.googleusercontent.com/d/1M7oRix6yupBUKnWiiL7f91JJBSHV0p2Z')}</image:loc>
+      <image:loc>${escapeXml(toAbsoluteUrl('/images/real-vs-prop-comparison.jpg'))}</image:loc>
       <image:title>${escapeXml('Real AU Bank Notes and Prop Notes Comparison')}</image:title>
       <image:caption>${escapeXml('Side-by-side 1:1 visual comparison of RBA-compliant matte prop notes vs genuine currency')}</image:caption>
     </image:image>
     <image:image>
-      <image:loc>${escapeXml('https://lh3.googleusercontent.com/d/1bb0IoCmrqAesCg3xCOnoT42Ake-o7cnQ')}</image:loc>
+      <image:loc>${escapeXml(toAbsoluteUrl('/images/studio-cinematic-showcase.jpg'))}</image:loc>
       <image:title>${escapeXml('A Grade Standards for Cinematic Production')}</image:title>
       <image:caption>${escapeXml('High-definition 4K camera-tested replica prop notes under studio lighting')}</image:caption>
     </image:image>
@@ -41,7 +41,7 @@ export async function GET() {
       <image:caption>${escapeXml('Camera-ready Prop Money Australia, Prop Money Euro, and Prop Money UK studio collections')}</image:caption>
     </image:image>
     <image:image>
-      <image:loc>${escapeXml('https://lh3.googleusercontent.com/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG')}</image:loc>
+      <image:loc>${escapeXml(toAbsoluteUrl('/images/video-4k-review-thumb.jpg'))}</image:loc>
       <image:title>${escapeXml('Reviewing Australian Prop Money Notes in 4K')}</image:title>
       <image:caption>${escapeXml('4K macro review of non-glare Prop Money Australia $20, $50, and $100 stacks')}</image:caption>
     </image:image>
@@ -49,7 +49,7 @@ export async function GET() {
   <url>
     <loc>${escapeXml(`${cleanBase}/videos`)}</loc>
     <image:image>
-      <image:loc>${escapeXml('https://lh3.googleusercontent.com/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG')}</image:loc>
+      <image:loc>${escapeXml(toAbsoluteUrl('/images/video-4k-review-thumb.jpg'))}</image:loc>
       <image:title>${escapeXml('4K Prop Money Video Showcase')}</image:title>
       <image:caption>${escapeXml('4K studio camera test reviewing realistic Prop Money Australia banknotes under macro lighting')}</image:caption>
     </image:image>
