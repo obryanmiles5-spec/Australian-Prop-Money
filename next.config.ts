@@ -126,6 +126,15 @@ export default function createNextConfig(phase: string): NextConfig {
       return [
         apiHeaders,
         {
+          source: '/images/:path*',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'public, max-age=31536000, immutable',
+            },
+          ],
+        },
+        {
           source: '/icon.svg',
           headers: [
             {
@@ -210,7 +219,7 @@ export default function createNextConfig(phase: string): NextConfig {
       ];
     },
     images: {
-      formats: ['image/avif', 'image/webp'],
+      formats: ['image/webp'],
       remotePatterns: [
         {
           protocol: 'https',
@@ -244,7 +253,7 @@ export default function createNextConfig(phase: string): NextConfig {
     typescript: {
       ignoreBuildErrors: false,
     },
-    output: 'standalone',
+    ...(process.env.VERCEL ? {} : { output: 'standalone' as const }),
     webpack: (config, { dev }) => {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
