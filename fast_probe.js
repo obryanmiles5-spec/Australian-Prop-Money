@@ -52,13 +52,11 @@ const paths = [
   'australianpropmoney/Products/Australian notes/buy-counterfeit-$100-aud-old.jpg',
 
   // Products - Bundel packs
-  'Products/Bundel packs/commercial-producer-bulk-reserve-(50 stacks).png',
   'Products/Bundel packs/film-producer-pack.webp',
   'Products/Bundel packs/millionaire-heist-master-crate-(100 Stacks).jpg',
   'Products/Bundel packs/photography-studio-pack.jpg',
   'Products/Bundel packs/wholesale-pack.png',
 
-  'australianpropmoney/Products/Bundel packs/commercial-producer-bulk-reserve-(50 stacks).png',
   'australianpropmoney/Products/Bundel packs/film-producer-pack.webp',
   'australianpropmoney/Products/Bundel packs/millionaire-heist-master-crate-(100 Stacks).jpg',
   'australianpropmoney/Products/Bundel packs/photography-studio-pack.jpg',

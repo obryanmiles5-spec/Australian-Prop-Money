@@ -2,26 +2,42 @@ import React from 'react';
 import { Truck, ShieldCheck, Mail, Landmark } from 'lucide-react';
 import { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
+import { getBaseUrl, getDefaultOgImage } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'Shipping Policy | Australian Prop Money',
-  description: 'Fast, discreet shipping for your australian prop money orders. Learn about our dispatch times and delivery options across Australia.',
+  title: 'Shipping & Discreet Delivery Policy',
+  description: 'Fast, discreet Australia-wide shipping from Sydney for Prop Money Australia, Euro & UK orders. Express 1–2 day and standard tracked delivery.',
+  keywords: [
+    'prop money australia',
+    'prop money euro',
+    'prop money uk',
+    'australian prop money shipping'
+  ],
   alternates: {
     canonical: `${cleanBaseUrl}/shipping-policy`,
   },
   openGraph: {
-    title: 'Shipping Policy | Australian Prop Money',
-    description: 'Fast, discreet shipping for your australian prop money orders. Learn about our dispatch times and delivery options across Australia.',
+    title: 'Shipping & Discreet Delivery Policy | Australian Prop Money',
+    description: 'Fast, discreet Australia-wide shipping from Sydney for Prop Money Australia, Prop Money Euro, and Prop Money UK studio orders.',
     url: `${cleanBaseUrl}/shipping-policy`,
     type: 'website',
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: 'Australian Prop Money Shipping & Delivery Policy',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shipping Policy | Australian Prop Money',
-    description: 'Fast, discreet shipping for your australian prop money orders. Learn about our dispatch times and delivery options across Australia.',
+    title: 'Shipping & Discreet Delivery Policy | Australian Prop Money',
+    description: 'Fast, discreet Australia-wide shipping from Sydney for Prop Money Australia, Euro, and UK orders.',
+    images: [defaultOgImage],
   },
 };
 
@@ -77,7 +93,7 @@ export default function ShippingPolicyPage() {
             1. Fast and Reliable Australia-Wide Dispatch
           </h2>
           <p>
-            All products displayed on our website are physically stocked and dispatched from our local fulfillment warehouse in Sydney, New South Wales. We never drop-ship from international locations, which eliminates customs seizures, unexpected border transit delays, or tax audits.
+            All <strong className="text-black">Prop Money Australia</strong> stock—alongside custom studio runs for <strong className="text-black">Prop Money Euro</strong> and <strong className="text-black">Prop Money UK</strong>—is fulfilled and dispatched from our local warehouse in Sydney, New South Wales. We never drop-ship from international locations, which eliminates customs seizures, unexpected border transit delays, or tax audits.
           </p>
           <ul className="space-y-2 pl-4 list-disc">
             <li><strong>• Express Postage (Australia Post / Courier):</strong> 1 to 2 business days to major capital metropolitan centers (Sydney, Melbourne, Brisbane, Adelaide, Canberra) and 2 to 3 days to regional or rural sectors.</li>

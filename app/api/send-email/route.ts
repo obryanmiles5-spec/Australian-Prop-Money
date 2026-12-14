@@ -1,18 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
   escapeHtml,
+  getSiteUrl,
   isValidEmail,
   sanitizeHeaderValue,
-  sendZohoMailBatch,
-  SITE_CANONICAL_EMAIL,
-  type ZohoMailOptions,
-} from '@/lib/zoho-mail';
+  sendMailBatch,
+  type OutgoingMailOptions,
+} from '@/lib/mailer';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+const RECIPIENT_EMAIL = 'info@australianpropmoney.org';
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const body = await req.json().catch(() => null);
     if (!body || typeof body !== 'object') {
       return NextResponse.json(
         { success: false, error: 'Invalid request payload.' },
@@ -29,30 +32,19 @@ export async function POST(req: NextRequest) {
     const rawSubject = sanitizeHeaderValue(subject || 'Website Inquiry', 160);
     const rawMessage = typeof message === 'string' ? message.slice(0, 5000) : '';
     const submissionType = sanitizeHeaderValue(type || 'contact', 40).toLowerCase();
+    const siteUrl = getSiteUrl();
 
     const safeName = escapeHtml(rawName);
     const safeEmail = escapeHtml(validReplyEmail || rawEmail || 'Not provided');
     const safePhone = escapeHtml(rawPhone);
     const safeSubject = escapeHtml(rawSubject);
     const safeMessage = escapeHtml(rawMessage);
+    const safeSiteUrl = siteUrl ? escapeHtml(siteUrl) : '';
 
-    const configuredRecipient =
-      process.env.NOTIFICATION_EMAIL ||
-      process.env.ORDER_EMAIL ||
-      process.env.CONTACT_EMAIL ||
-      SITE_CANONICAL_EMAIL;
-    const siteRecipient = isValidEmail(configuredRecipient)
-      ? configuredRecipient.trim()
-      : SITE_CANONICAL_EMAIL;
-
-    // Clean, human-readable subject & sender labels (no spam emojis or [ALL CAPS] tags
-    // that trigger Zoho Mail's silent "Notifications" tab filtering)
     let emailSubject = `Website Inquiry: ${rawSubject} - ${rawName}`;
-    let senderPrefix = `${rawName} (Website Inquiry)`;
 
     if (submissionType === 'wholesale') {
       const prodTitle = sanitizeHeaderValue(details?.productionTitle || '', 100);
-      senderPrefix = `${rawName} - Wholesale Inquiry`;
       emailSubject = prodTitle
         ? `Wholesale Quote Request: ${prodTitle} (${rawName})`
         : `Wholesale Quote Request from ${rawName}`;
@@ -65,10 +57,8 @@ export async function POST(req: NextRequest) {
         details?.total !== undefined && Number.isFinite(Number(details.total))
           ? `$${Number(details.total).toFixed(2)} AUD`
           : '';
-      senderPrefix = `New Order #${orderId}`;
       emailSubject = `New Order #${orderId}${orderTotal ? ` - ${orderTotal}` : ''} from ${rawName}`;
     } else if (submissionType === 'newsletter') {
-      senderPrefix = 'Australian Prop Money Newsletter';
       emailSubject = `New VIP Subscriber: ${validReplyEmail || rawName}`;
     }
 
@@ -115,12 +105,11 @@ export async function POST(req: NextRequest) {
           ? items
               .map((item: any) => {
                 const itemOptions: string[] = [];
-                if (item.options?.aging)
-                  itemOptions.push(`Treatment: ${escapeHtml(item.options.aging)}`);
-                if (item.options?.band) itemOptions.push(`Band: ${escapeHtml(item.options.band)}`);
-                if (item.options?.customSerial === 'Custom Specified') {
+                if (item.options?.packageName) {
                   itemOptions.push(
-                    `Serial: ${escapeHtml(item.options.serialText || 'Specified')}`
+                    `Package: ${escapeHtml(item.options.packageName)}${
+                      item.options.packageValue ? ` (${escapeHtml(item.options.packageValue)})` : ''
+                    }`
                   );
                 }
                 const optionsStr =
@@ -155,7 +144,14 @@ export async function POST(req: NextRequest) {
                 const qty = Math.max(1, Number(item.quantity) || 1);
                 const price = Number(item.priceAtTimeOfAdding ?? item.product?.price ?? 0) || 0;
                 const prodName = sanitizeHeaderValue(item.product?.name || 'Replica Note Stack', 120);
-                return `- ${qty}x ${prodName} ($${(price * qty).toFixed(2)} AUD)`;
+                const pkgLabel = item.options?.packageName
+                  ? ` [${sanitizeHeaderValue(item.options.packageName, 60)}${
+                      item.options.packageValue
+                        ? ` - ${sanitizeHeaderValue(item.options.packageValue, 60)}`
+                        : ''
+                    }]`
+                  : '';
+                return `- ${qty}x ${prodName}${pkgLabel} ($${(price * qty).toFixed(2)} AUD)`;
               })
               .join('\n')
           : '- No items specified';
@@ -262,7 +258,7 @@ export async function POST(req: NextRequest) {
             Australian Prop Money
           </h2>
           <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #888; font-family: monospace;">
-            Order &amp; Inquiry Desk • ${SITE_CANONICAL_EMAIL}
+            Order &amp; Inquiry Desk • ${RECIPIENT_EMAIL}${safeSiteUrl ? ` • ${safeSiteUrl}` : ''}
           </span>
         </div>
         
@@ -315,9 +311,8 @@ export async function POST(req: NextRequest) {
             : ''
         }
 
-        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; font-size: 12px; color: #888; text-align: center; line-height: 1.6;">
-          <p style="margin: 0 0 4px 0;">Routed to <strong>${escapeHtml(siteRecipient)}</strong></p>
-          <p style="margin: 0; font-size: 11px; color: #aaa;">Australian Prop Money • Sydney, Australia</p>
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; font-size: 11px; color: #888; text-align: center; line-height: 1.6;">
+          <p style="margin: 0; color: #999;">Australian Prop Money &bull; Sydney, Australia${safeSiteUrl ? ` &bull; ${safeSiteUrl}` : ''}</p>
         </div>
       </div>
     `;
@@ -327,30 +322,28 @@ export async function POST(req: NextRequest) {
       `From: ${rawName} (${validReplyEmail || 'No email'})`,
       `Phone: ${rawPhone}`,
       `Category: ${submissionType}`,
+      siteUrl ? `Site: ${siteUrl}` : '',
       detailsPlainText ? `\n${detailsPlainText}` : '',
       rawMessage ? `\nMessage:\n${rawMessage}` : '',
     ]
       .filter(Boolean)
       .join('\n');
 
-    const messagesToSend: ZohoMailOptions[] = [
+    const messagesToSend: OutgoingMailOptions[] = [
       {
-        to: siteRecipient,
-        replyTo: validReplyEmail ? `"${rawName.replace(/"/g, '')}" <${validReplyEmail}>` : siteRecipient,
+        to: RECIPIENT_EMAIL,
+        replyTo: validReplyEmail || undefined,
         subject: emailSubject,
         html: emailBody,
         text: plainTextBody,
-        senderLabel: senderPrefix,
-        priority: 'high',
       },
     ];
 
-    // Queue optional customer confirmation receipt over the same SMTP session
     const customerEmail = details?.shippingInfo?.email?.trim();
     if (
       submissionType === 'order' &&
       isValidEmail(customerEmail) &&
-      customerEmail.toLowerCase() !== siteRecipient.toLowerCase()
+      customerEmail.toLowerCase() !== RECIPIENT_EMAIL.toLowerCase()
     ) {
       const orderIdSafe = escapeHtml(details.orderId || '');
       const totalFormatted = Number(details.total || 0).toFixed(2);
@@ -372,10 +365,10 @@ export async function POST(req: NextRequest) {
             <p style="margin: 4px 0;"><strong>Tracking &amp; Dispatch:</strong> Express Courier tracking number will be emailed as soon as production packaging is sealed.</p>
           </div>
           <p style="font-size: 13px; color: #555; line-height: 1.6;">
-            If you have any questions or need custom scene modifications, simply reply directly to this email or contact us at <a href="mailto:${SITE_CANONICAL_EMAIL}" style="color: #d4af37; font-weight: bold;">${SITE_CANONICAL_EMAIL}</a>.
+            If you have any questions or need custom scene modifications, simply reply directly to this email or contact us at <a href="mailto:${RECIPIENT_EMAIL}" style="color: #d4af37; font-weight: bold;">${RECIPIENT_EMAIL}</a>.
           </p>
           <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #eee; font-size: 11px; color: #999; text-align: center;">
-            Australian Prop Money • Sydney, NSW Australia • Crimes (Currency) Act Compliant Replica Notes
+            Australian Prop Money • Sydney, NSW Australia${safeSiteUrl ? ` • ${safeSiteUrl}` : ''}
           </div>
         </div>
       `;
@@ -385,44 +378,38 @@ export async function POST(req: NextRequest) {
         '',
         `Thank you for ordering with Australian Prop Money! We have received your order #${details.orderId || ''} for $${totalFormatted} AUD.`,
         `Payment Method: ${String(details.paymentMethod || '').toUpperCase()}`,
-        `Reply directly to this email or contact ${SITE_CANONICAL_EMAIL} if you have any questions.`,
+        `Reply directly to this email or contact ${RECIPIENT_EMAIL} if you have any questions.`,
       ].join('\n');
 
       messagesToSend.push({
         to: customerEmail,
-        replyTo: siteRecipient,
+        replyTo: RECIPIENT_EMAIL,
         subject: `Order Confirmation #${sanitizeHeaderValue(details.orderId || '', 40)} - Australian Prop Money`,
         html: customerReceiptHtml,
         text: customerReceiptText,
-        senderLabel: 'Australian Prop Money Orders',
-        priority: 'normal',
       });
     }
 
-    const results = await sendZohoMailBatch(messagesToSend);
+    const results = await sendMailBatch(messagesToSend);
     const adminResult = results[0];
 
     if (!adminResult?.success) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Unable to dispatch email notification via Zoho Mail at this time.',
+          error: 'Unable to dispatch email notification right now. Please try again or contact us via WhatsApp.',
         },
-        { status: 502 }
+        { status: 500 }
       );
     }
 
     return NextResponse.json({
       success: true,
-      simulated: Boolean(adminResult.simulated),
-      dispatchedToZoho: !adminResult.simulated,
       messageId: adminResult.messageId,
-      message: adminResult.simulated
-        ? `Inquiry recorded for ${siteRecipient}. Configure SMTP_PASS in Vercel environment variables for live Zoho Mail delivery.`
-        : `Email delivered to ${siteRecipient} via Zoho Mail.`,
+      message: `Notification sent to ${RECIPIENT_EMAIL}.`,
     });
   } catch (error: unknown) {
-    console.error('Failed to process email dispatch:', error);
+    console.error('[API SendEmail] Failed to process email dispatch:', error);
     return NextResponse.json(
       {
         success: false,

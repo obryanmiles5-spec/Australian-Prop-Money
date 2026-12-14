@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Package, ShieldAlert, Truck, Sparkles, MessageSquare, Phone } from 'lucide-react';
+import { Package, ShieldAlert, Truck, Sparkles, Phone } from 'lucide-react';
+import { SiWhatsapp } from '@icons-pack/react-simple-icons';
 import WholesaleForm from '@/components/WholesaleForm';
 import { cleanWhatsAppNumber } from '@/lib/utils';
 
@@ -13,13 +14,13 @@ export default function WholesalePage() {
       <div className="space-y-4 text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-1.5 bg-black text-gold px-3.5 py-1.5 rounded-full text-[10px] uppercase font-mono tracking-widest font-bold border border-gold/30">
           <Sparkles className="w-3.5 h-3.5 text-gold animate-pulse" />
-          Production Bulk Accounts
+          Prop Money Australia &bull; Prop Money Euro &bull; Prop Money UK
         </div>
         <h1 className="font-serif font-bold text-3xl sm:text-4xl text-black tracking-tight">
-          Wholesale & Bulk Production Orders
+          Wholesale &amp; Bulk Production Orders
         </h1>
         <p className="text-xs sm:text-sm text-gray-500 max-w-2xl mx-auto leading-relaxed">
-          Planning high-volume scenes, banking heists, or specialized design configurations? Complete our production spec form below for industry-discounted quotes within 2 hours.
+          Planning high-volume scenes, banking heists, or international studio shoots requiring <strong className="text-black font-semibold">Prop Money Australia</strong>, <strong className="text-black font-semibold">Prop Money Euro</strong>, or <strong className="text-black font-semibold">Prop Money UK</strong>? Complete our production spec form below for industry-discounted quotes within 2 hours.
         </p>
       </div>
 
@@ -95,13 +96,13 @@ export default function WholesalePage() {
               </p>
               <div className="space-y-2">
                 <a 
-                  href={`https://wa.me/${cleanWhatsAppNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "61480802872")}`} 
+                  href={`https://wa.me/${cleanWhatsAppNumber('61480802872')}`} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="w-full bg-white text-black hover:bg-gold hover:text-black py-3 rounded-xl font-bold text-xs uppercase tracking-widest text-center transition-all flex items-center justify-center gap-2"
                   id="wholesale-wa-chat-box"
                 >
-                  <MessageSquare className="w-4 h-4 text-emerald-500" />
+                  <SiWhatsapp title="" aria-hidden="true" color="currentColor" size={16} className="text-[#25D366] shrink-0" />
                   Live WhatsApp: +61 480 802 872
                 </a>
                 <a 

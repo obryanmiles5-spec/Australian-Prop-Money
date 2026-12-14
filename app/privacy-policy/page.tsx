@@ -2,26 +2,36 @@ import React from 'react';
 import { ShieldCheck, EyeOff, Lock, Landmark } from 'lucide-react';
 import { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
+import { getBaseUrl, getDefaultOgImage } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Australian Prop Money',
-  description: 'Our commitment to your privacy when purchasing australian prop money and au prop money.',
+  title: 'Privacy Policy & Data Protection',
+  description: 'Read how Australian Prop Money protects studio confidentiality, order data, and discreet billing under the Australian Privacy Act 1988 (Cth).',
   alternates: {
     canonical: `${cleanBaseUrl}/privacy-policy`,
   },
   openGraph: {
-    title: 'Privacy Policy | Australian Prop Money',
-    description: 'Our commitment to your privacy when purchasing australian prop money and au prop money.',
+    title: 'Privacy Policy & Data Protection | Australian Prop Money',
+    description: 'How Australian Prop Money safeguards production confidentiality and personal order data under the Privacy Act 1988 (Cth).',
     url: `${cleanBaseUrl}/privacy-policy`,
     type: 'website',
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: 'Australian Prop Money Privacy Policy',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Privacy Policy | Australian Prop Money',
-    description: 'Our commitment to your privacy when purchasing australian prop money and au prop money.',
+    title: 'Privacy Policy & Data Protection | Australian Prop Money',
+    description: 'Production confidentiality and data protection protocols under the Australian Privacy Act 1988 (Cth).',
+    images: [defaultOgImage],
   },
 };
 

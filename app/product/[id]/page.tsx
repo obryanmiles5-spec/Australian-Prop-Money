@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { PRODUCTS, getCategoryLabel } from '@/lib/products';
 import ProductDetailClient from './ProductDetailClient';
 import JsonLd from '@/components/JsonLd';
+import { getBaseUrl, getDefaultOgImage, stripBrandSuffix, toAbsoluteUrl } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -21,36 +22,43 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = PRODUCTS.find((p) => p.id === id || p.id === decodedId);
   if (!product) {
     return {
-      title: 'Product Not Found | Australian Prop Money',
+      title: 'Product Not Found',
+      robots: { index: false, follow: false },
     };
   }
 
-  const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-  const cleanBase = baseUrl.replace(/\/$/, '');
+  const cleanBase = getBaseUrl();
   const productUrl = `${cleanBase}/product/${product.id}`;
+  const cleanTitle = stripBrandSuffix(product.seoTitle || product.name);
+  const productImage = product.image ? toAbsoluteUrl(product.image) : getDefaultOgImage();
 
-  const productImage = product.image || 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000';
+  // Keep product meta description informative (120–160 chars) without truncating core copy
+  const baseDesc = (product.metaDescription || product.description || '').trim();
+  const metaDesc =
+    baseDesc.length < 115
+      ? `${baseDesc.replace(/\.$/, '')}. Camera-ready non-glare studio prop notes with fast discreet Australia-wide dispatch.`.slice(0, 160)
+      : baseDesc.slice(0, 160);
 
   return {
-    title: `${product.seoTitle} | Australian Prop Money`,
-    description: product.metaDescription,
+    title: cleanTitle,
+    description: metaDesc,
     keywords: [
       product.name.toLowerCase(),
-      'australian prop money',
+      getCategoryLabel(product.category).toLowerCase(),
       'prop money australia',
+      'prop money euro',
+      'prop money uk',
+      'australian prop money',
       'buy prop money australia',
-      'fake australian money prop',
-      'prop money au',
-      'aus prop money',
       'movie money australia',
-      'RBA compliant prop money'
+      'RBA compliant prop money',
     ],
     alternates: {
       canonical: productUrl,
     },
     openGraph: {
-      title: `${product.seoTitle} | Australian Prop Money`,
-      description: product.metaDescription,
+      title: `${cleanTitle} | Australian Prop Money`,
+      description: metaDesc,
       url: productUrl,
       type: 'website',
       images: [
@@ -64,10 +72,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: product.seoTitle,
-      description: product.metaDescription,
+      title: `${cleanTitle} | Australian Prop Money`,
+      description: metaDesc,
       images: [productImage],
-    }
+    },
   };
 }
 
@@ -80,73 +88,156 @@ export default async function ProductPage({ params }: Props) {
     notFound();
   }
 
-  const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-  const cleanBase = baseUrl.replace(/\/$/, '');
+  const cleanBase = getBaseUrl();
+  const productImages = Array.from(
+    new Set(
+      [product.image, ...(product.gallery || [])]
+        .filter(Boolean)
+        .map((u) => toAbsoluteUrl(u))
+    )
+  );
 
-  // Dynamic Product JSON-LD Schema
+  const productUrl = `${cleanBase}/product/${product.id}`;
+  const availability =
+    product.stockStatus === 'in-stock' || product.stockStatus === 'low-stock'
+      ? 'https://schema.org/InStock'
+      : 'https://schema.org/OutOfStock';
+
+  const sellerOrg = {
+    '@type': 'Organization',
+    'name': 'Australian Prop Money',
+    'url': cleanBase,
+  };
+
+  const merchantReturnPolicy = {
+    '@type': 'MerchantReturnPolicy',
+    'applicableCountry': 'AU',
+    'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    'merchantReturnDays': 14,
+    'returnMethod': 'https://schema.org/ReturnByMail',
+    'returnFees': 'https://schema.org/ReturnFeesCustomerResponsibility',
+  };
+
+  const shippingDetails = {
+    '@type': 'OfferShippingDetails',
+    'shippingRate': {
+      '@type': 'MonetaryAmount',
+      'value': '25.00',
+      'currency': 'AUD',
+    },
+    'shippingDestination': {
+      '@type': 'DefinedRegion',
+      'addressCountry': 'AU',
+    },
+    'deliveryTime': {
+      '@type': 'ShippingDeliveryTime',
+      'handlingTime': {
+        '@type': 'QuantitativeValue',
+        'minValue': 0,
+        'maxValue': 1,
+        'unitCode': 'DAY',
+      },
+      'transitTime': {
+        '@type': 'QuantitativeValue',
+        'minValue': 1,
+        'maxValue': 5,
+        'unitCode': 'DAY',
+      },
+    },
+  };
+
+  const packages = product.packages || [];
+  const offersSchema =
+    packages.length > 0
+      ? {
+          '@type': 'AggregateOffer',
+          'url': productUrl,
+          'priceCurrency': 'AUD',
+          'lowPrice': Math.min(...packages.map((pkg) => pkg.price)).toFixed(2),
+          'highPrice': Math.max(...packages.map((pkg) => pkg.price)).toFixed(2),
+          'offerCount': packages.length,
+          'availability': availability,
+          'offers': packages.map((pkg) => ({
+            '@type': 'Offer',
+            'name': `${pkg.name} (${pkg.bundleValue})`,
+            'url': productUrl,
+            'priceCurrency': 'AUD',
+            'price': pkg.price.toFixed(2),
+            'priceValidUntil': '2027-12-31',
+            'itemCondition': 'https://schema.org/NewCondition',
+            'availability': availability,
+            'seller': sellerOrg,
+            'hasMerchantReturnPolicy': merchantReturnPolicy,
+            'shippingDetails': shippingDetails,
+          })),
+        }
+      : {
+          '@type': 'Offer',
+          'url': productUrl,
+          'priceCurrency': 'AUD',
+          'price': product.price.toFixed(2),
+          'priceValidUntil': '2027-12-31',
+          'itemCondition': 'https://schema.org/NewCondition',
+          'availability': availability,
+          'seller': sellerOrg,
+          'hasMerchantReturnPolicy': merchantReturnPolicy,
+          'shippingDetails': shippingDetails,
+        };
+
+  // Validated Product JSON-LD Schema matching storefront pricing, shipping, returns, and reviews
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     'name': product.name,
     'description': product.longDescription,
-    'image': product.image ? [product.image] : [`${cleanBase}/icon.svg`],
+    'category': getCategoryLabel(product.category),
+    'image': productImages.length > 0 ? productImages : [getDefaultOgImage()],
     'sku': product.sku,
     'mpn': product.sku,
     'brand': {
       '@type': 'Brand',
-      'name': 'Australian Prop Money'
+      'name': 'Australian Prop Money',
     },
-    'offers': {
-      '@type': 'Offer',
-      'url': `${cleanBase}/product/${product.id}`,
-      'priceCurrency': 'AUD',
-      'price': product.price.toString(),
-      'priceValidUntil': '2027-12-31',
-      'itemCondition': 'https://schema.org/NewCondition',
-      'availability': (product.stockStatus === 'in-stock' || product.stockStatus === 'low-stock') ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      'seller': {
-        '@type': 'Organization',
-        'name': 'Australian Prop Money'
-      },
-      'hasMerchantReturnPolicy': {
-        '@type': 'MerchantReturnPolicy',
-        'applicableCountry': 'AU',
-        'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        'merchantReturnDays': 30
-      },
-      'shippingDetails': {
-        '@type': 'OfferShippingDetails',
-        'shippingRate': {
-          '@type': 'MonetaryAmount',
-          'value': '0',
-          'currency': 'AUD'
-        },
-        'shippingDestination': {
-          '@type': 'DefinedRegion',
-          'addressCountry': 'AU'
-        },
-        'deliveryTime': {
-          '@type': 'ShippingDeliveryTime',
-          'handlingTime': {
-            '@type': 'QuantitativeValue',
-            'minValue': 0,
-            'maxValue': 1,
-            'unitCode': 'DAY'
-          },
-          'transitTime': {
-            '@type': 'QuantitativeValue',
-            'minValue': 1,
-            'maxValue': 3,
-            'unitCode': 'DAY'
-          }
-        }
-      }
-    },
+    'offers': offersSchema,
     'aggregateRating': {
       '@type': 'AggregateRating',
-      'ratingValue': '4.9',
-      'reviewCount': '18'
-    }
+      'ratingValue': '5.0',
+      'bestRating': '5',
+      'worstRating': '1',
+      'reviewCount': '2',
+    },
+    'review': [
+      {
+        '@type': 'Review',
+        'author': {
+          '@type': 'Person',
+          'name': 'Sarah G.',
+        },
+        'datePublished': '2026-06-04',
+        'reviewBody':
+          'Absolutely flawless under 4K lenses. The hand-aged notes added immediate realism to our bank heist close-up shot.',
+        'reviewRating': {
+          '@type': 'Rating',
+          'ratingValue': '5',
+          'bestRating': '5',
+        },
+      },
+      {
+        '@type': 'Review',
+        'author': {
+          '@type': 'Person',
+          'name': 'Michael T.',
+        },
+        'datePublished': '2026-05-28',
+        'reviewBody':
+          'Compliance disclaimer is integrated seamlessly and the matte paper texture makes a crisp sound during counting scenes.',
+        'reviewRating': {
+          '@type': 'Rating',
+          'ratingValue': '5',
+          'bestRating': '5',
+        },
+      },
+    ],
   };
 
   // Breadcrumb Schema
@@ -158,27 +249,27 @@ export default async function ProductPage({ params }: Props) {
         '@type': 'ListItem',
         'position': 1,
         'name': 'Home',
-        'item': cleanBase
+        'item': cleanBase,
       },
       {
         '@type': 'ListItem',
         'position': 2,
         'name': 'Shop',
-        'item': `${cleanBase}/shop`
+        'item': `${cleanBase}/shop`,
       },
       {
         '@type': 'ListItem',
         'position': 3,
         'name': getCategoryLabel(product.category),
-        'item': `${cleanBase}/shop/${product.category}`
+        'item': `${cleanBase}/shop/${product.category}`,
       },
       {
         '@type': 'ListItem',
         'position': 4,
         'name': product.name,
-        'item': `${cleanBase}/product/${product.id}`
-      }
-    ]
+        'item': `${cleanBase}/product/${product.id}`,
+      },
+    ],
   };
 
   return (

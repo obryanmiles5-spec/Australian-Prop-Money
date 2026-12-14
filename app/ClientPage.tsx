@@ -3,17 +3,39 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { 
   ArrowRight, Sparkles, ChevronRight, MessageSquare, 
-  Plus, Minus, Film, Star, ShieldAlert, CheckCircle2 
+  Plus, Minus, Film, Star, ShieldAlert, CheckCircle2, Globe, Landmark 
 } from 'lucide-react';
 import { FAQS, REVIEWS, PRODUCTS, Product } from '@/lib/products';
 import TrustSection from '@/components/TrustSection';
-import EntertainmentLogosCarousel from '@/components/EntertainmentLogosCarousel';
-import TrustpilotReviewsSlider from '@/components/TrustpilotReviewsSlider';
 import { cleanWhatsAppNumber } from '@/lib/utils';
 import ProductCard from '@/components/ProductCard';
-import ProductDetailsModal from '@/components/ProductDetailsModal';
+import CategoryDescription from '@/components/CategoryDescription';
+import HeroRevolutionSlider from '@/components/HeroRevolutionSlider';
+
+const ProductDetailsModal = dynamic(() => import('@/components/ProductDetailsModal'), {
+  ssr: false,
+});
+
+const EntertainmentLogosCarousel = dynamic(
+  () => import('@/components/EntertainmentLogosCarousel'),
+  {
+    loading: () => (
+      <section className="bg-zinc-950 py-20 sm:py-24 border-y border-zinc-800 min-h-[340px]" aria-hidden="true" />
+    ),
+  }
+);
+
+const TrustpilotReviewsSlider = dynamic(
+  () => import('@/components/TrustpilotReviewsSlider'),
+  {
+    loading: () => (
+      <section className="bg-white py-20 sm:py-24 min-h-[360px]" aria-hidden="true" />
+    ),
+  }
+);
 
 export default function HomePage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -29,125 +51,38 @@ export default function HomePage() {
     setActiveFaq(activeFaq === idx ? null : idx);
   };
 
-  const featuredProducts = PRODUCTS.filter(p => 
-    ['100-aud-new-prop-money', '50-aud-new-prop-money', 'film-producer-pack'].includes(p.id)
-  );
+  const featuredIds = [
+    '100-aud-new-prop-money',
+    '50-euro-prop-money',
+    '50-gbp-prop-money',
+    '50-aud-new-prop-money',
+    '100-euro-prop-money',
+    '20-gbp-prop-money',
+    '20-aud-new-prop-money',
+    '20-euro-prop-money',
+  ];
+  const featuredProducts = featuredIds
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
 
   return (
     <div className="animate-fade-in space-y-16 sm:space-y-24 pb-16">
       
-      {/* SECTION 1: CINEMATIC HERO BANNER */}
-      <section className="relative min-h-[580px] sm:min-h-[640px] py-12 sm:py-16 flex items-center bg-gray-900 overflow-hidden" id="homepage-hero">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0 select-none pointer-events-none">
-          <Image
-            src="https://drive.google.com/thumbnail?id=18Lkpjp0VSgrZ2CHuB0Yo_gK-1pHbP-hU&sz=w1920"
-            alt="Australian Prop Money Cinematic Hero Banner"
-            fill
-            priority
-            
-            referrerPolicy="no-referrer"
-            className="object-cover object-center opacity-85 transition-opacity duration-700"
-          />
-        </div>
-        
-        {/* Cinematic Gradient Overlays for Color Pop & Text Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10" />
-
-        {/* Content Container */}
-        <div className="relative z-20 max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 w-full text-left">
-          <div className="max-w-2xl text-white space-y-5">
-            
-            {/* Upper Hero Brand Logo & ABN Verification Badge */}
-            <div className="space-y-3 select-none" id="hero-brand-abn-container">
-              {/* Logo Emblem & Brand Name */}
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 bg-black/80 text-gold rounded-xl flex items-center justify-center border border-gold/40 shadow-lg backdrop-blur-xs shrink-0">
-                  <svg viewBox="0 0 100 100" className="w-6 h-6 fill-none stroke-current" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="50" cy="50" r="42" stroke="#D4AF37" strokeWidth="4"/>
-                    <circle cx="50" cy="50" r="36" stroke="#D4AF37" strokeWidth="1.5" strokeDasharray="3 2"/>
-                    <path d="M50 25 L53.5 35 L64 35 L55.5 41 L59 51 L50 45 L41 51 L44.5 41 L36 35 L46.5 35 Z" fill="#D4AF37" stroke="none"/>
-                    <path d="M32 60 H68 M35 65 H65" stroke="#D4AF37" strokeWidth="2.5"/>
-                  </svg>
-                </div>
-                <div className="flex flex-col leading-tight">
-                  <span className="text-xs sm:text-sm font-serif font-bold tracking-wider text-white">
-                    AUSTRALIAN PROP MONEY
-                  </span>
-                  <span className="text-[9px] font-mono tracking-[0.25em] text-gold font-semibold uppercase">
-                    EST. 2024 • OFFICIAL REPRODUCTION STUDIO
-                  </span>
-                </div>
-              </div>
-
-              {/* ABN VERIFIED: Link to ABN Website */}
-              <div className="pt-0.5">
-                <a
-                  href="https://abr.business.gov.au/ABN/View?id=50181247291"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/70 hover:bg-black/90 border border-emerald-500/60 hover:border-emerald-400 text-white transition-all duration-300 shadow-md backdrop-blur-xs group"
-                  id="hero-abn-verified-link"
-                  aria-label="ABN VERIFIED: 50 181 247 291 - View Australian Business Register Record"
-                >
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                  <span className="text-[10.5px] sm:text-xs font-mono font-bold tracking-wider text-emerald-400 uppercase">
-                    ABN VERIFIED:
-                  </span>
-                  <span className="text-[10.5px] sm:text-xs font-mono font-bold text-white tracking-wide group-hover:text-gold transition-colors underline decoration-gold/60 underline-offset-2">
-                    50 181 247 291 ↗
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <h1 className="font-serif font-light text-4xl sm:text-5xl md:text-6xl tracking-tight leading-tight pt-1">
-              Premium <span className="italic text-gold">Australian</span> <br />
-              Prop Money
-            </h1>
-            
-            {/* Subheading */}
-            <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-lg font-sans font-light leading-relaxed">
-              Professional prop money australia and fake australian money prop replica notes for film, television, photography, theatre and creative productions. 
-              The most realistic au prop money, money heist props, and prop bundles of money australia, conforming strictly to federal legal standards and optimized for high-definition camera lenses. Buy prop money and fake money props securely online today.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Link
-                href="/shop"
-                className="bg-gold text-white px-8 py-3.5 text-[11px] font-bold uppercase tracking-widest hover:bg-gold-dark transition-all duration-300 flex items-center justify-center gap-2 group"
-                id="hero-shop-btn"
-              >
-                Shop Collection
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link
-                href="/wholesale"
-                className="border border-white/30 text-white px-8 py-3.5 text-[11px] font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 flex items-center justify-center"
-                id="hero-wholesale-btn"
-              >
-                Wholesale Quote
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* SECTION 1: CINEMATIC REVOLUTION HERO SLIDER */}
+      <HeroRevolutionSlider />
 
       {/* FEATURED PRODUCTS SECTION */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16" id="featured-products">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="featured-products">
+        <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-gold text-xs font-bold uppercase tracking-[0.4em] block mb-4">Set Favorites</span>
           <h2 className="text-3xl font-light text-black tracking-tight animate-fade-in" style={{ fontFamily: 'Georgia, serif' }}>Featured Prop Collections</h2>
           <div className="w-12 h-[1px] bg-gold mx-auto mt-6 mb-4"></div>
           <p className="text-xs text-gray-500 leading-relaxed font-sans max-w-md mx-auto">
-            Our most requested high-definition replica notes and producer bundles, engineered to meet RBA guidelines.
+            Our most requested camera-ready notes across Prop Money Australia, Prop Money Euro, and Prop Money UK.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="featured-products-grid">
           {featuredProducts.map((product) => (
             <ProductCard 
               key={product.id} 
@@ -160,7 +95,7 @@ export default function HomePage() {
         <div className="text-center mt-12">
           <Link 
             href="/shop" 
-            className="inline-flex items-center gap-1 bg-black hover:bg-gold text-white hover:text-black px-8 py-3.5 text-[11px] font-bold uppercase tracking-widest transition-all rounded"
+            className="inline-flex items-center justify-center gap-1 bg-black hover:bg-gold text-white hover:text-black px-8 py-3.5 min-h-[48px] text-[11px] font-bold uppercase tracking-widest transition-all rounded"
             id="view-all-products-btn"
           >
             Explore Full Shop
@@ -170,58 +105,55 @@ export default function HomePage() {
       </section>
 
       {/* PROP CATEGORIES SECTION */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16" id="prop-categories">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="prop-categories">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-gold text-xs font-bold uppercase tracking-[0.4em] block mb-4">Browse Collection</span>
           <h2 className="text-3xl font-light text-black tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>Prop Categories</h2>
           <div className="w-12 h-[1px] bg-gold mx-auto mt-6 mb-4"></div>
           <p className="text-xs text-gray-500 leading-relaxed font-sans max-w-md mx-auto">
-            From individual premium currency series to complete production heist setups.
+            Explore our three core studio collections: Prop Money Australia, Prop Money Euro, and Prop Money UK for domestic and international film productions.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {[
             {
-              id: 'australian-notes',
-              title: 'Australian Notes',
-              description: 'Individual premium australian prop money notes. Choose from classic old styles or next-generation polymer look designs.',
-              cta: 'Shop Note Series',
+              id: 'prop-money-australia',
+              title: 'Prop Money Australia',
+              cta: 'Shop Prop Money Australia',
               icon: Sparkles,
               image: 'https://drive.google.com/thumbnail?id=18Lkpjp0VSgrZ2CHuB0Yo_gK-1pHbP-hU&sz=w1000',
-              label: 'Individual Series'
+              label: 'AUD Series'
             },
             {
-              id: 'bundle-packs',
-              title: 'Bundle Packs',
-              description: 'Massive volume stacks, crates, and bundles of prop money curated specifically for action-heavy heist and bank scenes.',
-              cta: 'Browse Production Bundles',
-              icon: Film,
-              image: 'https://drive.google.com/thumbnail?id=1F9m1tgScgYGfgGYlAPt_VAsClDFsjSvq&sz=w1000',
-              label: 'Production Stacks'
+              id: 'prop-money-euro',
+              title: 'Prop Money Euro',
+              cta: 'Browse Prop Money Euro',
+              icon: Globe,
+              image: 'https://drive.google.com/thumbnail?id=1Ul3p4gB5lgf9blLh-oum3bm3VjFj1EL0&sz=w1000',
+              label: '€20 Euro Series'
             },
             {
-              id: 'accessories',
-              title: 'Accessories',
-              description: 'Stunt canvas bags, cash pistols, aluminium briefcases, and professional high-speed note counters.',
-              cta: 'Explore Accessories',
-              icon: Star,
-              image: 'https://drive.google.com/thumbnail?id=16UnmI3SBn-LgOWEaS4dlp1g_LsBLGR_s&sz=w1000',
-              label: 'Set Accessories'
+              id: 'prop-money-uk',
+              title: 'Prop Money UK',
+              cta: 'Browse Prop Money UK',
+              icon: Landmark,
+              image: '/images/prop-money-uk.jpg',
+              label: 'Sterling Series'
             }
           ].map((cat) => {
             const IconComponent = cat.icon;
             return (
-              <div 
-                key={cat.id} 
+              <div
+                key={cat.id}
                 id={`category-card-${cat.id}`}
-                className="group flex flex-col rounded-3xl overflow-hidden border border-zinc-200/80 bg-white shadow-sm hover:shadow-xl hover:border-zinc-300 transition-all duration-300"
+                className="h-full group flex flex-col rounded-lg overflow-hidden border border-gray-200/80 bg-white shadow-2xs hover:shadow-md hover:border-gold transition-all duration-300"
                 style={{ contentVisibility: 'auto' }}
               >
-                {/* Image Banner */}
-                <Link 
+                {/* WooCommerce Standard 1:1 Square Category Image */}
+                <Link
                   href={`/shop/${cat.id}`}
-                  className="relative aspect-[16/10] w-full overflow-hidden block bg-zinc-100"
+                  className="relative w-full aspect-square shrink-0 overflow-hidden block bg-[#f7f7f7] border-b border-gray-200/80"
                   id={`category-banner-${cat.id}`}
                 >
                   {cat.image && (
@@ -233,7 +165,7 @@ export default function HomePage() {
                       decoding="async"
                       sizes="(max-width: 768px) 100vw, 33vw"
                       referrerPolicy="no-referrer"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                      className="object-cover object-center w-full h-full group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                     />
                   )}
                 </Link>
@@ -256,9 +188,10 @@ export default function HomePage() {
                       </Link>
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed">
-                      {cat.description}
-                    </p>
+                    <CategoryDescription
+                      categoryId={cat.id}
+                      className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed"
+                    />
                   </div>
                   
                   <div className="pt-6 mt-4 border-t border-zinc-100">
@@ -279,7 +212,7 @@ export default function HomePage() {
       </section>
 
       {/* CINEMATIC PROPS VISUAL SHOWCASE */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16" id="cinematic-showcase">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="cinematic-showcase">
         <div className="bg-zinc-950 rounded-3xl overflow-hidden shadow-2xl border border-zinc-800 grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Visual Showcase (Image visible & full content show) */}
           <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[400px] lg:min-h-[480px] bg-zinc-900 flex items-center justify-center overflow-hidden">
@@ -287,8 +220,8 @@ export default function HomePage() {
               src="https://lh3.googleusercontent.com/d/1bb0IoCmrqAesCg3xCOnoT42Ake-o7cnQ"
               alt="A Grade Standards for Cinematic Production"
               fill
-              priority
-              unoptimized
+              loading="lazy"
+              decoding="async"
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="object-cover object-center hover:scale-[1.02] transition-transform duration-500"
               referrerPolicy="no-referrer"
@@ -312,7 +245,7 @@ export default function HomePage() {
               </h2>
 
               <p className="text-xs sm:text-sm text-zinc-300 font-sans font-light leading-relaxed">
-                Engineered specifically for high-definition digital lenses and 4K cameras. Our fake australian money prop replicas maintain pristine, non-glare visual clarity under intense studio lighting setups, making us the top choice for prop money australia.
+                Engineered specifically for high-definition digital lenses and 4K cameras. Our fake australian money prop replicas maintain pristine, non-glare visual clarity under intense studio lighting setups—setting the benchmark for <strong className="text-white font-semibold">Prop Money Australia</strong>, <strong className="text-white font-semibold">Prop Money Euro</strong>, and <strong className="text-white font-semibold">Prop Money UK</strong>.
               </p>
 
               <div className="space-y-2.5 pt-2">
@@ -322,11 +255,11 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center gap-2.5 text-xs text-zinc-300 font-mono">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                  <span>Exact scale & double-sided polymer texture</span>
+                  <span>Camera-accurate Prop Money Australia, Euro &amp; UK series</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs text-zinc-300 font-mono">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                  <span>100% compliant with Reserve Bank of Australia rules</span>
+                  <span>100% compliant with RBA, ECB &amp; Bank of England rules</span>
                 </div>
               </div>
             </div>
@@ -353,7 +286,7 @@ export default function HomePage() {
 
       {/* SECTION 5: HOW IT WORKS (From Press to Production) */}
       <section className="relative bg-white py-20 sm:py-28 border-y border-gray-200 text-black overflow-hidden" id="how-it-works">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
             <span className="text-gold text-xs font-bold uppercase tracking-[0.4em] block">The Process</span>
             <h2 className="text-3xl sm:text-4xl font-light text-black tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>
@@ -392,9 +325,9 @@ export default function HomePage() {
                 alt="Real AU Bank Notes and Prop Notes - Full Visual Comparison"
                 width={1600}
                 height={900}
-                priority
-                unoptimized
-                sizes="100vw"
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 1280px) 100vw, 1200px"
                 referrerPolicy="no-referrer"
                 className="w-full h-auto max-h-[720px] object-contain rounded-xl block mx-auto transition-transform duration-500 hover:scale-[1.005]"
               />
@@ -413,8 +346,8 @@ export default function HomePage() {
           {/* 4 Process Steps in Clean White Theme */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {[
-              { step: '01', title: 'Select Currency', desc: 'Choose from our range of RBA-compliant new series polymer looks or classic paper prop notes.' },
-              { step: '02', title: 'Specify Volume', desc: 'Order individual stacks for photography or bulk briefcase bundles for feature film heist scenes.' },
+              { step: '01', title: 'Select Currency', desc: 'Choose from Prop Money Australia (new & old AUD series), Prop Money Euro, or Prop Money UK studio notes.' },
+              { step: '02', title: 'Specify Volume', desc: 'Order individual stacks for photography or custom wholesale volumes for feature film heist scenes.' },
               { step: '03', title: 'Secure Dispatch', desc: 'All orders are packed securely in plain, unmarked boxes and dispatched within 24 hours Australia-wide.' },
               { step: '04', title: 'Action', desc: 'Receive cinematic-grade non-glare notes ready immediately for high-definition 4K camera lenses.' },
             ].map((item, idx) => (
@@ -445,7 +378,7 @@ export default function HomePage() {
           <div className="space-y-3 relative z-10 flex-1">
             <h2 className="text-xl font-bold text-black font-sans">Strictly Compliant with Federal Law</h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl">
-              Australian Prop Money strictly follows the Reserve Bank of Australia (RBA) guidelines and the Crimes (Currency) Act 1981. Our products are clearly marked &quot;PROP ONLY — NOT LEGAL TENDER&quot;, printed on high-grade paper instead of polymer, and have modified scale dimensions. Attempting to use prop money as real currency is a federal offense.
+              Australian Prop Money strictly follows the Reserve Bank of Australia (RBA) guidelines and the Crimes (Currency) Act 1981 for all Prop Money Australia stacks, as well as European Central Bank (ECB) and Bank of England reproduction rules for Prop Money Euro and Prop Money UK. Our products are clearly marked &quot;PROP ONLY — NOT LEGAL TENDER&quot;, printed on high-grade matte paper instead of polymer, and feature modified scale dimensions. Attempting to use prop money as real currency is a federal offense.
             </p>
           </div>
         </div>
@@ -527,10 +460,10 @@ export default function HomePage() {
               Official Australian Currency Replica Authority
             </span>
             <h2 className="text-2xl sm:text-4xl font-light text-black tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>
-              The Definitive Guide to Prop Money in Australia
+              The Definitive Guide to Prop Money Australia, Prop Money Euro &amp; Prop Money UK
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 font-sans leading-relaxed">
-              Everything you need to know regarding RBA prop money reproduction rules, where to buy prop money in Australia, counterfeit vs prop money distinctions, and sourcing for cinema, TV, music videos, and training.
+              Everything you need to know regarding RBA prop money reproduction rules, where to buy prop money in Australia, counterfeit vs prop money distinctions, and sourcing <strong>Prop Money Australia</strong>, <strong>Prop Money Euro</strong>, and <strong>Prop Money UK</strong> for cinema, TV, music videos, and training.
             </p>
           </div>
 
@@ -593,36 +526,42 @@ export default function HomePage() {
                 Trusted for <strong>film production prop money Sydney</strong>, <strong>theatre prop money Melbourne</strong>, <strong>TV production money props Brisbane</strong>, and <strong>prop cash for music videos Australia</strong>. Our notes are treated with anti-reflective finishes to prevent studio glare under 4K and 8K cinema camera lights.
               </p>
               <div className="pt-2">
-                <Link href="/shop/australian-notes" className="text-[11px] font-bold text-black hover:text-gold uppercase tracking-wider inline-flex items-center gap-1">
-                  View Cinema Notes <ChevronRight className="w-3 h-3" />
+                <Link href="/shop/prop-money-australia" className="text-[11px] font-bold text-black hover:text-gold uppercase tracking-wider inline-flex items-center gap-1">
+                  Prop Money Australia <ChevronRight className="w-3 h-3" />
                 </Link>
               </div>
             </div>
 
-            {/* Box 5: Stacks, Briefcases & Denominations */}
+            {/* Box 5: Stacks & Denominations */}
             <div className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 space-y-3 shadow-xs">
               <h3 className="text-base font-bold text-black font-sans flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-gold"></span>
-                Denominations & Briefcase Bundles
+                Prop Money Australia, Euro &amp; UK Series
               </h3>
               <p className="text-xs text-gray-600 leading-relaxed font-sans">
-                We supply the complete currency line: <strong>prop 100 dollar note australia</strong>, <strong>new series 100 aud prop money</strong>, <strong>prop 50 dollar note australia</strong>, and <strong>prop 20 dollar note aud</strong>. Available in <strong>prop money 10000 stack aud</strong>, <strong>full print prop money aud</strong>, <strong>double sided prop money australia</strong>, and <strong>prop money briefcase bundle australia</strong> setups.
+                We lead with <strong>Prop Money Australia</strong>—including <strong>prop 100 dollar note australia</strong>, <strong>new series 100 aud prop money</strong>, <strong>prop 50 dollar note australia</strong>, and <strong>prop 20 dollar note aud</strong> in <strong>prop money 10000 stack aud</strong>, <strong>full print prop money aud</strong>, and <strong>double sided prop money australia</strong>—alongside studio-grade <strong>Prop Money Euro</strong> (€10–€200) and <strong>Prop Money UK</strong> (£10–£50 GBP) production setups.
               </p>
-              <div className="pt-2">
-                <Link href="/shop?category=bundle-packs" className="text-[11px] font-bold text-black hover:text-gold uppercase tracking-wider inline-flex items-center gap-1">
-                  View Briefcase Bundles <ChevronRight className="w-3 h-3" />
+              <div className="pt-2 flex flex-wrap gap-4">
+                <Link href="/shop/prop-money-australia" className="text-[11px] font-bold text-black hover:text-gold uppercase tracking-wider inline-flex items-center gap-1">
+                  Prop Money Australia <ChevronRight className="w-3 h-3" />
+                </Link>
+                <Link href="/shop/prop-money-euro" className="text-[11px] font-bold text-black hover:text-gold uppercase tracking-wider inline-flex items-center gap-1">
+                  Prop Money Euro <ChevronRight className="w-3 h-3" />
+                </Link>
+                <Link href="/shop/prop-money-uk" className="text-[11px] font-bold text-black hover:text-gold uppercase tracking-wider inline-flex items-center gap-1">
+                  Prop Money UK <ChevronRight className="w-3 h-3" />
                 </Link>
               </div>
             </div>
 
-            {/* Box 6: Training, Prank & Money Gun Cash */}
+            {/* Box 6: Training & Photography Cash */}
             <div className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 space-y-3 shadow-xs">
               <h3 className="text-base font-bold text-black font-sans flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-gold"></span>
-                Training, Photography & Money Guns
+                Training, Photography & Commercials
               </h3>
               <p className="text-xs text-gray-600 leading-relaxed font-sans">
-                Whether you need <strong>cashier training prop money australia</strong> for banking staff, <strong>photography prop money aud</strong> for luxury photoshoots, <strong>prank prop money australia</strong> for online video skits, or high-velocity <strong>aud money gun prop cash</strong>, our products deliver exceptional tactile quality and 100% compliance.
+                Whether you need <strong>cashier training prop money australia</strong> for banking staff, <strong>photography prop money aud</strong> for luxury photoshoots, or <strong>prank prop money australia</strong> for online video skits, our products deliver exceptional tactile quality and 100% compliance.
               </p>
               <div className="pt-2">
                 <Link href="/wholesale" className="text-[11px] font-bold text-black hover:text-gold uppercase tracking-wider inline-flex items-center gap-1">
@@ -636,45 +575,62 @@ export default function HomePage() {
 
       {/* SECTION 9: CTA BANNER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="cta-banner">
-        <div className="bg-[#0D0D0D] text-white rounded-3xl p-8 sm:p-12 text-center border-t-2 border-gold relative overflow-hidden shadow-2xl space-y-6">
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gold" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.04)_0%,transparent_70%)] pointer-events-none" />
-          <div className="space-y-3 max-w-2xl mx-auto">
-            <span className="text-gold font-mono uppercase tracking-widest text-[10px] sm:text-xs font-bold block">
-              Equip Your Set With Ultra-Realistic Props Today
-            </span>
-            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-white">
-              100% RBA Compliant. Express Fast Shipping.
-            </h2>
-            <p className="text-xs text-gray-400 leading-relaxed max-w-md mx-auto">
-              Our pre-designed, color-matched, non-glare prop cash is ready to dispatch. Secure, private checkout is available.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-sm mx-auto">
-            <Link 
-              href="/shop" 
-              className="bg-gold hover:bg-gold-dark text-black py-3.5 px-6 rounded-lg text-xs uppercase tracking-widest font-bold transition-colors"
-              id="cta-shop-btn"
-            >
-              Shop Prop Cash
-            </Link>
-            <Link 
-              href="/wholesale" 
-              className="bg-white/5 hover:bg-white/10 text-white border border-white/15 py-3.5 px-6 rounded-lg text-xs uppercase tracking-widest font-bold transition-colors"
-              id="cta-wholesale-btn"
-            >
-              Wholesale Proposal
-            </Link>
+        <div className="bg-[#0D0D0D] text-white rounded-3xl py-14 px-8 sm:py-20 sm:px-14 text-center border-t-2 border-gold relative overflow-hidden shadow-2xl">
+          {/* High-Resolution Background Image */}
+          <Image
+            src="/images/studio-props-cta-bg.webp"
+            alt="High-resolution €50 Euro prop money studio stacks"
+            fill
+            quality={95}
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            referrerPolicy="no-referrer"
+            className="object-cover object-[center_38%] select-none pointer-events-none"
+          />
+          {/* Balanced Overlay: Keeps background crisp & visible while ensuring high-contrast text */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/65 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.52)_0%,rgba(0,0,0,0.18)_75%,rgba(0,0,0,0.45)_100%)] pointer-events-none" />
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gold z-10" />
+
+          <div className="relative z-10 space-y-6">
+            <div className="space-y-3 max-w-2xl mx-auto">
+              <span className="text-gold-light font-mono uppercase tracking-widest text-[10px] sm:text-xs font-bold block drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                Prop Money Australia &bull; Prop Money Euro &bull; Prop Money UK
+              </span>
+              <h2 className="font-serif font-bold text-2xl sm:text-4xl text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+                100% Compliant Studio Props. Express Fast Shipping.
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-100 leading-relaxed max-w-lg mx-auto drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
+                Ready-to-dispatch Prop Money Australia alongside studio-grade Prop Money Euro and Prop Money UK. Color-matched, non-glare, and shipped discreetly nationwide.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-sm mx-auto">
+              <Link 
+                href="/shop" 
+                className="bg-gold hover:bg-gold-dark text-black py-3.5 px-6 min-h-[48px] flex items-center justify-center rounded-lg text-xs uppercase tracking-widest font-bold transition-colors shadow-lg"
+                id="cta-shop-btn"
+              >
+                Shop Prop Cash
+              </Link>
+              <Link 
+                href="/wholesale" 
+                className="bg-black/55 hover:bg-black/75 backdrop-blur-xs text-white border border-white/30 py-3.5 px-6 min-h-[48px] flex items-center justify-center rounded-lg text-xs uppercase tracking-widest font-bold transition-colors shadow-lg"
+                id="cta-wholesale-btn"
+              >
+                Wholesale Proposal
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* PRODUCT DETAILS QUICK VIEW MODAL */}
-      <ProductDetailsModal
-        product={selectedProduct}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      {/* PRODUCT DETAILS QUICK VIEW MODAL (Lazy-loaded on demand) */}
+      {isModalOpen && selectedProduct && (
+        <ProductDetailsModal
+          product={selectedProduct}
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+        />
+      )}
 
     </div>
   );

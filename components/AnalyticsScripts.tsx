@@ -1,7 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
 import Script from 'next/script';
+
+const emptySubscribe = () => () => {};
 
 function cleanGaId(id: string | undefined): string {
   if (!id) return '';
@@ -24,6 +26,14 @@ function cleanClarityId(id: string | undefined): string {
 }
 
 export default function AnalyticsScripts() {
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
+  if (!mounted) return null;
+
   const rawGaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
   const rawClarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
 

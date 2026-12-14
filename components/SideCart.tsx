@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { X, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Heart, ShoppingBag, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
@@ -59,7 +60,7 @@ export default function SideCart() {
               <button
                 type="button"
                 onClick={() => setIsCartOpen(false)}
-                className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2 text-gray-600 hover:text-black rounded-full hover:bg-gray-50 transition-colors"
+                className="min-w-[48px] min-h-[48px] flex items-center justify-center -mr-2 text-gray-600 hover:text-black rounded-full hover:bg-gray-50 transition-colors"
                 id="btn-cart-close"
                 aria-label="Close Shopping Bag drawer"
               >
@@ -68,11 +69,11 @@ export default function SideCart() {
             </div>
 
             {/* Tab Selectors */}
-            <div className="flex border border-gray-100 rounded-lg p-0.5 bg-gray-50">
+            <div className="flex border border-gray-100 rounded-lg p-1 bg-gray-50">
               <button
                 type="button"
                 onClick={() => setActiveCartTab('cart')}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${
+                className={`flex-1 flex items-center justify-center gap-1.5 min-h-[48px] py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${
                   activeCartTab === 'cart'
                     ? 'bg-white text-black shadow-xs'
                     : 'text-gray-400 hover:text-black'
@@ -85,7 +86,7 @@ export default function SideCart() {
               <button
                 type="button"
                 onClick={() => setActiveCartTab('wishlist')}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${
+                className={`flex-1 flex items-center justify-center gap-1.5 min-h-[48px] py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${
                   activeCartTab === 'wishlist'
                     ? 'bg-white text-black shadow-xs'
                     : 'text-gray-400 hover:text-black'
@@ -120,27 +121,35 @@ export default function SideCart() {
                   <div className="space-y-4 divide-y divide-gray-100">
                     {cart.map((item, index) => (
                       <div key={`${item.id || item.product?.id || 'cart-item'}-${index}`} className="flex gap-4 pt-4 first:pt-0" id={`cart-item-${item.id || index}`}>
-                        {/* Custom Currency Icon Badge */}
-                        <div className="w-20 h-20 bg-zinc-950 rounded-xs flex flex-col items-center justify-center border border-zinc-800 shrink-0 font-mono text-white p-2">
-                          <span className="text-gold font-bold text-xs tracking-wide">PROP</span>
-                          <span className="text-[8px] text-zinc-500 uppercase tracking-tight">Replica</span>
+                        {/* Uniform WooCommerce Square Product Thumbnail */}
+                        <div className="relative w-16 h-16 aspect-square bg-white rounded border border-gray-200 overflow-hidden shrink-0">
+                          {item.product.image ? (
+                            <Image
+                              src={item.product.image}
+                              alt={item.product.name}
+                              fill
+                              sizes="64px"
+                              referrerPolicy="no-referrer"
+                              className="object-cover object-center w-full h-full"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center font-mono text-[9px] text-zinc-500">
+                              PROP
+                            </div>
+                          )}
                         </div>
 
                         {/* Info */}
                         <div className="flex-1 flex flex-col justify-between">
                           <div>
-                            <h4 className="font-serif text-sm text-black leading-tight line-clamp-1">
+                            <h3 className="font-serif text-sm text-black leading-tight line-clamp-1">
                               {item.product.name}
-                            </h4>
+                            </h3>
                             
                             {/* Selected Options / Variations */}
-                            {item.options && (
+                            {item.options?.packageName && (
                               <div className="text-[10px] text-gray-400 mt-1 space-y-0.5 leading-tight font-sans">
-                                {item.options.aging && <p>• Treatment: <span className="text-gray-600 font-medium">{item.options.aging}</span></p>}
-                                {item.options.band && <p>• Band style: <span className="text-gray-600 font-medium">{item.options.band}</span></p>}
-                                {item.options.customSerial === 'Custom Specified' && (
-                                  <p>• Custom Serial: <span className="text-gray-600 font-medium">{item.options.serialText || 'Specified'}</span></p>
-                                )}
+                                <p>• Package: <span className="text-gray-700 font-semibold">{item.options.packageName}{item.options.packageValue ? ` (${item.options.packageValue})` : ''}</span></p>
                               </div>
                             )}
 
@@ -150,29 +159,29 @@ export default function SideCart() {
                           </div>
 
                           {/* Actions */}
-                          <div className="flex items-center justify-between mt-2">
+                          <div className="flex items-center justify-between mt-2 gap-2">
                             {/* Quantity Control */}
-                            <div className="flex items-center border border-gray-200 rounded-sm overflow-hidden bg-white">
+                            <div className="flex items-center border border-gray-200 rounded-md overflow-hidden bg-white">
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                className="px-2.5 py-1 text-gray-600 hover:bg-gray-50 hover:text-black transition-colors min-w-[28px] min-h-[28px] flex items-center justify-center font-bold"
+                                className="text-gray-600 hover:bg-gray-50 hover:text-black transition-colors min-w-[48px] min-h-[48px] flex items-center justify-center font-bold"
                                 id={`btn-cart-qty-minus-${item.id}`}
                                 aria-label={`Decrease quantity of ${item.product.name}`}
                               >
-                                <Minus className="w-2.5 h-2.5" />
+                                <Minus className="w-3.5 h-3.5" />
                               </button>
-                              <span className="px-2.5 py-1 text-[11px] font-semibold text-black bg-gray-50 border-x border-gray-200 min-w-[28px] text-center font-mono">
+                              <span className="px-3 min-h-[48px] flex items-center justify-center text-xs font-semibold text-black bg-gray-50 border-x border-gray-200 min-w-[36px] text-center font-mono">
                                 {item.quantity}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                className="px-2.5 py-1 text-gray-600 hover:bg-gray-50 hover:text-black transition-colors min-w-[28px] min-h-[28px] flex items-center justify-center font-bold"
+                                className="text-gray-600 hover:bg-gray-50 hover:text-black transition-colors min-w-[48px] min-h-[48px] flex items-center justify-center font-bold"
                                 id={`btn-cart-qty-plus-${item.id}`}
                                 aria-label={`Increase quantity of ${item.product.name}`}
                               >
-                                <Plus className="w-2.5 h-2.5" />
+                                <Plus className="w-3.5 h-3.5" />
                               </button>
                             </div>
 
@@ -180,11 +189,11 @@ export default function SideCart() {
                             <button
                               type="button"
                               onClick={() => removeFromCart(item.id)}
-                              className="text-gray-500 hover:text-red-500 p-2 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-full hover:bg-red-50 transition-all"
+                              className="text-gray-500 hover:text-red-500 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full hover:bg-red-50 transition-all"
                               aria-label={`Remove ${item.product.name} from bag`}
                               id={`btn-cart-remove-${item.id}`}
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
                         </div>
@@ -213,35 +222,58 @@ export default function SideCart() {
                   <div className="space-y-4 divide-y divide-gray-100">
                     {wishlistedProducts.map((product, index) => (
                       <div key={`${product.id || 'wishlist-item'}-${index}`} className="flex gap-4 pt-4 first:pt-0" id={`wishlist-item-${product.id || index}`}>
-                        {/* Custom Currency Icon Badge */}
-                        <div className="w-16 h-16 bg-zinc-950 rounded-xs flex flex-col items-center justify-center border border-zinc-800 shrink-0 font-mono text-white p-1">
-                          <span className="text-gold font-bold text-[10px] tracking-wide">PROP</span>
-                          <span className="text-[7px] text-zinc-500 uppercase tracking-tight">Replica</span>
+                        {/* Uniform WooCommerce Square Product Thumbnail */}
+                        <div className="relative w-16 h-16 aspect-square bg-white rounded border border-gray-200 overflow-hidden shrink-0">
+                          {product.image ? (
+                            <Image
+                              src={product.image}
+                              alt={product.name}
+                              fill
+                              sizes="64px"
+                              referrerPolicy="no-referrer"
+                              className="object-cover object-center w-full h-full"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center font-mono text-[9px] text-zinc-500">
+                              PROP
+                            </div>
+                          )}
                         </div>
 
                         {/* Info */}
                         <div className="flex-1 flex flex-col justify-between">
                           <div>
-                            <h4 className="font-serif text-xs text-black leading-tight line-clamp-1">
+                            <h3 className="font-serif text-xs text-black leading-tight line-clamp-1">
                               {product.name}
-                            </h4>
+                            </h3>
                             <p className="text-[10px] text-gray-500 font-mono mt-0.5">
                               ${product.price.toFixed(2)} AUD
                             </p>
                           </div>
 
-                          <div className="flex items-center justify-between mt-1">
+                          <div className="flex items-center justify-between mt-1 gap-2">
                             {/* Add directly to bag */}
                             <button
                               type="button"
                               onClick={() => {
-                                addToCart(product, 1);
+                                const defaultPkg = product.packages?.[0];
+                                addToCart(
+                                  product,
+                                  1,
+                                  defaultPkg
+                                    ? {
+                                        packageName: defaultPkg.name,
+                                        packageValue: defaultPkg.bundleValue,
+                                        packagePrice: defaultPkg.price,
+                                      }
+                                    : undefined
+                                );
                                 setActiveCartTab('cart');
                               }}
-                              className="text-[9px] uppercase font-bold tracking-wider text-gold hover:text-black flex items-center gap-1 transition-colors"
+                              className="min-h-[48px] px-2 text-[10px] uppercase font-bold tracking-wider text-gold-dark hover:text-black flex items-center gap-1.5 transition-colors"
                               id={`btn-wishlist-add-${product.id}`}
                             >
-                              <ShoppingCart className="w-3 h-3" />
+                              <ShoppingCart className="w-3.5 h-3.5" />
                               Move to Cart
                             </button>
 
@@ -249,7 +281,7 @@ export default function SideCart() {
                             <button
                               type="button"
                               onClick={() => toggleWishlist(product.id)}
-                              className="text-[9px] uppercase tracking-wider text-gray-400 hover:text-red-500 transition-colors"
+                              className="min-h-[48px] px-2 text-[10px] uppercase tracking-wider text-gray-500 hover:text-red-500 transition-colors"
                               id={`btn-wishlist-remove-${product.id}`}
                             >
                               Remove
@@ -276,7 +308,7 @@ export default function SideCart() {
                   <button
                     type="button"
                     onClick={() => setShippingMethod('standard')}
-                    className={`p-2 rounded-xs border text-left transition-all cursor-pointer ${
+                    className={`p-3 min-h-[48px] rounded-xs border text-left transition-all cursor-pointer ${
                       shippingMethod === 'standard'
                         ? 'border-black bg-white ring-1 ring-black shadow-2xs'
                         : 'border-gray-200 bg-white/60 hover:border-gray-300'
@@ -289,7 +321,7 @@ export default function SideCart() {
                   <button
                     type="button"
                     onClick={() => setShippingMethod('express')}
-                    className={`p-2 rounded-xs border text-left transition-all cursor-pointer ${
+                    className={`p-3 min-h-[48px] rounded-xs border text-left transition-all cursor-pointer ${
                       shippingMethod === 'express'
                         ? 'border-black bg-white ring-1 ring-black shadow-2xs'
                         : 'border-gray-200 bg-white/60 hover:border-gray-300'
@@ -341,7 +373,7 @@ export default function SideCart() {
                 type="button"
                 onClick={handleProceedToCheckout}
                 disabled={subtotal < 50.00}
-                className={`w-full py-3.5 font-bold text-[10px] uppercase tracking-widest transition-all duration-300 shadow-xs flex items-center justify-center gap-2 ${
+                className={`w-full py-3.5 min-h-[48px] font-bold text-[10px] uppercase tracking-widest transition-all duration-300 shadow-xs flex items-center justify-center gap-2 ${
                   subtotal < 50.00
                     ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
                     : 'bg-black hover:bg-gold text-white hover:text-black'

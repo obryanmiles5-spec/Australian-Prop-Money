@@ -1,44 +1,48 @@
 import { Metadata } from 'next';
 import ClientPage from './ClientPage';
 import JsonLd from '@/components/JsonLd';
+import { getBaseUrl, getDefaultOgImage } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'Wholesale Prop Money Australia | Bulk Orders, Film Crates & Master Bundles',
-  description: 'Order bulk Australian prop money, fake australian money prop notes, and USD prop stacks for large scale heist, bank vault, and film studio productions. Industry wholesale pricing & express delivery.',
+  title: 'Wholesale & Bulk Studio Prop Money',
+  description: 'Order bulk Prop Money Australia, Prop Money Euro, and Prop Money UK stacks for heist, vault, and film studio productions with express AU dispatch.',
   keywords: [
+    'prop money australia',
+    'prop money euro',
+    'prop money uk',
     'wholesale prop money australia',
+    'wholesale prop money euro',
+    'wholesale prop money uk',
     'bulk prop money australia',
-    'bulk fake australian money prop',
-    'heist crate prop cash',
+    'bulk production prop cash',
     'bulk prop money stack australia',
-    'prop money supplier wholesale sydney',
-    'prop american money bulk'
+    'prop money supplier wholesale sydney'
   ],
   alternates: {
     canonical: `${cleanBaseUrl}/wholesale`,
   },
   openGraph: {
-    title: 'Wholesale Prop Money Australia | Bulk Orders & Film Crates',
-    description: 'Order bulk Australian prop money and USD prop stacks for large scale film and TV productions.',
+    title: 'Wholesale & Bulk Studio Prop Money | Australian Prop Money',
+    description: 'Order bulk Prop Money Australia, Prop Money Euro, and Prop Money UK stacks for film and television productions.',
     url: `${cleanBaseUrl}/wholesale`,
     type: 'website',
     images: [
       {
-        url: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000',
+        url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: 'Wholesale Australian Prop Money Bundles',
+        alt: 'Wholesale Prop Money Australia, Prop Money Euro & Prop Money UK Bundles',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Wholesale Prop Money Australia | Bulk Orders & Film Crates',
-    description: 'Order bulk Australian prop money and USD prop stacks for large scale film and TV productions.',
-    images: ['https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'],
+    title: 'Wholesale & Bulk Studio Prop Money | Australian Prop Money',
+    description: 'Order bulk Prop Money Australia, Prop Money Euro, and Prop Money UK stacks for large-scale film and TV productions.',
+    images: [defaultOgImage],
   },
 };
 
@@ -66,7 +70,8 @@ export default function Page() {
     '@context': 'https://schema.org',
     '@type': 'WholesaleStore',
     'name': 'Australian Prop Money Wholesale',
-    'description': 'Bulk procurement and master crate dispatch for film studios, TV productions, and theatrical releases.',
+    'image': defaultOgImage,
+    'description': 'Bulk procurement and master stack dispatch for Prop Money Australia, Prop Money Euro, and Prop Money UK across film studios, TV productions, and theatrical releases.',
     'url': `${cleanBaseUrl}/wholesale`,
     'telephone': '+61 480 802 872',
     'email': 'info@australianpropmoney.org',

@@ -132,7 +132,10 @@ export default function TrustpilotReviewsSlider({ reviews }: TrustpilotReviewsSl
         <div
           className="flex transition-transform duration-500 ease-out gap-6"
           style={{
-            transform: `translateX(-${currentIndex * (100 / cardsPerView)}%)`,
+            transform:
+              currentIndex === 0
+                ? 'translateX(0%)'
+                : `translateX(-${((currentIndex * 100) / cardsPerView).toFixed(4)}%)`,
           }}
         >
           {reviews.map((review) => (
@@ -140,7 +143,12 @@ export default function TrustpilotReviewsSlider({ reviews }: TrustpilotReviewsSl
               key={review.id}
               className="shrink-0 flex flex-col justify-between bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 shadow-xs hover:shadow-xl hover:border-gold/60 transition-all duration-300"
               style={{
-                width: `calc(${100 / cardsPerView}% - ${(cardsPerView - 1) * (24 / cardsPerView)}px)`,
+                width:
+                  cardsPerView === 1
+                    ? '100%'
+                    : cardsPerView === 2
+                      ? 'calc(50% - 12px)'
+                      : 'calc((100% - 48px) / 3)',
               }}
             >
               <div>

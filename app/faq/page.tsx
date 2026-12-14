@@ -2,26 +2,45 @@ import { Metadata } from 'next';
 import ClientPage from './ClientPage';
 import JsonLd from '@/components/JsonLd';
 import { FAQS } from '@/lib/products';
+import { getBaseUrl, getDefaultOgImage } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'FAQ | Australian Prop Money Legal Guidelines & Information',
-  description: 'Frequently asked questions about prop money australia. Learn about the legality, shipping, and usage of our fake australian money prop for film and TV.',
+  title: 'FAQ & Legal Compliance Guidelines',
+  description: 'Answers to common questions about Prop Money Australia, Euro & UK legality under RBA, ECB, and Bank of England guidelines, shipping, and studio use.',
+  keywords: [
+    'prop money australia',
+    'prop money euro',
+    'prop money uk',
+    'prop money australia faq',
+    'is prop money legal in australia',
+    'prop money euro legality',
+    'prop money uk bank of england rules'
+  ],
   alternates: {
     canonical: `${cleanBaseUrl}/faq`,
   },
   openGraph: {
-    title: 'FAQ | Australian Prop Money Legal Guidelines & Information',
-    description: 'Frequently asked questions about prop money australia. Learn about the legality, shipping, and usage of our fake australian money prop for film and TV.',
+    title: 'FAQ & Legal Compliance Guidelines | Australian Prop Money',
+    description: 'Answers on RBA, ECB, and Bank of England prop money rules, discreet Australia-wide shipping, and 4K studio usage.',
     url: `${cleanBaseUrl}/faq`,
     type: 'website',
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: 'Australian Prop Money FAQ & Compliance Guide',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'FAQ | Australian Prop Money Legal Guidelines & Information',
-    description: 'Frequently asked questions about prop money australia. Learn about the legality, shipping, and usage of our fake australian money prop for film and TV.',
+    title: 'FAQ & Legal Compliance Guidelines | Australian Prop Money',
+    description: 'Answers on RBA, ECB, and Bank of England prop money compliance, shipping, and film usage.',
+    images: [defaultOgImage],
   },
 };
 

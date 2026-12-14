@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, CheckCircle2, MessageSquare, Send, Clock, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, CheckCircle2, Send, Clock, Sparkles } from 'lucide-react';
+import { SiWhatsapp } from '@icons-pack/react-simple-icons';
 import { cleanWhatsAppNumber } from '@/lib/utils';
 
 export default function ContactPage() {
@@ -27,7 +28,7 @@ export default function ContactPage() {
     setErrorMessage('');
 
     try {
-      const res = await fetch('/api/send-email', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -36,12 +37,11 @@ export default function ContactPage() {
           phone: formData.phone,
           subject: formData.subject,
           message: formData.message,
-          type: 'contact',
         }),
       });
 
-      const data = await res.json();
-      if (data.success) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
         setSubmitted(true);
         setFormData({
           name: '',
@@ -53,7 +53,7 @@ export default function ContactPage() {
       } else {
         setErrorMessage(data.error || 'Failed to dispatch message. Please try again.');
       }
-    } catch (err) {
+    } catch {
       setErrorMessage('A network error occurred. Please try again.');
     } finally {
       setIsSending(false);
@@ -65,12 +65,14 @@ export default function ContactPage() {
       
       {/* Page Header */}
       <div className="space-y-4 text-center max-w-2xl mx-auto">
-        <span className="text-gold font-mono uppercase tracking-widest text-xs font-semibold block">Get In Touch</span>
+        <span className="text-gold font-mono uppercase tracking-widest text-xs font-semibold block">
+          Prop Money Australia &bull; Prop Money Euro &bull; Prop Money UK
+        </span>
         <h1 className="font-serif font-bold text-3xl sm:text-4xl text-black tracking-tight">
           Contact Our Prop Studio
         </h1>
         <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
-          Need a rapid corporate discount, quick compliance clearance, custom aging services, or order tracking help? Our team responds within 2 hours.
+          Need a rapid corporate discount, compliance clearance, custom aging services, or studio quotes for <strong className="text-black font-semibold">Prop Money Australia</strong>, <strong className="text-black font-semibold">Prop Money Euro</strong>, or <strong className="text-black font-semibold">Prop Money UK</strong>? Our team responds within 2 hours.
         </p>
       </div>
 
@@ -88,7 +90,7 @@ export default function ContactPage() {
               Australian Prop Money Headquarters
             </h2>
             <p className="text-xs text-gray-500 leading-relaxed">
-              Our Sydney based digital workshop prints, distresses, ages, and dispatches premium replica currency products nationwide.
+              Our Sydney-based digital workshop prints, distresses, ages, and dispatches premium Prop Money Australia, Prop Money Euro, and Prop Money UK products nationwide.
             </p>
           </div>
 
@@ -124,12 +126,12 @@ export default function ContactPage() {
             {/* Detail 2: WhatsApp */}
             <div className="bg-gray-50 p-5 rounded-2xl border border-gray-100 flex items-start gap-4">
               <div className="w-10 h-10 bg-black rounded-xl flex items-center justify-center shrink-0 border border-gold/15">
-                <MessageSquare className="w-5 h-5 text-gold" />
+                <SiWhatsapp title="" aria-hidden="true" color="currentColor" size={20} className="text-[#25D366]" />
               </div>
               <div className="space-y-1">
                 <span className="text-[10px] uppercase font-bold text-gray-400 block font-mono">WhatsApp Rapid Support</span>
                 <a 
-                  href={`https://wa.me/${cleanWhatsAppNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '61480802872')}`} 
+                  href={`https://wa.me/${cleanWhatsAppNumber('61480802872')}`} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="text-sm font-bold text-black hover:text-gold transition-colors block"
@@ -251,6 +253,9 @@ export default function ContactPage() {
                     id="select-contact-subject"
                   >
                     <option>General Inquiry</option>
+                    <option>Prop Money Australia Order / Quote</option>
+                    <option>Prop Money Euro Studio Quote</option>
+                    <option>Prop Money UK Studio Quote</option>
                     <option>Bulk Quote / Wholesale Tiers</option>
                     <option>Custom Hand-Aging Request</option>
                     <option>Order Verification / Payment Sent</option>

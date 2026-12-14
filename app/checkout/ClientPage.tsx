@@ -2,12 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { 
   ArrowRight, ShieldCheck, CheckCircle2, Copy, 
-  Send, ExternalLink, HelpCircle, ChevronLeft,
-  X, MessageSquare, Mail, Phone
+  Send, HelpCircle, ChevronLeft,
+  X, Mail, Phone
 } from 'lucide-react';
+import { SiWhatsapp } from '@icons-pack/react-simple-icons';
 import { useCart, ShippingInfo } from '@/context/CartContext';
 import { cleanWhatsAppNumber } from '@/lib/utils';
 
@@ -118,7 +120,7 @@ export default function CheckoutPage() {
         if (method === 'whatsapp' && result.details) {
           // Automatically try to open WhatsApp in a new tab
           const waText = generateWhatsAppMessage(result.details);
-          const waNum = cleanWhatsAppNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "61480802872");
+          const waNum = cleanWhatsAppNumber('61480802872');
           const waUrl = `https://wa.me/${waNum}?text=${waText}`;
           window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
@@ -138,10 +140,10 @@ export default function CheckoutPage() {
     
     let itemsStr = details.items.map((item: any) => {
       let optionsList = [];
-      if (item.options?.aging) optionsList.push(`Treatment: ${item.options.aging}`);
-      if (item.options?.band) optionsList.push(`Band: ${item.options.band}`);
-      if (item.options?.customSerial === 'Custom Specified') {
-        optionsList.push(`Custom Serial: ${item.options.serialText || 'Specified'}`);
+      if (item.options?.packageName) {
+        optionsList.push(
+          `Package: ${item.options.packageName}${item.options.packageValue ? ` (${item.options.packageValue})` : ''}`
+        );
       }
       const optionsStr = optionsList.length > 0 ? ` [${optionsList.join(', ')}]` : '';
       const itemPrice = item.priceAtTimeOfAdding ?? item.product?.price ?? 0;
@@ -189,10 +191,10 @@ _This is an offline order. I am contacting to verify bank transfer / cryptograph
     
     let itemsStr = details.items.map((item: any) => {
       let optionsList = [];
-      if (item.options?.aging) optionsList.push(`Treatment: ${item.options.aging}`);
-      if (item.options?.band) optionsList.push(`Band: ${item.options.band}`);
-      if (item.options?.customSerial === 'Custom Specified') {
-        optionsList.push(`Custom Serial: ${item.options.serialText || 'Specified'}`);
+      if (item.options?.packageName) {
+        optionsList.push(
+          `Package: ${item.options.packageName}${item.options.packageValue ? ` (${item.options.packageValue})` : ''}`
+        );
       }
       const optionsStr = optionsList.length > 0 ? ` [${optionsList.join(', ')}]` : '';
       const itemPrice = item.priceAtTimeOfAdding ?? item.product?.price ?? 0;
@@ -371,13 +373,13 @@ Please confirm receipt of this order and reply with tracking details once transf
             {/* WhatsApp verification checkout */}
             {true && (
               <a
-                href={`https://wa.me/${cleanWhatsAppNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "61480802872")}?text=${generateWhatsAppMessage()}`}
+                href={`https://wa.me/${cleanWhatsAppNumber('61480802872')}?text=${generateWhatsAppMessage()}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 px-6 rounded-xl font-bold text-xs uppercase tracking-widest transition-all shadow-md flex items-center justify-center gap-2 text-center focus:outline-none"
                 id="btn-checkout-whatsapp"
               >
-                <ExternalLink className="w-4 h-4" />
+                <SiWhatsapp title="" aria-hidden="true" color="currentColor" size={16} />
                 Notify Coordinator via WhatsApp
               </a>
             )}
@@ -465,15 +467,15 @@ Please confirm receipt of this order and reply with tracking details once transf
                 className="w-full p-4 border border-gray-100 rounded-2xl flex items-start gap-3.5 transition-all duration-200 text-left hover:bg-zinc-50 hover:border-black hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-black cursor-pointer"
                 id="btn-choose-email"
               >
-                <div className="bg-amber-100/50 text-amber-600 rounded-xl p-2.5 shrink-0">
+                <span className="bg-amber-100/50 text-amber-600 rounded-xl p-2.5 shrink-0 inline-flex items-center justify-center">
                   <Mail className="w-5 h-5" />
-                </div>
-                <div className="space-y-0.5">
+                </span>
+                <span className="space-y-0.5 block">
                   <span className="block font-bold text-xs sm:text-sm text-black">Secure Email Dispatch</span>
                   <span className="block text-[10px] sm:text-xs text-gray-400 font-light leading-relaxed">
                     Sends invoice directly to our dispatch desk via Zoho SMTP server for automated tracking. (Recommended)
                   </span>
-                </div>
+                </span>
               </button>
 
               {/* Option 2: WhatsApp Dispatch */}
@@ -483,15 +485,15 @@ Please confirm receipt of this order and reply with tracking details once transf
                 className="w-full p-4 border border-gray-100 rounded-2xl flex items-start gap-3.5 transition-all duration-200 text-left hover:bg-emerald-50/10 hover:border-[#25D366] hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#25D366] cursor-pointer"
                 id="btn-choose-whatsapp"
               >
-                <div className="bg-emerald-100/50 text-[#25D366] rounded-xl p-2.5 shrink-0">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div className="space-y-0.5">
+                <span className="bg-emerald-100/50 text-[#25D366] rounded-xl p-2.5 shrink-0 inline-flex items-center justify-center">
+                  <SiWhatsapp title="" aria-hidden="true" color="currentColor" size={20} />
+                </span>
+                <span className="space-y-0.5 block">
                   <span className="block font-bold text-xs sm:text-sm text-black">WhatsApp Live Coordinator</span>
                   <span className="block text-[10px] sm:text-xs text-gray-400 font-light leading-relaxed">
                     Pre-fills and formats your complete invoice order details directly into WhatsApp to start a direct secure chat.
                   </span>
-                </div>
+                </span>
               </button>
             </div>
 
@@ -704,17 +706,35 @@ Please confirm receipt of this order and reply with tracking details once transf
             {/* Basket list itemized with option summaries */}
             <div className="space-y-4 divide-y divide-gray-200 max-h-[250px] overflow-y-auto pr-2">
               {cart.map((item) => (
-                <div key={item.id} className="pt-3 first:pt-0 flex gap-3 text-xs justify-between">
-                  <div>
-                    <span className="font-serif font-bold text-black block">{item.product.name} (x{item.quantity})</span>
-                    
-                    {item.options && (
-                      <div className="text-[9px] text-gray-400 mt-0.5 space-y-0.5 font-sans leading-tight">
-                        {item.options.aging && <p>• Aging: {item.options.aging}</p>}
-                        {item.options.band && <p>• Strap: {item.options.band}</p>}
-                        {item.options.customSerial === 'Custom Specified' && <p>• Custom: {item.options.serialText || 'Sequential'}</p>}
-                      </div>
-                    )}
+                <div key={item.id} className="pt-3 first:pt-0 flex gap-3 text-xs justify-between items-start">
+                  <div className="flex gap-3 items-start min-w-0">
+                    <div className="relative w-12 h-12 aspect-square bg-white rounded border border-gray-200 overflow-hidden shrink-0">
+                      {item.product.image ? (
+                        <Image
+                          src={item.product.image}
+                          alt={item.product.name}
+                          fill
+                          sizes="48px"
+                          referrerPolicy="no-referrer"
+                          className="object-cover object-center w-full h-full"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center font-mono text-[8px] text-zinc-500">
+                          PROP
+                        </div>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <span className="font-serif font-bold text-black block">{item.product.name} (x{item.quantity})</span>
+                      
+                      {item.options?.packageName && (
+                        <div className="text-[9px] text-gray-400 mt-0.5 space-y-0.5 font-sans leading-tight">
+                          <p className="text-gray-700 font-medium">
+                            • Package: {item.options.packageName}{item.options.packageValue ? ` (${item.options.packageValue})` : ''}
+                          </p>
+                        </div>
+                      )}
+                    </div>
                   </div>
                   <span className="font-semibold text-black font-mono shrink-0">${((item.priceAtTimeOfAdding ?? item.product?.price ?? 0) * item.quantity).toFixed(2)}</span>
                 </div>
@@ -737,10 +757,10 @@ Please confirm receipt of this order and reply with tracking details once transf
                   }`}
                   id="shipping-option-standard"
                 >
-                  <div className="space-y-0.5">
+                  <span className="space-y-0.5 block">
                     <span className="font-bold text-xs text-black block">Standard Shipping</span>
                     <span className="text-[10px] text-gray-400 block">3-5 business days delivery across Australia</span>
-                  </div>
+                  </span>
                   <span className="font-mono font-bold text-sm text-black shrink-0">$25.00 AUD</span>
                 </button>
 
@@ -754,10 +774,10 @@ Please confirm receipt of this order and reply with tracking details once transf
                   }`}
                   id="shipping-option-express"
                 >
-                  <div className="space-y-0.5">
+                  <span className="space-y-0.5 block">
                     <span className="font-bold text-xs text-black block">Express Shipping</span>
                     <span className="text-[10px] text-gray-400 block">1-2 business days priority express dispatch</span>
-                  </div>
+                  </span>
                   <span className="font-mono font-bold text-sm text-black shrink-0">$60.00 AUD</span>
                 </button>
               </div>
@@ -803,10 +823,10 @@ Please confirm receipt of this order and reply with tracking details once transf
                   onChange={() => setPaymentMethod('bank')}
                   className="mt-1 text-black focus:ring-0 focus:outline-none focus:ring-offset-0 focus:ring-transparent focus:border-transparent cursor-pointer"
                 />
-                <div className="text-xs">
+                <span className="block text-xs">
                   <span className="font-bold text-black block">Direct Bank Transfer (EFT)</span>
-                  <p className="text-gray-400 mt-0.5 leading-tight text-[10px]">Make settlement directly into our Commonwealth Bank vault. Processing takes 12-24 hours.</p>
-                </div>
+                  <span className="block text-gray-400 mt-0.5 leading-tight text-[10px]">Make settlement directly into our Commonwealth Bank vault. Processing takes 12-24 hours.</span>
+                </span>
               </label>
 
               {/* PayID */}
@@ -826,10 +846,10 @@ Please confirm receipt of this order and reply with tracking details once transf
                   onChange={() => setPaymentMethod('payid')}
                   className="mt-1 text-black focus:ring-0 focus:outline-none focus:ring-offset-0 focus:ring-transparent focus:border-transparent cursor-pointer"
                 />
-                <div className="text-xs">
+                <span className="block text-xs">
                   <span className="font-bold text-black block">PayID Instant Requisition</span>
-                  <p className="text-gray-400 mt-0.5 leading-tight text-[10px]">Settles instantly using PayID. Requisition clears and schedules for same-day discrete courier dispatch.</p>
-                </div>
+                  <span className="block text-gray-400 mt-0.5 leading-tight text-[10px]">Settles instantly using PayID. Requisition clears and schedules for same-day discrete courier dispatch.</span>
+                </span>
               </label>
 
               {/* Crypto */}
@@ -849,10 +869,10 @@ Please confirm receipt of this order and reply with tracking details once transf
                   onChange={() => setPaymentMethod('crypto')}
                   className="mt-1 text-black focus:ring-0 focus:outline-none focus:ring-offset-0 focus:ring-transparent focus:border-transparent cursor-pointer"
                 />
-                <div className="text-xs">
+                <span className="block text-xs">
                   <span className="font-bold text-black block">Cryptocurrency (USDT / BTC)</span>
-                  <p className="text-gray-400 mt-0.5 leading-tight text-[10px]">Secure, fast, and anonymous cryptographic settlement via USDT (TRC20) or Bitcoin (BTC).</p>
-                </div>
+                  <span className="block text-gray-400 mt-0.5 leading-tight text-[10px]">Secure, fast, and anonymous cryptographic settlement via USDT (TRC20) or Bitcoin (BTC).</span>
+                </span>
               </label>
 
             </div>

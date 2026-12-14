@@ -6,6 +6,8 @@ import { Sparkles, ShieldAlert, ArrowRight, Film, Star, CheckCircle2 } from 'luc
 import { PRODUCTS, CATEGORIES, Product } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 import JsonLd from '@/components/JsonLd';
+import CategoryDescription from '@/components/CategoryDescription';
+import { getBaseUrl, getDefaultOgImage, toAbsoluteUrl } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ category: string }>;
@@ -13,9 +15,9 @@ interface Props {
 
 export async function generateStaticParams() {
   return [
-    { category: 'australian-notes' },
-    { category: 'bundle-packs' },
-    { category: 'accessories' }
+    { category: 'prop-money-australia' },
+    { category: 'prop-money-euro' },
+    { category: 'prop-money-uk' }
   ];
 }
 
@@ -26,13 +28,14 @@ const CATEGORY_META: Record<string, {
   lead: string;
   keywords: string[];
 }> = {
-  'australian-notes': {
-    title: 'Australian Notes Prop Money | Buy Realistic Old & New Series AUD Props',
-    description: 'Buy RBA-compliant Australian prop money notes ($100, $50, $20, $10 AUD) in classic vintage and next-gen styles. Studio non-glare matte bond paper with express Australian dispatch.',
-    h1: 'Australian Notes Prop Currency',
-    lead: 'Australian Notes Prop Currency refers to camera-ready, high-fidelity replica polymer-look banknotes ($10, $20, $50, $100 AUD) engineered specifically for film, television, theatre, and photography sets. Sourced and printed in Australia on heavy-weight calendered matte bond paper, every note complies strictly with federal Reserve Bank of Australia (RBA) guidelines.',
+  'prop-money-australia': {
+    title: 'Prop Money Australia (AUD Notes)',
+    description: 'Shop camera-ready Prop Money Australia ($10–$100 AUD old and new series) printed on non-glare matte paper under RBA guidelines. Fast AU dispatch.',
+    h1: 'Prop Money Australia',
+    lead: 'Shop camera-ready Prop Money Australia ($10–$100 AUD old and new series) crafted on non-glare matte paper under Reserve Bank of Australia guidelines for film and Screen Australia-calibre shoots.',
     keywords: [
-      'australian notes prop money',
+      'prop money australia',
+      'australian prop money',
       'prop 100 dollar note australia',
       'prop 50 dollar note australia',
       'prop 20 dollar note aud',
@@ -42,32 +45,30 @@ const CATEGORY_META: Record<string, {
       'buy fake australian money props'
     ]
   },
-  'bundle-packs': {
-    title: 'Prop Money Bundle Packs & Production Stacks | Australian Prop Money',
-    description: 'Explore wholesale prop money bundle packs, film crates, and production stacks designed for cinematic heist, vault, and drama scenes with fast nationwide shipping.',
-    h1: 'Production Bundle Packs & Stacks',
-    lead: 'Production Bundle Packs refer to pre-banded, high-volume prop currency stacks, producer kits, and industrial master crates curated for action-heavy heist, bank vault, and casino cinematic sequences. Available in 50-stack and 100-stack reserves matching federal reproduction guidelines.',
+  'prop-money-euro': {
+    title: 'Prop Money Euro (€5–€500 Notes)',
+    description: 'Order realistic Prop Money Euro (€5–€500 studio banknotes) printed on non-reflective matte paper aligned with ECB standards for film and TV shoots.',
+    h1: 'Prop Money Euro',
+    lead: 'Order realistic Prop Money Euro (€5–€500 studio banknotes) printed on non-reflective matte paper aligned with European Central Bank standards for international cinema and IMDb-featured dramas.',
     keywords: [
-      'prop money bundle packs',
-      'prop money stacks australia',
-      'film producer pack prop cash',
-      'millionaire heist master crate',
-      'wholesale prop money australia',
-      'bulk fake money stacks'
+      'prop money euro',
+      'euro prop money australia',
+      'fake euro notes for film',
+      'movie prop euro cash',
+      'stage euro banknotes'
     ]
   },
-  'accessories': {
-    title: 'Prop Money Accessories, Bags & Counters | Australian Prop Money',
-    description: 'Essential production accessories including heavy-duty canvas money bags, heist duffle bags, prop money guns, and motorized cash counters for authentic on-screen realism.',
-    h1: 'Cinematic Accessories & Stunt Props',
-    lead: 'Cinematic Accessories encompass purpose-built production props including heavy-duty canvas dollar-sign bags, industrial heist duffle bags, aluminum presentation briefcases, motorized currency counters, and rapid-fire money pistols engineered to dress high-stakes commercial and film sets.',
+  'prop-money-uk': {
+    title: 'Prop Money UK (£5–£50 GBP Notes)',
+    description: 'Source studio-grade Prop Money UK (£5–£50 British Pound Sterling replica stacks) following Bank of England rules for television and stage shoots.',
+    h1: 'Prop Money UK',
+    lead: 'Source studio-grade Prop Money UK (£5–£50 British Pound Sterling replica stacks) following Bank of England banknote rules for television and BFI stage productions.',
     keywords: [
-      'prop money accessories',
-      'canvas money bag prop',
-      'heist duffle bag prop',
-      'silver aluminium briefcase prop',
-      'prop money counting machine',
-      'prop money gun australia'
+      'prop money uk',
+      'uk prop money australia',
+      'british pound prop money',
+      'fake gbp banknotes for film',
+      'movie prop sterling notes'
     ]
   }
 };
@@ -78,29 +79,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   if (!meta) {
     return {
-      title: 'Category Not Found | Australian Prop Money'
+      title: 'Category Not Found',
+      robots: { index: false, follow: false },
     };
   }
 
-  const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-  const cleanBase = baseUrl.replace(/\/$/, '');
+  const cleanBase = getBaseUrl();
   const categoryUrl = `${cleanBase}/shop/${category}`;
+  const catObj = CATEGORIES.find((c) => c.id === category);
+  const ogImg = catObj?.image ? toAbsoluteUrl(catObj.image) : getDefaultOgImage();
 
   return {
-    title: `${meta.title} | Australian Prop Money`,
+    title: meta.title,
     description: meta.description,
     keywords: meta.keywords,
     alternates: {
       canonical: categoryUrl,
     },
     openGraph: {
-      title: meta.title,
+      title: `${meta.title} | Australian Prop Money`,
       description: meta.description,
       url: categoryUrl,
       type: 'website',
       images: [
         {
-          url: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000',
+          url: ogImg,
           width: 1200,
           height: 630,
           alt: meta.h1,
@@ -109,9 +112,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: meta.title,
+      title: `${meta.title} | Australian Prop Money`,
       description: meta.description,
-      images: ['https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'],
+      images: [ogImg],
     }
   };
 }
@@ -124,12 +127,10 @@ export default async function CategoryPage({ params }: Props) {
     notFound();
   }
 
-  const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-  const cleanBase = baseUrl.replace(/\/$/, '');
+  const cleanBase = getBaseUrl();
   const categoryUrl = `${cleanBase}/shop/${category}`;
 
   const categoryProducts = PRODUCTS.filter((p) => p.category === category);
-  const currentCatObj = CATEGORIES.find((c) => c.id === category);
 
   // Breadcrumb Schema
   const breadcrumbSchema = {
@@ -166,12 +167,13 @@ export default async function CategoryPage({ params }: Props) {
     'url': categoryUrl,
     'mainEntity': {
       '@type': 'ItemList',
+      'numberOfItems': categoryProducts.length,
       'itemListElement': categoryProducts.map((p, index) => ({
         '@type': 'ListItem',
         'position': index + 1,
         'url': `${cleanBase}/product/${p.id}`,
         'name': p.name,
-        'image': p.image
+        'image': toAbsoluteUrl(p.image)
       }))
     }
   };
@@ -209,13 +211,14 @@ export default async function CategoryPage({ params }: Props) {
           <h1 className="font-serif font-bold text-3xl sm:text-4xl text-black tracking-tight">
             {meta.h1}
           </h1>
-          <p className="text-xs sm:text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            {meta.lead}
-          </p>
+          <CategoryDescription
+            categoryId={category}
+            className="text-xs sm:text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed"
+          />
         </div>
 
         {/* Legal Disclaimer Box */}
-        <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center gap-3 text-xs text-yellow-800 leading-relaxed max-w-5xl mx-auto">
+        <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center gap-3 text-xs text-yellow-800 leading-relaxed max-w-7xl mx-auto">
           <ShieldAlert className="w-5 h-5 text-gold shrink-0 mt-0.5 sm:mt-0" />
           <p>
             <strong>Legality Disclaimer:</strong> All currency replicas displayed are strictly for artistic, cinematic, training, and promotional media. They incorporate prominent, un-erasable legal disclaimers stating &quot;NOT LEGAL TENDER&quot;, cannot be mistaken for genuine currency, and are printed on fine matte paper (not genuine polymer).
@@ -223,23 +226,23 @@ export default async function CategoryPage({ params }: Props) {
         </div>
 
         {/* Category Navigation Bar (Clean URLs) */}
-        <div className="max-w-5xl mx-auto bg-gray-50 p-4 rounded-2xl border border-gray-100 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2 w-full sm:w-auto" id="clean-category-links">
+        <div className="max-w-7xl mx-auto bg-gray-50 p-4 rounded-2xl border border-gray-100 flex flex-col items-center justify-center gap-3 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-2 w-full" id="clean-category-links">
             <Link
               href="/shop"
-              className="px-4 py-2 rounded-xl text-xs uppercase tracking-widest font-bold transition-all bg-white hover:bg-gray-100 text-gray-600 border border-gray-200/60"
+              className="px-4 py-3 min-h-[48px] inline-flex items-center justify-center rounded-xl text-xs uppercase tracking-widest font-bold transition-all bg-white hover:bg-gray-100 text-gray-600 border border-gray-200/60"
             >
               All Props
             </Link>
             {[
-              { id: 'australian-notes', label: 'Australian Notes' },
-              { id: 'bundle-packs', label: 'Bundle Packs' },
-              { id: 'accessories', label: 'Accessories' }
+              { id: 'prop-money-australia', label: 'Prop Money Australia' },
+              { id: 'prop-money-euro', label: 'Prop Money Euro' },
+              { id: 'prop-money-uk', label: 'Prop Money UK' }
             ].map((cat) => (
               <Link
                 key={cat.id}
                 href={`/shop/${cat.id}`}
-                className={`px-4 py-2 rounded-xl text-xs uppercase tracking-widest font-bold transition-all ${
+                className={`px-4 py-3 min-h-[48px] inline-flex items-center justify-center rounded-xl text-xs uppercase tracking-widest font-bold transition-all ${
                   category === cat.id
                     ? 'bg-black text-white'
                     : 'bg-white hover:bg-gray-100 text-gray-600 border border-gray-200/60'
@@ -251,47 +254,81 @@ export default async function CategoryPage({ params }: Props) {
           </div>
 
           <span className="text-[11px] font-mono text-gray-400">
-            {categoryProducts.length} Products Available
+            {categoryProducts.length} {categoryProducts.length === 1 ? 'Product' : 'Products'} Available
           </span>
         </div>
 
-        {/* Product Grid */}
-        <div className="space-y-4">
+        {/* Product Grid or Studio Order Callout */}
+        <div className="space-y-4 max-w-7xl mx-auto">
           <h2 className="sr-only">{meta.h1} Inventory</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="category-product-grid">
-            {categoryProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-              />
-            ))}
-          </div>
+          {categoryProducts.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="category-product-grid">
+              {categoryProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="bg-zinc-950 text-white rounded-3xl p-8 sm:p-12 border border-zinc-800 text-center space-y-5 shadow-xl">
+              <span className="inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-gold font-bold bg-gold/10 border border-gold/20 px-3 py-1 rounded-full">
+                Custom Studio &amp; Production Runs
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl font-light">
+                {meta.h1} — Made to Production Spec
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto leading-relaxed">
+                International currency series ({meta.h1}) are printed to order for film, television, theatre, and commercial art departments. Submit your denomination and stack quantities for fast studio dispatch.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <Link
+                  href="/wholesale"
+                  className="bg-gold hover:bg-gold-light text-black px-6 py-3 rounded-xl text-xs uppercase tracking-widest font-bold transition-colors"
+                >
+                  Request Studio Quote
+                </Link>
+                <Link
+                  href="/shop/prop-money-australia"
+                  className="bg-white/10 hover:bg-white/20 text-white border border-white/15 px-6 py-3 rounded-xl text-xs uppercase tracking-widest font-bold transition-colors"
+                >
+                  Browse Prop Money Australia
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Cross Category Linking Hub */}
-        <div className="pt-12 border-t border-gray-100 max-w-5xl mx-auto">
+        <div className="pt-12 border-t border-gray-100 max-w-7xl mx-auto">
           <h2 className="text-xl font-serif font-light text-black mb-6 text-center">
             Explore Other Production Categories
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6">
             {CATEGORIES.filter((c) => c.id !== category).map((otherCat) => (
-              <Link
+              <div
                 key={otherCat.id}
-                href={`/shop/${otherCat.id}`}
-                className="group p-6 rounded-2xl border border-gray-200 bg-white hover:border-gold hover:shadow-md transition-all flex items-center justify-between"
+                className="group p-6 rounded-2xl border border-gray-200 bg-white hover:border-gold hover:shadow-md transition-all flex items-start justify-between gap-4"
               >
-                <div className="space-y-1">
+                <div className="space-y-2">
                   <h3 className="font-serif font-bold text-lg text-black group-hover:text-gold transition-colors">
-                    {otherCat.name}
+                    <Link href={`/shop/${otherCat.id}`} className="hover:text-gold transition-colors">
+                      {otherCat.name}
+                    </Link>
                   </h3>
-                  <p className="text-xs text-gray-500 line-clamp-2 max-w-sm">
-                    {otherCat.description}
-                  </p>
+                  <CategoryDescription
+                    categoryId={otherCat.id}
+                    className="text-xs text-gray-500 leading-relaxed"
+                  />
                 </div>
-                <div className="w-10 h-10 rounded-full bg-zinc-50 border border-zinc-100 flex items-center justify-center text-zinc-500 group-hover:text-gold group-hover:border-gold/30 transition-colors shrink-0">
+                <Link
+                  href={`/shop/${otherCat.id}`}
+                  aria-label={`Explore ${otherCat.name}`}
+                  className="w-10 h-10 rounded-full bg-zinc-50 border border-zinc-100 flex items-center justify-center text-zinc-500 group-hover:text-gold group-hover:border-gold/30 transition-colors shrink-0 mt-1"
+                >
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </Link>
+                </Link>
+              </div>
             ))}
           </div>
         </div>

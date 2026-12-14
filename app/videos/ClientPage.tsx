@@ -115,7 +115,7 @@ export default function VideosPage() {
             </h1>
             
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-light">
-              Direct lens macro evaluation demonstrating the anti-glare matte texture, Reserve Bank legal compliance markings, and true-to-life color reproduction under studio continuous lighting.
+              Direct lens macro evaluation of our flagship <strong className="text-black font-semibold">Prop Money Australia</strong> notes demonstrating the anti-glare matte texture, Reserve Bank legal compliance markings, and true-to-life color reproduction—the exact same studio print standard applied across our <strong className="text-black font-semibold">Prop Money Euro</strong> and <strong className="text-black font-semibold">Prop Money UK</strong> collections.
             </p>
           </div>
 
@@ -190,8 +190,8 @@ export default function VideosPage() {
                   alt={videoData.title}
                   fill
                   priority
-                  unoptimized
-                  sizes="(max-width: 1400px) 100vw, 1400px"
+                  fetchPriority="high"
+                  sizes="(max-width: 1280px) 100vw, 1280px"
                   referrerPolicy="no-referrer"
                   className="object-cover object-center opacity-75 group-hover/poster:scale-105 group-hover/poster:opacity-90 transition-all duration-700 ease-out"
                 />
@@ -324,28 +324,34 @@ export default function VideosPage() {
           <div className="space-y-2 text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2 text-gold text-xs font-mono font-bold uppercase tracking-widest">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Need Custom Stacks for Your Production?</span>
+              <span>Prop Money Australia &bull; Prop Money Euro &bull; Prop Money UK</span>
             </div>
             <h2 className="font-serif text-xl sm:text-2xl font-light text-white" style={{ fontFamily: 'Georgia, serif' }}>
-              Ready-to-Shoot Australian Prop Stacks Delivered Fast
+              Ready-to-Shoot Prop Stacks Delivered Fast
             </h2>
             <p className="text-xs text-zinc-400 font-light max-w-xl">
-              Express overnight delivery to film sets, photo studios, and music video locations across Sydney, Melbourne, Brisbane, and Australia-wide.
+              Express overnight delivery for Prop Money Australia alongside custom studio runs for Prop Money Euro and Prop Money UK across Sydney, Melbourne, Brisbane, and Australia-wide.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
-              href="/shop"
-              className="bg-gold hover:bg-white text-black px-6 py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-colors shadow-lg"
+              href="/shop/prop-money-australia"
+              className="bg-gold hover:bg-white text-black px-5 py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-colors shadow-lg"
             >
-              Browse All Notes
+              Prop Money Australia
             </Link>
             <Link
-              href="/contact"
-              className="bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 px-6 py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-colors"
+              href="/shop/prop-money-euro"
+              className="bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 px-5 py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-colors"
             >
-              Contact Art Dept
+              Prop Money Euro
+            </Link>
+            <Link
+              href="/shop/prop-money-uk"
+              className="bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 px-5 py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-colors"
+            >
+              Prop Money UK
             </Link>
           </div>
         </div>

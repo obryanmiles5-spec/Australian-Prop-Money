@@ -30,7 +30,7 @@ export default function Header() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 select-none group" id="logo-link">
               <div className="w-9 h-9 sm:w-10 sm:h-10 bg-black text-gold rounded-xl flex items-center justify-center border border-gold/20 shadow-sm shrink-0 transition-transform duration-300 group-hover:scale-105">
-                <svg viewBox="0 0 100 100" className="w-6 h-6 fill-none stroke-current" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" className="w-6 h-6 fill-none stroke-current" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="50" cy="50" r="42" stroke="#D4AF37" strokeWidth="4"/>
                   <circle cx="50" cy="50" r="36" stroke="#D4AF37" strokeWidth="1.5" strokeDasharray="3 2"/>
                   <path d="M50 25 L53.5 35 L64 35 L55.5 41 L59 51 L50 45 L41 51 L44.5 41 L36 35 L46.5 35 Z" fill="#D4AF37" stroke="none"/>
@@ -48,7 +48,7 @@ export default function Header() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8">
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8">
               {NAV_ITEMS.map((item) => {
                 const isActive = pathname === item.href;
                 return (
@@ -70,7 +70,7 @@ export default function Header() {
             </nav>
 
             {/* Icons & Mobile Trigger */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1 sm:gap-2">
               
               {/* Wishlist Button */}
               <button
@@ -79,13 +79,13 @@ export default function Header() {
                   setActiveCartTab('wishlist');
                   setIsCartOpen(true);
                 }}
-                className="relative p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-gray-50 rounded-full transition-all duration-300 group focus:outline-none"
+                className="relative p-2.5 min-w-[48px] min-h-[48px] flex items-center justify-center hover:bg-gray-50 rounded-full transition-all duration-300 group focus:outline-none"
                 aria-label={`Open Wishlist (${wishlist.length} saved items)`}
                 id="header-wishlist-btn"
               >
                 <Heart className="w-5.5 h-5.5 text-black group-hover:text-red-500 transition-colors" />
                 {wishlist.length > 0 && (
-                  <span className="absolute top-1 right-1 bg-red-500 text-white font-sans font-bold text-[8px] w-4.5 h-4.5 rounded-full flex items-center justify-center shadow-sm animate-scale-in font-mono">
+                  <span className="absolute top-1.5 right-1.5 bg-red-500 text-white font-sans font-bold text-[8px] w-4.5 h-4.5 rounded-full flex items-center justify-center shadow-sm animate-scale-in font-mono">
                     {wishlist.length}
                   </span>
                 )}
@@ -98,13 +98,13 @@ export default function Header() {
                   setActiveCartTab('cart');
                   setIsCartOpen(true);
                 }}
-                className="relative p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-gray-50 rounded-full transition-all duration-300 group focus:outline-none"
+                className="relative p-2.5 min-w-[48px] min-h-[48px] flex items-center justify-center hover:bg-gray-50 rounded-full transition-all duration-300 group focus:outline-none"
                 aria-label={`Open Shopping Cart (${cartCount} items in bag)`}
                 id="header-cart-btn"
               >
                 <ShoppingBag className="w-5.5 h-5.5 text-black group-hover:text-gold transition-colors" />
                 {cartCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-gold text-black font-sans font-bold text-[8px] w-4.5 h-4.5 rounded-full flex items-center justify-center shadow-sm animate-scale-in font-mono">
+                  <span className="absolute top-1.5 right-1.5 bg-gold text-black font-sans font-bold text-[8px] w-4.5 h-4.5 rounded-full flex items-center justify-center shadow-sm animate-scale-in font-mono">
                     {cartCount}
                   </span>
                 )}
@@ -114,8 +114,10 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-gray-50 rounded-full transition-all duration-300 focus:outline-none"
+                className="lg:hidden p-2.5 min-w-[48px] min-h-[48px] flex items-center justify-center hover:bg-gray-50 rounded-full transition-all duration-300 focus:outline-none"
                 aria-label={isMobileMenuOpen ? "Close main navigation menu" : "Open main navigation menu"}
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-nav-drawer"
                 id="mobile-menu-toggle"
               >
                 {isMobileMenuOpen ? (
@@ -132,6 +134,8 @@ export default function Header() {
 
       {/* Mobile Drawer Menu */}
       <div 
+        id="mobile-nav-drawer"
+        aria-hidden={!isMobileMenuOpen}
         className={`fixed inset-0 z-50 lg:hidden transition-all duration-500 ${
           isMobileMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
@@ -151,12 +155,12 @@ export default function Header() {
           }`}
         >
           <div>
-            <div className="flex items-center justify-between mb-8 pb-4 border-b border-gray-100">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
               <span className="font-serif font-bold text-lg tracking-tight">Navigation</span>
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-700 hover:text-black transition-colors rounded-full"
+                className="p-2 min-w-[48px] min-h-[48px] flex items-center justify-center text-gray-700 hover:text-black transition-colors rounded-full"
                 aria-label="Close navigation menu"
                 id="btn-close-mobile-nav"
               >
@@ -164,7 +168,7 @@ export default function Header() {
               </button>
             </div>
 
-            <nav className="flex flex-col gap-5">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
               {NAV_ITEMS.map((item) => {
                 const isActive = pathname === item.href;
                 return (
@@ -174,7 +178,7 @@ export default function Header() {
                     prefetch={false}
                     id={`mobile-nav-link-${item.label.toLowerCase()}`}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`text-sm uppercase tracking-widest font-bold py-2 border-l-2 pl-4 transition-all duration-300 ${
+                    className={`text-sm uppercase tracking-widest font-bold min-h-[48px] flex items-center border-l-2 pl-4 transition-all duration-300 ${
                       isActive 
                         ? 'text-gold border-gold font-extrabold' 
                         : 'text-gray-700 border-transparent hover:text-gold hover:border-gold/30'

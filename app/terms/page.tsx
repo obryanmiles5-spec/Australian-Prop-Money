@@ -2,26 +2,36 @@ import React from 'react';
 import { Scale, AlertTriangle, ShieldCheck, HelpCircle } from 'lucide-react';
 import { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
+import { getBaseUrl, getDefaultOgImage } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Australian Prop Money',
-  description: 'Terms of service and legal guidelines for purchasing and using our fake australian money prop products.',
+  title: 'Terms of Use & Compliance',
+  description: 'Review terms of service, Crimes (Currency) Act 1981 disclaimers, and lawful film, TV, and training usage terms for Australian Prop Money.',
   alternates: {
     canonical: `${cleanBaseUrl}/terms`,
   },
   openGraph: {
-    title: 'Terms of Service | Australian Prop Money',
-    description: 'Terms of service and legal guidelines for purchasing and using our fake australian money prop products.',
+    title: 'Terms of Use & Compliance | Australian Prop Money',
+    description: 'Lawful film, TV, photography, and training usage agreement and Crimes (Currency) Act 1981 compliance terms.',
     url: `${cleanBaseUrl}/terms`,
     type: 'website',
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: 'Australian Prop Money Terms of Service',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Terms of Service | Australian Prop Money',
-    description: 'Terms of service and legal guidelines for purchasing and using our fake australian money prop products.',
+    title: 'Terms of Use & Compliance | Australian Prop Money',
+    description: 'Terms of service and Crimes (Currency) Act 1981 compliance guidelines for replica studio props.',
+    images: [defaultOgImage],
   },
 };
 

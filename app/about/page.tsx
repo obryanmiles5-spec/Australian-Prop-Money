@@ -1,14 +1,18 @@
 import { Metadata } from 'next';
 import ClientPage from './ClientPage';
 import JsonLd from '@/components/JsonLd';
+import { getBaseUrl, getDefaultOgImage } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'About Us | Leading Supplier of Australian Prop Money & Film Props',
-  description: 'Learn about Australian Prop Money, the leading provider of premium fake australian money prop and replica notes for film, television, and creative productions in Australia.',
+  title: 'About Our Prop Money Studio',
+  description: 'Learn about Australian Prop Money, Australia’s specialist studio supplying RBA, ECB, and Bank of England compliant prop currency for film and TV.',
   keywords: [
+    'prop money australia',
+    'prop money euro',
+    'prop money uk',
     'about australian prop money',
     'prop money supplier australia',
     'sydney prop money manufacturer',
@@ -19,24 +23,24 @@ export const metadata: Metadata = {
     canonical: `${cleanBaseUrl}/about`,
   },
   openGraph: {
-    title: 'About Us | Australian Prop Money',
-    description: 'Learn about Australian Prop Money, the leading provider of premium fake australian money prop and replica notes for film and TV.',
+    title: 'About Our Prop Money Studio | Australian Prop Money',
+    description: 'Australia’s specialist studio supplying RBA, ECB, and Bank of England compliant Prop Money Australia, Euro, and UK for film and TV.',
     url: `${cleanBaseUrl}/about`,
     type: 'website',
     images: [
       {
-        url: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000',
+        url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: 'About Australian Prop Money',
+        alt: 'About Australian Prop Money — Prop Money Australia, Euro & UK',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Us | Australian Prop Money',
-    description: 'Learn about Australian Prop Money, the leading provider of premium fake australian money prop and replica notes.',
-    images: ['https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'],
+    title: 'About Our Prop Money Studio | Australian Prop Money',
+    description: 'Australia’s specialist studio supplying compliant Prop Money Australia, Prop Money Euro, and Prop Money UK for film and TV.',
+    images: [defaultOgImage],
   },
 };
 
@@ -64,7 +68,7 @@ export default function Page() {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     'name': 'About Australian Prop Money',
-    'description': 'Leading supplier of camera-ready, RBA-compliant Australian replica currency for entertainment productions.',
+    'description': 'Leading supplier of camera-ready, compliant Prop Money Australia, Prop Money Euro, and Prop Money UK replica currency for entertainment productions.',
     'url': `${cleanBaseUrl}/about`,
     'mainEntity': {
       '@type': 'Organization',

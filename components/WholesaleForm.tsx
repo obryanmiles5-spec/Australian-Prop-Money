@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ChevronRight, ChevronLeft, CheckCircle2, Send, ShieldCheck, Mail, Phone, MessageSquare } from 'lucide-react';
+import { ChevronRight, ChevronLeft, CheckCircle2, Send, ShieldCheck, Mail, Phone } from 'lucide-react';
+import { SiWhatsapp } from '@icons-pack/react-simple-icons';
 
 export default function WholesaleForm() {
   const [step, setStep] = useState(1);
@@ -113,7 +114,7 @@ export default function WholesaleForm() {
             Wholesale & Bulk Production Quote
           </h3>
           <p className="text-xs text-gray-400 leading-relaxed max-w-md">
-            For production orders exceeding $500, custom aging treatments, or complex vault scene setups, please complete our express quoting form.
+            For bulk Prop Money Australia, Prop Money Euro, or Prop Money UK orders exceeding $500, custom aging treatments, or complex vault scene setups, please complete our express quoting form.
           </p>
         </div>
 
@@ -183,7 +184,7 @@ export default function WholesaleForm() {
                 className="bg-black hover:bg-gold text-white hover:text-black px-6 py-3 rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2"
                 id="btn-wholesale-wa"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-500" />
+                <SiWhatsapp title="" aria-hidden="true" color="currentColor" size={16} className="text-[#25D366] shrink-0" />
                 WhatsApp Priority
               </a>
               <a
@@ -287,7 +288,7 @@ export default function WholesaleForm() {
                         { val: 'under-10-stacks', label: 'Under 10 Stacks' },
                         { val: '10-50-stacks', label: '10 to 50 Stacks' },
                         { val: '50-100-stacks', label: '50 to 100 Stacks' },
-                        { val: 'briefcases-full', label: 'Briefcases / Vault Layouts' },
+                        { val: 'vault-layouts', label: '100+ Stacks / Vault Layouts' },
                       ].map((item) => (
                         <label 
                           key={item.val} 
@@ -312,9 +313,9 @@ export default function WholesaleForm() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] uppercase font-bold text-gray-500 block mb-2">Denominations Required (Select all that apply)</label>
+                    <label className="text-[10px] uppercase font-bold text-gray-500 block mb-2">Currency &amp; Denominations Required (Select all that apply)</label>
                     <div className="flex flex-wrap gap-2">
-                      {['$100 Notes', '$50 Notes', '$20 Notes', '$10 Notes', '$5 Notes'].map((denom) => {
+                      {['$100 AUD Notes', '$50 AUD Notes', '$20 AUD Notes', '$10 AUD Notes', 'Prop Money Euro (€10–€200)', 'Prop Money UK (£10–£50 GBP)'].map((denom) => {
                         const isChecked = formData.denominations.includes(denom);
                         return (
                           <button
@@ -326,7 +327,7 @@ export default function WholesaleForm() {
                                 ? 'bg-black border-black text-white font-bold' 
                                 : 'bg-gray-50 border-gray-200 text-gray-600 hover:border-black'
                             }`}
-                            id={`btn-wholesale-denom-${denom.replace('$', '')}`}
+                            id={`btn-wholesale-denom-${denom.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                           >
                             {denom}
                           </button>

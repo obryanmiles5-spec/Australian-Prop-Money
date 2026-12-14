@@ -1,17 +1,16 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { Product } from '@/lib/products';
+import { Product, PRODUCTS } from '@/lib/products';
 
 export interface CartItem {
   id: string; // Unique combination of product and selected variations
   product: Product;
   quantity: number;
   options?: {
-    aging?: string; // Standard Clean, Light Circulation, Heavy Distress, Burned/Damaged
-    band?: string; // Standard Paper, Reserve Bank, Loose
-    customSerial?: string; // Standard Sequential, Custom Specified
-    serialText?: string; // If custom specified
+    packageName?: string;
+    packageValue?: string;
+    packagePrice?: number;
   };
   priceAtTimeOfAdding: number; // Base price plus any selected variation upcharges
 }
@@ -102,28 +101,30 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const savedWishlist = localStorage.getItem('amp_wishlist');
     const savedRecentlyViewed = localStorage.getItem('amp_recently_viewed');
 
+    const validProductIds = new Set(PRODUCTS.map((p) => p.id));
+
     const timer = setTimeout(() => {
       if (savedCart) {
         try {
           const parsed = JSON.parse(savedCart);
           if (Array.isArray(parsed)) {
-            const migrated = parsed.map((item: any) => {
-              if (item && item.priceAtTimeOfAdding === undefined) {
-                // Calculate dynamic price based on the product and options
-                const basePrice = item.product?.price ?? 0;
-                let finalPrice = basePrice;
-                if (item.options?.aging === 'Light Circulation') finalPrice += 5.00;
-                if (item.options?.aging === 'Heavy Distress') finalPrice += 10.00;
-                if (item.options?.aging === 'Burned/Damaged') finalPrice += 15.00;
-                if (item.options?.customSerial === 'Custom Specified') finalPrice += 15.00;
-                
-                return {
-                  ...item,
-                  priceAtTimeOfAdding: finalPrice
-                };
-              }
-              return item;
-            });
+            const migrated = parsed
+              .filter((item: any) => item?.product?.id && validProductIds.has(item.product.id))
+              .map((item: any) => {
+                if (item && item.priceAtTimeOfAdding === undefined) {
+                  // Calculate dynamic price based on the product and package option
+                  const basePrice =
+                    typeof item.options?.packagePrice === 'number' && Number.isFinite(item.options.packagePrice)
+                      ? item.options.packagePrice
+                      : (item.product?.price ?? 0);
+
+                  return {
+                    ...item,
+                    priceAtTimeOfAdding: basePrice
+                  };
+                }
+                return item;
+              });
             setCart(migrated);
           }
         } catch (e) {
@@ -136,14 +137,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       if (savedWishlist) {
         try {
-          setWishlist(JSON.parse(savedWishlist));
+          const parsedWishlist = JSON.parse(savedWishlist);
+          if (Array.isArray(parsedWishlist)) {
+            setWishlist(parsedWishlist.filter((id: unknown) => typeof id === 'string' && validProductIds.has(id)));
+          }
         } catch (e) {
           console.error('Failed to parse wishlist', e);
         }
       }
       if (savedRecentlyViewed) {
         try {
-          setRecentlyViewed(JSON.parse(savedRecentlyViewed));
+          const parsedRecent = JSON.parse(savedRecentlyViewed);
+          if (Array.isArray(parsedRecent)) {
+            setRecentlyViewed(parsedRecent.filter((p: any) => p?.id && validProductIds.has(p.id)));
+          }
         } catch (e) {
           console.error('Failed to parse recently viewed', e);
         }
@@ -159,24 +166,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('amp_cart', JSON.stringify(newCart));
   };
 
-  // Helper to compute dynamic item price based on selected options
+  // Helper to compute dynamic item price based on selected package
   const calculateItemPrice = (product: Product, options?: CartItem['options']): number => {
-    let finalPrice = product.price;
-    if (options?.aging === 'Light Circulation') finalPrice += 5.00;
-    if (options?.aging === 'Heavy Distress') finalPrice += 10.00;
-    if (options?.aging === 'Burned/Damaged') finalPrice += 15.00;
-    if (options?.customSerial === 'Custom Specified') finalPrice += 15.00;
-    return finalPrice;
+    return typeof options?.packagePrice === 'number' && Number.isFinite(options.packagePrice)
+      ? options.packagePrice
+      : product.price;
   };
 
   // Helper to generate unique cart item ID
   const generateCartItemId = (productId: string, options?: CartItem['options']): string => {
     if (!options) return productId;
     const sortedOptionsStr = Object.entries(options)
+      .filter(([, v]) => v !== undefined && v !== '')
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([k, v]) => `${k}:${v}`)
       .join('|');
-    return `${productId}_${sortedOptionsStr}`;
+    return sortedOptionsStr ? `${productId}_${sortedOptionsStr}` : productId;
   };
 
   const addToCart = (product: Product, quantity: number, options?: CartItem['options']) => {
@@ -322,7 +327,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     };
 
     try {
-      // Dispatch consolidated order notification & confirmation through Zoho SMTP
+      // Dispatch order submission to backend API route
       const res = await fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

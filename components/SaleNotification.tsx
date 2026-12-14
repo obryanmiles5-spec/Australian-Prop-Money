@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { ShoppingBag, X, Check } from 'lucide-react';
+
+const emptySubscribe = () => () => {};
 
 interface SaleItem {
   location: string;
@@ -23,22 +25,28 @@ const AustralianSales: SaleItem[] = [
 ];
 
 export default function SaleNotification() {
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [currentSale, setCurrentSale] = useState<SaleItem | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [isDismissed, setIsDismissed] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        return sessionStorage.getItem('amp_sale_notification_dismissed') === 'true';
-      } catch (e) {
-        return false;
-      }
-    }
-    return false;
-  });
+  const [isDismissed, setIsDismissed] = useState<boolean>(false);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (isDismissed) return;
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem('amp_sale_notification_dismissed') === 'true';
+    } catch {
+      dismissed = false;
+    }
+
+    if (dismissed) {
+      const dismissTimer = setTimeout(() => setIsDismissed(true), 0);
+      return () => clearTimeout(dismissTimer);
+    }
 
     // Show first notification after 6 seconds
     const initialDelay = setTimeout(() => {
@@ -47,7 +55,7 @@ export default function SaleNotification() {
     }, 6000);
 
     return () => clearTimeout(initialDelay);
-  }, [isDismissed]);
+  }, []);
 
   useEffect(() => {
     if (isDismissed || !isVisible) return;
@@ -86,7 +94,7 @@ export default function SaleNotification() {
     }
   };
 
-  if (isDismissed || !currentSale) return null;
+  if (!mounted || isDismissed || !currentSale) return null;
 
   return (
     <div className="fixed bottom-6 left-6 z-[9999] pointer-events-none max-w-[340px] w-full px-4 sm:px-0" id="sale-notif-container">
@@ -131,12 +139,13 @@ export default function SaleNotification() {
 
             {/* Dismiss Button */}
             <button
+              type="button"
               onClick={handleDismiss}
-              className="absolute top-3 right-3 text-zinc-500 hover:text-zinc-200 p-1 rounded-full transition-colors focus:outline-none"
+              className="absolute top-1 right-1 text-zinc-400 hover:text-zinc-100 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full transition-colors focus:outline-none"
               id="btn-close-sale-notification"
               aria-label="Dismiss notification"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           </motion.div>
         )}

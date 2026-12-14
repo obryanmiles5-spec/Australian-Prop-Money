@@ -1,17 +1,20 @@
 import { Metadata } from 'next';
-import { Suspense } from 'react';
 import ClientPage from './ClientPage';
 import JsonLd from '@/components/JsonLd';
 import { PRODUCTS } from '@/lib/products';
+import { getBaseUrl, getDefaultOgImage, toAbsoluteUrl } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'Shop Australian Prop Money | Buy Realistic Fake Australian Money Props & USD Stacks',
-  description: 'Shop our premium collection of Australian prop money, fake australian money prop notes, old/new AUD designs ($100, $50, $20, $10), USD prop cash, and heist bundle crates. Engineered for 4K cameras with RBA-compliant non-glare prints.',
+  title: 'Shop Prop Money Australia, Euro & UK',
+  description: 'Shop camera-ready Prop Money Australia ($10–$100 AUD), Prop Money Euro, and Prop Money UK studio banknotes engineered with non-glare matte prints.',
     keywords: [
     'shop australian prop money',
+    'prop money australia',
+    'prop money euro',
+    'prop money uk',
     'buy prop money australia',
     'australian prop money for sale',
     'fake australian money prop',
@@ -23,39 +26,49 @@ export const metadata: Metadata = {
     'aus prop money shop',
     'buy fake $100 notes australia',
     'buy fake $50 notes australia',
-    'prop american money shop',
-    'wholesale prop cash australia',
-    'bag of fake money',
-    'fake usd',
-    'fake us dollars',
-    'american fake money'
+    'wholesale prop cash australia'
   ],
   alternates: {
     canonical: `${cleanBaseUrl}/shop`,
   },
   openGraph: {
-    title: 'Shop Australian Prop Money | Buy Realistic Fake Australian Money Props',
-    description: 'Shop our premium collection of Australian prop money, fake australian money prop notes, AUD designs, USD prop cash, and heist bundle crates.',
+    title: 'Shop Prop Money Australia, Euro & UK | Australian Prop Money',
+    description: 'Browse RBA, ECB, and Bank of England compliant Prop Money Australia, Prop Money Euro, and Prop Money UK studio stacks.',
     url: `${cleanBaseUrl}/shop`,
     type: 'website',
     images: [
       {
-        url: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000',
+        url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: 'Shop Australian Prop Money Catalog',
+        alt: 'Shop Prop Money Australia, Prop Money Euro & Prop Money UK Catalog',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shop Australian Prop Money | Buy Realistic Fake Australian Money Props',
-    description: 'Shop our premium collection of australian prop money, au prop money, and aus prop money bundles.',
-    images: ['https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'],
+    title: 'Shop Prop Money Australia, Euro & UK | Australian Prop Money',
+    description: 'Browse camera-ready Prop Money Australia, Prop Money Euro, and Prop Money UK studio banknotes.',
+    images: [defaultOgImage],
   },
 };
 
-export default function Page() {
+interface ShopPageProps {
+  searchParams?: Promise<{
+    category?: string;
+    denom?: string;
+    search?: string;
+    q?: string;
+  }>;
+}
+
+export default async function Page({ searchParams }: ShopPageProps) {
+  const resolvedParams = searchParams ? await searchParams : {};
+  const rawCategory = (resolvedParams.category || 'all').trim();
+  const initialCategory = rawCategory === 'australian-notes' ? 'prop-money-australia' : rawCategory;
+  const initialDenom = (resolvedParams.denom || 'all').trim();
+  const initialSearch = (resolvedParams.search || resolvedParams.q || '').trim();
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -78,17 +91,18 @@ export default function Page() {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    'name': 'Australian Prop Money Catalog',
-    'description': 'Complete inventory of RBA compliant Australian prop money notes, bundles, and accessories.',
+    'name': 'Prop Money Australia, Prop Money Euro & Prop Money UK Catalog',
+    'description': 'Complete inventory of RBA, ECB, and Bank of England compliant Prop Money Australia, Prop Money Euro, and Prop Money UK notes for film and television.',
     'url': `${cleanBaseUrl}/shop`,
     'mainEntity': {
       '@type': 'ItemList',
+      'numberOfItems': PRODUCTS.length,
       'itemListElement': PRODUCTS.map((p, index) => ({
         '@type': 'ListItem',
         'position': index + 1,
         'url': `${cleanBaseUrl}/product/${p.id}`,
         'name': p.name,
-        'image': p.image
+        'image': toAbsoluteUrl(p.image)
       }))
     }
   };
@@ -97,9 +111,12 @@ export default function Page() {
     <>
       <JsonLd schema={breadcrumbSchema} />
       <JsonLd schema={collectionSchema} />
-      <Suspense fallback={<div className="p-12 text-center">Loading shop...</div>}>
-        <ClientPage />
-      </Suspense>
+      <ClientPage
+        key={`${initialCategory}:${initialDenom}:${initialSearch}`}
+        initialCategory={initialCategory}
+        initialDenom={initialDenom}
+        initialSearch={initialSearch}
+      />
     </>
   );
 }

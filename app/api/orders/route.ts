@@ -1,19 +1,22 @@
 import { NextResponse } from 'next/server';
 import {
   escapeHtml,
+  getSiteUrl,
   isValidEmail,
   sanitizeHeaderValue,
-  sendZohoMail,
-  SITE_CANONICAL_EMAIL,
-} from '@/lib/zoho-mail';
+  sendMail,
+} from '@/lib/mailer';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+const RECIPIENT_EMAIL = 'info@australianpropmoney.org';
 
 export async function POST(request: Request) {
   try {
-    const orderData = await request.json();
+    const orderData = await request.json().catch(() => null);
     if (!orderData || typeof orderData !== 'object') {
-      return NextResponse.json({ error: 'Invalid order payload' }, { status: 400 });
+      return NextResponse.json({ success: false, error: 'Invalid order payload' }, { status: 400 });
     }
 
     const orderId = sanitizeHeaderValue(
@@ -36,6 +39,7 @@ export async function POST(request: Request) {
         ? 'Express Shipping ($60.00 AUD)'
         : 'Standard Shipping ($25.00 AUD)';
     const paymentMethod = sanitizeHeaderValue(orderData.paymentMethod || 'Bank Transfer', 40).toUpperCase();
+    const siteUrl = getSiteUrl();
 
     const safeOrderId = escapeHtml(orderId);
     const safeTotal = escapeHtml(total);
@@ -44,6 +48,7 @@ export async function POST(request: Request) {
     const safeCustomerPhone = escapeHtml(customerPhone);
     const safeShippingTier = escapeHtml(shippingTier);
     const safePaymentMethod = escapeHtml(paymentMethod);
+    const safeSiteUrl = siteUrl ? escapeHtml(siteUrl) : '';
 
     const items = Array.isArray(orderData.items) ? orderData.items : [];
     let itemsHtml = '';
@@ -56,10 +61,16 @@ export async function POST(request: Request) {
           const itemPrice = Number(item.priceAtTimeOfAdding ?? item.product?.price ?? 0) || 0;
           const sub = (itemPrice * qty).toFixed(2);
           const prodName = escapeHtml(item.product?.name || 'Replica Note Stack');
+          const pkgInfo = item.options?.packageName
+            ? `<div style="font-size:11px; color:#666; margin-top:2px;">Package: ${escapeHtml(item.options.packageName)}${
+                item.options.packageValue ? ` (${escapeHtml(item.options.packageValue)})` : ''
+              }</div>`
+            : '';
           return `
           <tr>
             <td style="padding: 10px; border-bottom: 1px solid #eee; font-family: sans-serif; font-size: 13px;">
               <strong>${prodName}</strong>
+              ${pkgInfo}
             </td>
             <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: center; font-family: sans-serif; font-size: 13px;">
               x${qty}
@@ -77,7 +88,14 @@ export async function POST(request: Request) {
           const qty = Math.max(1, Number(item.quantity) || 1);
           const itemPrice = Number(item.priceAtTimeOfAdding ?? item.product?.price ?? 0) || 0;
           const prodName = sanitizeHeaderValue(item.product?.name || 'Replica Note Stack', 120);
-          return `- ${qty}x ${prodName} ($${(itemPrice * qty).toFixed(2)} AUD)`;
+          const pkgLabel = item.options?.packageName
+            ? ` [${sanitizeHeaderValue(item.options.packageName, 60)}${
+                item.options.packageValue
+                  ? ` - ${sanitizeHeaderValue(item.options.packageValue, 60)}`
+                  : ''
+              }]`
+            : '';
+          return `- ${qty}x ${prodName}${pkgLabel} ($${(itemPrice * qty).toFixed(2)} AUD)`;
         })
         .join('\n');
     } else {
@@ -90,13 +108,12 @@ export async function POST(request: Request) {
 
     const emailHtml = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 620px; margin: 0 auto; border: 1px solid #e0e0e0; padding: 25px 30px; border-radius: 12px; background-color: #ffffff; color: #111;">
-        
         <div style="border-bottom: 2px solid #d4af37; padding-bottom: 15px; margin-bottom: 20px;">
           <h2 style="color: #000; font-family: Georgia, serif; font-weight: normal; font-size: 22px; margin: 0 0 4px 0;">
             Australian Prop Money — New Order
           </h2>
           <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #888; font-family: monospace;">
-            Official Order Desk • ${SITE_CANONICAL_EMAIL}
+            Official Order Desk • ${RECIPIENT_EMAIL}${safeSiteUrl ? ` • ${safeSiteUrl}` : ''}
           </span>
         </div>
 
@@ -154,10 +171,8 @@ export async function POST(request: Request) {
         </div>
 
         <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #eee; font-size: 11px; color: #888; text-align: center;">
-          <p style="margin: 0 0 4px 0;">Dispatched to Zoho Mail at <strong>${SITE_CANONICAL_EMAIL}</strong>.</p>
-          <p style="margin: 0; color: #aaa;">Australian Prop Money • Sydney, Australia</p>
+          <p style="margin: 0; color: #999;">Australian Prop Money &bull; Sydney, Australia${safeSiteUrl ? ` &bull; ${safeSiteUrl}` : ''}</p>
         </div>
-
       </div>
     `;
 
@@ -170,35 +185,36 @@ export async function POST(request: Request) {
       `Shipping: ${shippingTier}`,
       `Payment: ${paymentMethod}`,
       `Total: $${total} AUD`,
+      siteUrl ? `Site: ${siteUrl}` : '',
       `Items:\n${itemsPlainText}`,
-    ].join('\n');
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-    const zohoResult = await sendZohoMail({
+    const result = await sendMail({
+      to: RECIPIENT_EMAIL,
+      replyTo: validEmail || undefined,
       subject: emailSubject,
       html: emailHtml,
       text: emailText,
-      replyTo: validEmail ? `"${customerName.replace(/"/g, '')}" <${validEmail}>` : SITE_CANONICAL_EMAIL,
-      senderLabel: `New Order #${orderId}`,
-      priority: 'high',
     });
 
-    if (!zohoResult.success) {
+    if (!result.success) {
       return NextResponse.json(
-        { success: false, error: 'Failed to deliver order notification to Zoho Mail.' },
-        { status: 502 }
+        { success: false, error: 'Failed to deliver order notification.' },
+        { status: 500 }
       );
     }
 
     return NextResponse.json({
       success: true,
       orderId,
-      dispatchedToZoho: !zohoResult.simulated,
-      simulated: Boolean(zohoResult.simulated),
+      messageId: result.messageId,
     });
   } catch (error: unknown) {
-    console.error('Failed to process Zoho order notification:', error);
+    console.error('[API Orders] Failed to process order notification:', error);
     return NextResponse.json(
-      { error: 'An error occurred while processing the order notification.' },
+      { success: false, error: 'An error occurred while processing the order notification.' },
       { status: 500 }
     );
   }

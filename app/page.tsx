@@ -2,14 +2,25 @@ import { Metadata } from 'next';
 import ClientPage from './ClientPage';
 import JsonLd from '@/components/JsonLd';
 import { FAQS, PRODUCTS } from '@/lib/products';
+import { getBaseUrl, getDefaultOgImage, toAbsoluteUrl } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'Australian Prop Money | Buy Prop Money Australia | RBA Compliant Prop Notes',
-  description: 'Australia’s #1 trusted source to buy prop money in Australia. RBA-compliant prop 100, 50, 20 dollar notes, new series 100 AUD prop money stacks, briefcase bundles & prop cash for film, TV, music videos, and training. Next day delivery & Afterpay.',
+  title: {
+    absolute: 'Australian Prop Money | Prop Money Australia, Euro & UK',
+  },
+  description: 'Buy RBA-compliant Prop Money Australia ($10–$100 AUD), Prop Money Euro, and Prop Money UK for film, TV, music videos, and training. Fast AU delivery.',
   keywords: [
+    'prop money australia',
+    'prop money euro',
+    'prop money uk',
+    'buy prop money euro',
+    'buy prop money uk',
+    'euro prop money',
+    'uk prop money',
+    'british pound prop money',
     'is prop money legal in australia',
     'rba prop money reproduction rules',
     'reserve bank of australia prop money guidelines',
@@ -25,14 +36,12 @@ export const metadata: Metadata = {
     'photography prop money aud',
     'tv production money props brisbane',
     'prank prop money australia',
-    'aud money gun prop cash',
     'prop 100 dollar note australia',
     'prop 50 dollar note australia',
     'prop 20 dollar note aud',
     'australian 100 dollar prop notes',
     'new series 100 aud prop money',
     'prop money 10000 stack aud',
-    'prop money briefcase bundle australia',
     'full print prop money aud',
     'double sided prop money australia',
     'blank filler prop money stacks australia',
@@ -63,24 +72,24 @@ export const metadata: Metadata = {
     canonical: cleanBaseUrl,
   },
   openGraph: {
-    title: 'Australian Prop Money | #1 Fake Australian Money Prop Notes & AU Prop Stacks',
-    description: 'Buy premium Australian prop money, fake australian money prop notes, and prop bundles for film, TV, music videos, and photography. Non-glare matte paper conforming to RBA guidelines.',
+    title: 'Australian Prop Money | Prop Money Australia, Euro & UK',
+    description: 'Buy camera-ready RBA-compliant Prop Money Australia, Prop Money Euro, and Prop Money UK for film, TV, music videos, and photography.',
     url: cleanBaseUrl,
     type: 'website',
     images: [
       {
-        url: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000',
+        url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: 'Australian Prop Money Stacks',
+        alt: 'Prop Money Australia, Prop Money Euro & Prop Money UK Stacks',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Australian Prop Money | Best Fake Australian Money Prop Notes',
-    description: 'Buy premium Australian prop money and fake australian money prop notes for film, TV, music videos, and photography. Conforming to RBA legal rules.',
-    images: ['https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'],
+    title: 'Australian Prop Money | Prop Money Australia, Euro & UK',
+    description: 'Buy camera-ready RBA-compliant Prop Money Australia, Prop Money Euro, and Prop Money UK for film, TV, music videos, and photography.',
+    images: [defaultOgImage],
   },
 };
 
@@ -98,23 +107,66 @@ export default function Page() {
     }))
   };
 
+  const featuredIds = [
+    '100-aud-new-prop-money',
+    '50-euro-prop-money',
+    '50-gbp-prop-money',
+    '50-aud-new-prop-money',
+    '100-euro-prop-money',
+    '20-gbp-prop-money',
+    '20-aud-new-prop-money',
+    '20-euro-prop-money',
+  ];
+  const featuredProducts = featuredIds
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is (typeof PRODUCTS)[number] => Boolean(p));
+
   const featuredItemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    'name': 'Featured Australian Prop Money Notes',
-    'itemListElement': PRODUCTS.slice(0, 6).map((p, index) => ({
+    'name': 'Featured Prop Collections — Australia, Euro & UK',
+    'numberOfItems': featuredProducts.length,
+    'itemListElement': featuredProducts.map((p, index) => ({
       '@type': 'ListItem',
       'position': index + 1,
       'url': `${cleanBaseUrl}/product/${p.id}`,
       'name': p.name,
-      'image': p.image
+      'image': toAbsoluteUrl(p.image)
     }))
+  };
+
+  const categoryListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    'name': 'Prop Money Australia, Prop Money Euro & Prop Money UK Categories',
+    'numberOfItems': 3,
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'url': `${cleanBaseUrl}/shop/prop-money-australia`,
+        'name': 'Prop Money Australia'
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'url': `${cleanBaseUrl}/shop/prop-money-euro`,
+        'name': 'Prop Money Euro'
+      },
+      {
+        '@type': 'ListItem',
+        'position': 3,
+        'url': `${cleanBaseUrl}/shop/prop-money-uk`,
+        'name': 'Prop Money UK'
+      }
+    ]
   };
 
   return (
     <>
       <JsonLd schema={faqSchema} />
       <JsonLd schema={featuredItemListSchema} />
+      <JsonLd schema={categoryListSchema} />
       <ClientPage />
     </>
   );

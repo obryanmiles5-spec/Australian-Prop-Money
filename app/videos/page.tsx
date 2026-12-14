@@ -1,14 +1,17 @@
 import { Metadata } from 'next';
 import ClientPage from './ClientPage';
 import JsonLd from '@/components/JsonLd';
+import { getBaseUrl } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
 
 export const metadata: Metadata = {
-  title: 'Reviewing Prop Money Notes 20s, 50, and 100s | Australian Prop Money',
-  description: 'Watch the 4K studio camera test reviewing realistic Australian prop money notes ($20, $50, and $100 notes) under direct macro lenses, demonstrating anti-glare matte coating and RBA legal compliance.',
+  title: '4K Prop Money Video Showcase',
+  description: 'Watch our 4K studio camera test reviewing realistic Prop Money Australia ($20, $50, and $100 notes) under macro lighting with zero-glare matte ink.',
   keywords: [
+    'prop money australia',
+    'prop money euro',
+    'prop money uk',
     'reviewing prop money notes',
     'australian prop money 20s 50s 100s',
     'prop money camera test',
@@ -19,8 +22,8 @@ export const metadata: Metadata = {
     canonical: `${cleanBaseUrl}/videos`,
   },
   openGraph: {
-    title: 'Reviewing Prop Money Notes 20s, 50, and 100s | Australian Prop Money',
-    description: 'Watch the 4K studio camera test reviewing realistic Australian prop money notes ($20, $50, and $100 notes) under direct macro lenses.',
+    title: '4K Prop Money Video Showcase | Australian Prop Money',
+    description: 'Watch our 4K studio camera test reviewing realistic Prop Money Australia notes ($20, $50, and $100) under direct macro lenses.',
     url: `${cleanBaseUrl}/videos`,
     type: 'website',
     images: [
@@ -34,8 +37,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Reviewing Prop Money Notes 20s, 50, and 100s | Australian Prop Money',
-    description: 'Watch the 4K studio camera test reviewing realistic Australian prop money notes ($20, $50, and $100 notes).',
+    title: '4K Prop Money Video Showcase | Australian Prop Money',
+    description: 'Watch our 4K studio camera test reviewing realistic Prop Money Australia notes ($20, $50, and $100) under studio lighting.',
     images: ['https://lh3.googleusercontent.com/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG'],
   },
 };
@@ -67,9 +70,8 @@ export default function Page() {
     'description': '4K macro camera test reviewing realistic Australian prop money notes ($20, $50, and $100 notes) under direct studio lighting.',
     'thumbnailUrl': ['https://lh3.googleusercontent.com/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG'],
     'uploadDate': '2026-07-20T10:00:00+10:00',
-    'duration': 'PT1M30S',
-    'contentUrl': `${cleanBaseUrl}/videos`,
-    'embedUrl': `${cleanBaseUrl}/videos`,
+    'duration': 'PT4M15S',
+    'embedUrl': 'https://drive.google.com/file/d/1i3Rr-xJh9n_gvbAbtlwupWA6-GPB--GG/preview',
     'publisher': {
       '@type': 'Organization',
       'name': 'Australian Prop Money',

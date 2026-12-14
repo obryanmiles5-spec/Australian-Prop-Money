@@ -3,7 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 
-import { ShieldCheck, HelpCircle, Eye, Scale, Users, Award, Landmark } from 'lucide-react';
+import Link from 'next/link';
+import { ShieldCheck, HelpCircle, Eye, Scale, Users, Award, Landmark, ArrowRight, Check } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -11,12 +12,14 @@ export default function AboutPage() {
       
       {/* Page Header */}
       <div className="space-y-4 text-center max-w-3xl mx-auto">
-        <span className="text-gold font-mono uppercase tracking-widest text-xs font-semibold block">Behind the Camera</span>
+        <span className="text-gold font-mono uppercase tracking-widest text-xs font-semibold block">
+          Prop Money Australia &bull; Prop Money Euro &bull; Prop Money UK
+        </span>
         <h1 className="font-serif font-bold text-3xl sm:text-4xl text-black tracking-tight">
           About Australian Prop Money
         </h1>
         <p className="text-xs sm:text-sm text-gray-500 max-w-2xl mx-auto leading-relaxed">
-          Crafting the highest quality, color-calibrated australian prop money for television, film, theatre, and training across Oceania while prioritizing federal compliance. We are your trusted source for prop money australia.
+          Crafting the highest quality, color-calibrated australian prop money for television, film, theatre, and training across Oceania while prioritizing federal compliance. We are your trusted source for <Link href="/shop/prop-money-australia" className="text-black font-semibold underline decoration-gold/70 underline-offset-2 hover:text-gold">Prop Money Australia</Link>, alongside studio-grade <Link href="/shop/prop-money-euro" className="text-black font-semibold underline decoration-gold/70 underline-offset-2 hover:text-gold">Prop Money Euro</Link> and <Link href="/shop/prop-money-uk" className="text-black font-semibold underline decoration-gold/70 underline-offset-2 hover:text-gold">Prop Money UK</Link>.
         </p>
       </div>
 
@@ -50,7 +53,7 @@ export default function AboutPage() {
             Founded in Sydney in 2021 by a team of veteran cinematic prop masters, Australian Prop Money was born out of frustration with poor-quality imports. Standard replica notes often look reflective under direct studio lighting or lack color accuracy, resulting in artificial-looking frames in 4K resolution.
           </p>
           <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
-            We spent two years testing and calibrating paper weights, non-glossy binders, and organic matte inks to replicate the precise organic feel and camera-response of genuine bills without violating currency guidelines. Today, our products are the first choice for independent creators and major production studios alike.
+            We spent two years testing and calibrating paper weights, non-glossy binders, and organic matte inks to replicate the precise organic feel and camera-response of genuine bills without violating currency guidelines. Today, our flagship <strong className="text-black font-semibold">Prop Money Australia</strong> collection—complemented by <strong className="text-black font-semibold">Prop Money Euro</strong> and <strong className="text-black font-semibold">Prop Money UK</strong> for international co-productions—is the first choice for independent creators and major production studios alike.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
@@ -74,6 +77,68 @@ export default function AboutPage() {
         </div>
       </div>
 
+      {/* International Production Spotlight: €20 Prop Money Euro */}
+      <section className="max-w-5xl mx-auto" id="about-euro-showcase">
+        <div className="bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-xs grid grid-cols-1 md:grid-cols-12 items-center">
+          <div className="md:col-span-5 p-5 sm:p-6 bg-[#f7f7f7] border-b md:border-b-0 md:border-r border-gray-200/80">
+            <div className="relative w-full aspect-square bg-white border border-gray-200 rounded-lg overflow-hidden group">
+              <Image
+                src="https://drive.google.com/thumbnail?id=1Ul3p4gB5lgf9blLh-oum3bm3VjFj1EL0&sz=w1000"
+                alt="€20 Euro Prop Money Studio Banknote — ECB-Compliant Cinema Replica"
+                fill
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 768px) 100vw, 420px"
+                referrerPolicy="no-referrer"
+                className="object-cover object-center w-full h-full group-hover:scale-[1.04] transition-transform duration-500 ease-out"
+              />
+            </div>
+          </div>
+
+          <div className="md:col-span-7 p-6 sm:p-8 lg:p-10 space-y-4">
+            <span className="text-gold font-mono uppercase tracking-widest text-[11px] font-bold block">
+              International Cinema Craftsmanship &bull; €20 Euro Series
+            </span>
+            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-black leading-tight">
+              Studio-Grade €20 Prop Money Euro for Global Productions
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              Beyond our flagship <strong className="text-black font-semibold">Prop Money Australia</strong> range, our Sydney print press produces color-calibrated <strong className="text-black font-semibold">Prop Money Euro</strong> banknotes—including the iconic €20 studio note—engineered for European-set features, television dramas, and international music videos filming across Oceania.
+            </p>
+            <ul className="space-y-2 text-xs text-gray-600 pt-1">
+              <li className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-gold shrink-0" />
+                <span>Double-sided, non-reflective matte paper calibrated for 4K &amp; 8K lenses</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-gold shrink-0" />
+                <span>Produced strictly under European Central Bank (ECB) reproduction standards</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-gold shrink-0" />
+                <span>Available for custom art-department runs alongside Prop Money Australia &amp; Prop Money UK</span>
+              </li>
+            </ul>
+            <div className="pt-3 flex flex-wrap gap-3">
+              <Link
+                href="/shop/prop-money-euro"
+                className="inline-flex items-center gap-2 bg-black hover:bg-gold text-white hover:text-black px-5 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-widest transition-colors"
+                id="about-euro-cta"
+              >
+                <span>Explore Prop Money Euro</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/wholesale"
+                className="inline-flex items-center gap-2 border border-gray-300 hover:border-black text-black px-5 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-widest transition-colors"
+              >
+                Request Studio Quote
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Deep Regulatory & Legal compliance section */}
       <section className="bg-gray-50 py-16 border-y border-gray-100" id="compliance-deep-dive">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -82,10 +147,10 @@ export default function AboutPage() {
             <Landmark className="w-10 h-10 text-gold mx-auto" />
             <span className="text-gold font-mono uppercase tracking-widest text-xs font-semibold block">Regulatory Compliance</span>
             <h2 className="font-serif font-bold text-2xl sm:text-3xl text-black">
-              Reserve Bank of Australia (RBA) Guidelines
+              RBA, ECB &amp; Bank of England Compliance Guidelines
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
-              We operate strictly within the legal frameworks dictated by the <strong>Crimes (Currency) Act 1981</strong> and federal guidelines. To protect your production from legal disruptions, every note we produce is designed according to the following strict rules:
+              We operate strictly within the legal frameworks dictated by the <strong>Crimes (Currency) Act 1981</strong> and Reserve Bank of Australia (RBA) guidelines for <strong>Prop Money Australia</strong>, alongside European Central Bank (ECB) and Bank of England reproduction rules for <strong>Prop Money Euro</strong> and <strong>Prop Money UK</strong>. To protect your production from legal disruptions, every note we produce is designed according to strict compliance standards:
             </p>
           </div>
 
@@ -125,7 +190,7 @@ export default function AboutPage() {
                   <strong>2. Avoid Public Display:</strong> Never leave prop notes visible on set in public or unsecured outdoor areas where passersby could mistake them for legal tender.
                 </li>
                 <li>
-                  <strong>3. Controlled Storage:</strong> Store all prop briefcases, bundles, and loose bills in secure cardboard boxes or cases off-camera.
+                  <strong>3. Controlled Storage:</strong> Store all prop stacks, bundles, and loose bills in secure cardboard boxes or cases off-camera.
                 </li>
               </ul>
             </div>

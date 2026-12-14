@@ -1,24 +1,33 @@
 import { NextResponse } from 'next/server';
 import { PRODUCTS } from '@/lib/products';
+import { escapeXml, getBaseUrl, toAbsoluteUrl } from '@/lib/seo';
 
 export async function GET() {
-  const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-  const cleanBase = baseUrl.replace(/\/$/, '');
+  const cleanBase = getBaseUrl();
   const now = new Date().toISOString();
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${PRODUCTS.map((product) => `  <url>
-    <loc>${cleanBase}/product/${product.id}</loc>
+${PRODUCTS.map((product) => {
+  const imgs = Array.from(
+    new Set(
+      [product.image, ...(product.gallery || [])]
+        .filter(Boolean)
+        .map((img) => toAbsoluteUrl(img))
+    )
+  );
+  return `  <url>
+    <loc>${escapeXml(`${cleanBase}/product/${product.id}`)}</loc>
     <lastmod>${now}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
-    ${product.image ? `<image:image>
-      <image:loc>${product.image.replace(/&/g, '&amp;')}</image:loc>
-      <image:title>${product.name.replace(/&/g, '&amp;')}</image:title>
-    </image:image>` : ''}
-  </url>`).join('\n')}
+${imgs.map((imgUrl, idx) => `    <image:image>
+      <image:loc>${escapeXml(imgUrl)}</image:loc>
+      <image:title>${escapeXml(idx > 0 ? `${product.name} — Gallery ${idx + 1}` : product.name)}</image:title>
+    </image:image>`).join('\n')}
+  </url>`;
+}).join('\n')}
 </urlset>`;
 
   return new NextResponse(xml, {

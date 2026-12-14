@@ -1,29 +1,31 @@
 import type {Metadata} from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
-import Script from 'next/script';
 import './globals.css'; // Global styles
 import { CartProvider } from '@/context/CartContext';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import Header from '@/components/Header';
-import SideCart from '@/components/SideCart';
 import Footer from '@/components/Footer';
-import NewsletterPopup from '@/components/NewsletterPopup';
 import AnalyticsScripts from '@/components/AnalyticsScripts';
-import WhatsAppChat from '@/components/WhatsAppChat';
-import SaleNotification from '@/components/SaleNotification';
+import DeferredClientOverlays from '@/components/DeferredClientOverlays';
 import JsonLd from '@/components/JsonLd';
+import { getBaseUrl, getDefaultOgImage } from '@/lib/seo';
 
 
 const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-inter',
   display: 'swap',
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-serif',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-playfair',
   display: 'swap',
+  preload: true,
+  adjustFontFallback: true,
 });
 
 function cleanSearchConsoleId(id: string | undefined): string {
@@ -33,8 +35,8 @@ function cleanSearchConsoleId(id: string | undefined): string {
   return id.replace(/<[^>]*>/g, '').trim();
 }
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 const rawSearchConsoleId = process.env.NEXT_PUBLIC_SEARCH_CONSOLE_ID;
 const searchConsoleId = rawSearchConsoleId ? cleanSearchConsoleId(rawSearchConsoleId) : undefined;
@@ -50,11 +52,25 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(cleanBaseUrl),
   title: {
-    default: 'Australian Prop Money | #1 Prop Money Australia & Fake Australian Money Props',
+    default: 'Australian Prop Money | Prop Money Australia, Euro & UK',
     template: '%s | Australian Prop Money'
   },
-  description: 'Australia’s leading supplier of RBA-compliant Australian prop money, fake australian money prop notes, old and new $100, $50, $20, $10 AUD notes, and USD prop cash for film, TV, music videos, and photography. Fast shipping to Sydney, Melbourne, Brisbane, Perth & nationwide.',
+  description: 'Shop RBA-compliant Prop Money Australia ($10–$100 AUD), Prop Money Euro, and Prop Money UK for film, TV, music videos, and photography. Fast AU dispatch.',
   keywords: [
+    // Primary Category Index Keywords (Priority Order)
+    'prop money australia',
+    'prop money euro',
+    'prop money uk',
+    'buy prop money euro',
+    'buy prop money uk',
+    'euro prop money australia',
+    'uk prop money australia',
+    'british pound prop money',
+    'realistic prop money euro',
+    'realistic prop money uk',
+    'ecb compliant prop money euro',
+    'bank of england prop money uk',
+
     // Core User Injected High-Intent Keywords
     'is prop money legal in australia',
     'rba prop money reproduction rules',
@@ -71,14 +87,12 @@ export const metadata: Metadata = {
     'photography prop money aud',
     'tv production money props brisbane',
     'prank prop money australia',
-    'aud money gun prop cash',
     'prop 100 dollar note australia',
     'prop 50 dollar note australia',
     'prop 20 dollar note aud',
     'australian 100 dollar prop notes',
     'new series 100 aud prop money',
     'prop money 10000 stack aud',
-    'prop money briefcase bundle australia',
     'full print prop money aud',
     'double sided prop money australia',
     'blank filler prop money stacks australia',
@@ -139,7 +153,6 @@ export const metadata: Metadata = {
     'old design australian prop money',
     'new design australian prop notes',
     'australian polymer prop cash',
-    'bag of fake money',
     '1 1 prop money',
     'fake money print',
     'prop american money',
@@ -164,7 +177,6 @@ export const metadata: Metadata = {
     'training prop money australia',
     'casino prop money australia',
     'heist scene prop cash',
-    'prop money gun australia',
     'bulk prop money wholesale australia',
     'full print prop money stacks',
 
@@ -181,9 +193,6 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: cleanBaseUrl,
-  },
   robots: {
     index: true,
     follow: true,
@@ -199,16 +208,16 @@ export const metadata: Metadata = {
     google: searchConsoleId || 'rrCPhA4xaJmRhlVmKy3oo6aKP4rYE3Wa5QLwS3SEV04',
   },
   openGraph: {
-    title: 'Australian Prop Money | #1 Prop Money Australia for Film & TV',
-    description: 'Australia’s top source for camera-ready RBA-compliant Australian prop money notes ($100, $50, $20, $10) and prop bundles. Fast shipping to Sydney, Melbourne, Brisbane, and nationwide.',
+    title: 'Australian Prop Money | Prop Money Australia, Euro & UK',
+    description: 'Camera-ready RBA-compliant Prop Money Australia ($10–$100 AUD), Prop Money Euro, and Prop Money UK for film, TV, and photography. Fast shipping nationwide.',
     url: cleanBaseUrl,
     siteName: 'Australian Prop Money',
     images: [
       {
-        url: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000',
+        url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: 'Australian Prop Money - Camera Ready Prop Cash Stacks',
+        alt: 'Australian Prop Money — Prop Money Australia, Prop Money Euro & Prop Money UK',
       },
     ],
     locale: 'en_AU',
@@ -216,17 +225,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Australian Prop Money | Professional Prop Money Australia',
-    description: 'Australia’s top source for camera-ready RBA-compliant Australian prop money notes and prop bundles. Fast shipping nationwide.',
-    images: ['https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'],
+    title: 'Australian Prop Money | Prop Money Australia, Euro & UK',
+    description: 'Camera-ready RBA-compliant Prop Money Australia, Prop Money Euro, and Prop Money UK for film, TV, and photography. Fast AU dispatch.',
+    images: [defaultOgImage],
   },
 };
 
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${cleanBaseUrl}/#organization`,
   'name': 'Australian Prop Money',
   'alternateName': 'APM Prop Studios',
+  'slogan': 'Prop Money Australia • Prop Money Euro • Prop Money UK',
+  'description': 'Official studio supplier of Prop Money Australia, Prop Money Euro, and Prop Money UK for film, television, theatre, photography, and training.',
+  'knowsAbout': ['Prop Money Australia', 'Prop Money Euro', 'Prop Money UK'],
   'taxID': '50 181 247 291',
   'url': cleanBaseUrl,
   'logo': `${cleanBaseUrl}/icon.svg`,
@@ -239,7 +252,8 @@ const organizationSchema = {
   },
   'sameAs': [
     'https://www.facebook.com/australianpropmoney',
-    'https://www.instagram.com/australianpropmoney'
+    'https://www.instagram.com/australianpropmoney',
+    'https://tiktok.com/@australianpropmoney'
   ]
 };
 
@@ -247,12 +261,13 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   'name': 'Australian Prop Money',
+  'alternateName': 'Prop Money Australia, Prop Money Euro & Prop Money UK',
   'url': cleanBaseUrl,
   'potentialAction': {
     '@type': 'SearchAction',
     'target': {
       '@type': 'EntryPoint',
-      'urlTemplate': `${cleanBaseUrl}/shop?q={search_term_string}`
+      'urlTemplate': `${cleanBaseUrl}/shop?search={search_term_string}`
     },
     'query-input': 'required name=search_term_string'
   }
@@ -263,6 +278,7 @@ const localBusinessSchema = {
   '@type': 'LocalBusiness',
   'name': 'Australian Prop Money',
   '@id': `${cleanBaseUrl}/#localbusiness`,
+  'image': defaultOgImage,
   'taxID': '50 181 247 291',
   'url': cleanBaseUrl,
   'telephone': '+61480802872',
@@ -296,29 +312,19 @@ const localBusinessSchema = {
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en-AU" className={`${inter.variable} ${playfair.variable}`}>
-      <head>
-        {/* Preconnect & DNS-Prefetch for Fast Asset Loading */}
-        <link rel="preconnect" href="https://drive.google.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://drive.google.com" />
-        <link rel="preconnect" href="https://lh3.googleusercontent.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
-      </head>
-      <body suppressHydrationWarning className="bg-white text-black min-h-screen flex flex-col">
+    <html lang="en-AU" suppressHydrationWarning className={`${inter.variable} ${playfair.variable} overflow-x-clip`}>
+      <body suppressHydrationWarning className="bg-white text-black min-h-screen flex flex-col overflow-x-clip">
+        <JsonLd schema={organizationSchema} />
+        <JsonLd schema={localBusinessSchema} />
+        <JsonLd schema={websiteSchema} />
         <CartProvider>
-          <JsonLd schema={organizationSchema} />
-          <JsonLd schema={localBusinessSchema} />
-          <JsonLd schema={websiteSchema} />
           <AnalyticsScripts />
           <AnnouncementBar />
           <Header />
-          <main className="flex-1">
+          <main className="flex-1 overflow-x-clip">
             {children}
           </main>
-          <SideCart />
-          <NewsletterPopup />
-          <WhatsAppChat />
-          <SaleNotification />
+          <DeferredClientOverlays />
           <Footer />
         </CartProvider>
       </body>

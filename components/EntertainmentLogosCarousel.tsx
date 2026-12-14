@@ -25,7 +25,7 @@ const LOGO_ITEMS: LogoItem[] = [
       <svg viewBox="0 0 120 40" className="w-full h-full" aria-hidden="true">
         <g fill="currentColor">
           <text x="24" y="22" fontFamily="sans-serif" fontWeight="bold" fontSize="15" letterSpacing="-0.5">prime</text>
-          <text x="65" y="22" fontFamily="sans-serif" fontWeight="light" fontSize="15">video</text>
+          <text x="65" y="22" fontFamily="sans-serif" fontWeight="300" fontSize="15">video</text>
           <path d="M24 28c15 6 42 6 56 0c1.5-.6 2.5.5.8 1.5c-13.5 8-44 8-57.5 0c-1.7-1-.7-2.1.7-1.5z" />
           <path d="M78 26l3.5 4.5l-5.5-.5l2-4z" />
         </g>
@@ -255,7 +255,7 @@ const LOGO_ITEMS: LogoItem[] = [
     svg: (
       <svg viewBox="0 0 120 40" className="w-full h-full" aria-hidden="true">
         <g fill="currentColor">
-          <text x="60" y="24" fontFamily="sans-serif" fontWeight="light" fontSize="13" letterSpacing="3" textAnchor="middle">LIONSGATE</text>
+          <text x="60" y="24" fontFamily="sans-serif" fontWeight="300" fontSize="13" letterSpacing="3" textAnchor="middle">LIONSGATE</text>
         </g>
       </svg>
     )
@@ -307,8 +307,8 @@ export default function EntertainmentLogosCarousel() {
           src="https://lh3.googleusercontent.com/d/1bb0IoCmrqAesCg3xCOnoT42Ake-o7cnQ"
           alt="Cinematic production backdrop"
           fill
-          unoptimized
-          priority
+          loading="lazy"
+          decoding="async"
           sizes="100vw"
           className="object-cover object-center opacity-80"
           referrerPolicy="no-referrer"
@@ -316,7 +316,7 @@ export default function EntertainmentLogosCarousel() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black/80 pointer-events-none" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -365,32 +365,6 @@ export default function EntertainmentLogosCarousel() {
         </div>
 
       </div>
-
-      {/* Embedded CSS for smooth infinite loop marquee & pausing on hover */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-marquee-smooth {
-          display: flex;
-          animation: marquee 45s linear infinite;
-        }
-        .hover-pause:hover {
-          animation-play-state: paused;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-marquee-smooth {
-            animation: none !important;
-            overflow-x: auto;
-            flex-wrap: wrap;
-            justify-content: center;
-          }
-          .hover-pause:hover {
-            animation-play-state: running;
-          }
-        }
-      `}} />
     </section>
   );
 }

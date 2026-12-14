@@ -81,8 +81,6 @@ const files = [
   // Bundles
   'film-producer-pack.webp',
   'wholesale-pack.png',
-  'commercial-producer-bulk-reserve-(50 stacks).png',
-  'commercial-producer-bulk-reserve-50-stacks.png',
   'millionaire-heist-master-crate-(100 Stacks).jpg',
   'millionaire-heist-master-crate-100-stacks.jpg',
   

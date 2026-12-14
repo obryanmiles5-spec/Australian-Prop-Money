@@ -13,13 +13,13 @@ const TRUST_CARDS = [
   },
   {
     title: 'Trusted by Film & TV',
-    description: 'Our color-accurate matte prop bills have been featured in major Australian feature films, Netflix dramas, and television commercial spots.',
+    description: 'Our color-accurate Prop Money Australia, Prop Money Euro, and Prop Money UK matte prop bills have been featured in major feature films, Netflix dramas, and television commercial spots.',
     icon: Film,
     badge: '🎬 Set Ready'
   },
   {
     title: 'Wholesale Orders Welcome',
-    description: 'We offer discounted bulk tiers and bespoke hand-aging services for high-volume heist, ransom, or custom creative requests.',
+    description: 'We offer discounted bulk tiers and bespoke hand-aging services across Prop Money Australia, Euro, and UK stacks for high-volume heist, ransom, or custom creative requests.',
     icon: PackageCheck,
     badge: '📦 Bulk Pricing'
   },
@@ -45,7 +45,7 @@ export default function TrustSection() {
           </h2>
           <div className="w-12 h-[1px] bg-gold mx-auto mt-6 mb-4"></div>
           <p className="text-xs sm:text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed font-light">
-            We deliver the highest quality, fully compliant replica currencies that help filmmakers maintain visual authenticity without violating Commonwealth regulations.
+            We deliver camera-ready Prop Money Australia alongside Prop Money Euro and Prop Money UK—helping filmmakers maintain visual authenticity while staying fully compliant with RBA, ECB, and Bank of England regulations.
           </p>
         </div>
 

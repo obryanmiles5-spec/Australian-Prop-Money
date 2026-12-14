@@ -1,16 +1,21 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  ChevronLeft, Star, Heart, Check, ShoppingCart, 
-  Plus, Minus, ShieldCheck, HelpCircle, ArrowRight, MessageSquare 
+import dynamic from 'next/dynamic';
+import {
+  Star, Heart, Check, ShoppingCart,
+  MessageSquare, ZoomIn
 } from 'lucide-react';
-import { PRODUCTS, Product, getCategoryLabel } from '@/lib/products';
+import { PRODUCTS, getCategoryLabel } from '@/lib/products';
 import { useCart } from '@/context/CartContext';
 import ProductCard from '@/components/ProductCard';
+
+const ProductImageLightbox = dynamic(() => import('@/components/ProductImageLightbox'), {
+  ssr: false,
+});
 
 
 interface UserReview {
@@ -30,15 +35,18 @@ export default function ProductDetailClient({ productId }: { productId: string }
   const decodedProductId = decodeURIComponent(productId);
   const product = PRODUCTS.find((p) => p.id === productId || p.id === decodedProductId);
 
-  // Options State
-  const [agingOption, setAgingOption] = useState('Standard Clean');
-  const [bandOption, setBandOption] = useState('Standard Paper Band');
-  const [serialOption, setSerialOption] = useState('Standard Sequential');
-  const [serialText, setSerialText] = useState('');
-  
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [activeTab, setActiveTab] = useState<'specs' | 'compliance'>('specs');
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [gallerySelection, setGallerySelection] = useState<{ id: string; index: number }>({
+    id: productId,
+    index: 0,
+  });
+  const [packageSelection, setPackageSelection] = useState<{ id: string; packageId: string }>({
+    id: productId,
+    packageId: product?.packages?.[0]?.id || '',
+  });
 
   // Reviews State
   const [reviews, setReviews] = useState<UserReview[]>([]);
@@ -98,7 +106,7 @@ export default function ProductDetailClient({ productId }: { productId: string }
   if (!product) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="font-serif text-3xl font-bold">Replica Product Not Found</h1>
+        <h2 className="font-serif text-3xl font-bold">Replica Product Not Found</h2>
         <p className="text-gray-500">The requested film prop is not available in our RBA-compliant registry.</p>
         <Link href="/shop" className="inline-block bg-black text-white px-6 py-3 uppercase tracking-widest font-bold text-xs hover:bg-gold hover:text-black transition-colors">
           Return to Inventory
@@ -107,46 +115,32 @@ export default function ProductDetailClient({ productId }: { productId: string }
     );
   }
 
-  // Price Calculation depending on selections
-  const calculatePricing = () => {
-    let base = product.price;
-    if (agingOption === 'Light Circulation') base += 5.00;
-    if (agingOption === 'Heavy Distress') base += 10.00;
-    if (agingOption === 'Burned/Damaged') base += 15.00;
-    if (serialOption === 'Custom Specified') base += 15.00;
-    return base;
-  };
+  const packages = product.packages || [];
+  const selectedPackage =
+    packages.length > 0
+      ? (packageSelection.id === product.id
+          ? packages.find((pkg) => pkg.id === packageSelection.packageId)
+          : undefined) || packages[0]
+      : undefined;
+  const setSelectedPackageId = (packageId: string) =>
+    setPackageSelection({ id: product.id, packageId });
 
-  const currentPrice = calculatePricing();
+  const currentPrice = selectedPackage ? selectedPackage.price : product.price;
   const totalPrice = currentPrice * quantity;
-
-  // Option lists
-  const agingOptions = [
-    { label: 'Standard Clean', desc: 'Fresh from print, crisp and flat', cost: 0 },
-    { label: 'Light Circulation', desc: 'Mild creases, lightly handled look', cost: 5.00 },
-    { label: 'Heavy Distress', desc: 'Simulated dirt, creased, frayed corners', cost: 10.00 },
-    { label: 'Burned/Damaged', desc: 'Heist-grade soot, singed margins, heavy wear', cost: 15.00 }
-  ];
-
-  const bandOptions = [
-    { label: 'Standard Paper Band', desc: 'Generic white studio band wrapper' },
-    { label: 'Reserve Bank Style', desc: 'Mimics real bank teller secure straps' },
-    { label: 'Loose Notes', desc: 'Unbanded individual notes for distribution' }
-  ];
-
-  const serialOptions = [
-    { label: 'Standard Sequential', desc: 'Included standard sequential codes' },
-    { label: 'Custom Specified', desc: 'Provide custom letters & numbers', cost: 15.00 }
-  ];
 
   // Handlers
   const handleAddToCart = () => {
-    addToCart(product, quantity, {
-      aging: agingOption,
-      band: bandOption,
-      customSerial: serialOption,
-      serialText: serialOption === 'Custom Specified' ? serialText : undefined
-    });
+    addToCart(
+      product,
+      quantity,
+      selectedPackage
+        ? {
+            packageName: selectedPackage.name,
+            packageValue: selectedPackage.bundleValue,
+            packagePrice: selectedPackage.price,
+          }
+        : undefined
+    );
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
@@ -186,16 +180,32 @@ export default function ProductDetailClient({ productId }: { productId: string }
     setTimeout(() => setReviewSubmitSuccess(false), 4000);
   };
 
-  // Find Related Products (same category, excluding current product)
-  const relatedProducts = PRODUCTS
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 3);
+  // Find Related Products: prioritize explicit relatedProducts, then same-category backfill
+  const configuredRelated = (product.relatedProducts || [])
+    .map((relId) => PRODUCTS.find((p) => p.id === relId))
+    .filter((p): p is (typeof PRODUCTS)[number] => p !== undefined && p.id !== product.id);
+  const categoryBackfill = PRODUCTS.filter(
+    (p) =>
+      p.category === product.category &&
+      p.id !== product.id &&
+      !configuredRelated.some((rel) => rel.id === p.id)
+  );
+  const relatedProducts = [...configuredRelated, ...categoryBackfill].slice(0, 3);
 
   const averageRating = reviews.length > 0
     ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
     : '5.0';
 
   const isFavorited = isInWishlist(product.id);
+
+  const galleryImages = [product.image, ...(product.gallery || [])].filter(Boolean) as string[];
+  const activeImageIndex =
+    gallerySelection.id === product.id && gallerySelection.index < galleryImages.length
+      ? gallerySelection.index
+      : 0;
+  const activeImage = galleryImages[activeImageIndex] || galleryImages[0];
+  const setActiveImageIndex = (index: number) =>
+    setGallerySelection({ id: product.id, index });
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16 animate-fade-in" id="product-detail-container">
@@ -214,35 +224,85 @@ export default function ProductDetailClient({ productId }: { productId: string }
           </ol>
         </nav>
         <span className="text-[10px] font-mono uppercase tracking-widest text-gold bg-gold/10 px-2.5 py-1 rounded border border-gold/15 shrink-0 self-start sm:self-auto">
-          RBA Rule Compliant Prop
+          {product.category === 'prop-money-uk'
+            ? 'Bank of England & RBA Compliant Prop'
+            : product.category === 'prop-money-euro'
+              ? 'ECB & RBA Rule Compliant Prop'
+              : 'RBA Rule Compliant Prop'}
         </span>
       </div>
 
       {/* Main Grid: Left Gallery, Right Options */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         
-        {/* Left: Image Display (Grid-Span 6) */}
-        <div className="lg:col-span-6 space-y-4">
-          
-          {/* Main Visual Display */}
-          <div className="relative aspect-square sm:aspect-[4/3] bg-zinc-100 border-zinc-200 overflow-hidden border rounded-3xl flex items-center justify-center">
-            {product.image ? (
-              <div className="absolute inset-0 z-0 select-none">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  referrerPolicy="no-referrer"
-                  className="object-cover object-center"
-                />
-              </div>
+        {/* Left: WooCommerce Standard 1:1 Square Product Gallery (Grid-Span 6) */}
+        <div className="lg:col-span-6 space-y-3.5">
+          <div
+            onClick={() => activeImage && setIsLightboxOpen(true)}
+            className={`relative w-full aspect-square bg-white border border-gray-200 overflow-hidden rounded-lg group ${activeImage ? 'cursor-zoom-in' : ''}`}
+          >
+            {activeImage ? (
+              <>
+                <div className="absolute inset-0 z-0 select-none">
+                  <Image
+                    src={activeImage}
+                    alt={`${product.name}${activeImageIndex > 0 ? ` — Gallery Image ${activeImageIndex + 1}` : ''}`}
+                    fill
+                    priority
+                    fetchPriority="high"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    referrerPolicy="no-referrer"
+                    className="object-cover object-center w-full h-full group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsLightboxOpen(true);
+                  }}
+                  aria-label={`Zoom image of ${product.name}`}
+                  id="btn-product-zoom"
+                  className="absolute top-3.5 right-3.5 z-10 w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-white/95 hover:bg-black text-zinc-800 hover:text-white border border-gray-200 shadow-xs flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ZoomIn className="w-5 h-5" />
+                </button>
+              </>
             ) : (
-              <div className="text-zinc-500 font-mono text-xs">No Image Available</div>
+              <div className="w-full h-full flex items-center justify-center text-zinc-500 font-mono text-xs">
+                No Image Available
+              </div>
             )}
           </div>
 
+          {/* WooCommerce Standard Gallery Thumbnails */}
+          {galleryImages.length > 1 && (
+            <div className="grid grid-cols-4 gap-3" id="product-gallery-thumbnails">
+              {galleryImages.map((imgUrl, idx) => (
+                <button
+                  key={`${product.id}-gallery-${idx}`}
+                  type="button"
+                  onClick={() => setActiveImageIndex(idx)}
+                  aria-label={`View photo ${idx + 1} of ${product.name}`}
+                  id={`btn-product-thumb-${idx}`}
+                  className={`relative w-full aspect-square bg-white rounded-md overflow-hidden border-2 transition-all cursor-pointer ${
+                    activeImageIndex === idx
+                      ? 'border-gold shadow-xs'
+                      : 'border-gray-200 opacity-75 hover:opacity-100 hover:border-gray-400'
+                  }`}
+                >
+                  <Image
+                    src={imgUrl}
+                    alt={`${product.name} view ${idx + 1}`}
+                    fill
+                    sizes="150px"
+                    referrerPolicy="no-referrer"
+                    className="object-cover object-center w-full h-full"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Right: Product Selections & Customizations (Grid-Span 6) */}
@@ -269,18 +329,77 @@ export default function ProductDetailClient({ productId }: { productId: string }
             </div>
 
             {/* Pricing Section */}
-            <div className="flex items-baseline gap-3 pt-2">
+            <div className="flex flex-wrap items-baseline gap-3 pt-2">
               <span className="text-3xl font-serif font-bold text-black font-mono">
-                ${currentPrice.toFixed(2)}
+                {selectedPackage
+                  ? selectedPackage.priceDisplay
+                  : `$${currentPrice.toFixed(2)}`}
               </span>
-              <span className="text-xs text-gray-400 font-mono uppercase tracking-wider">AUD (Exempt from GST)</span>
+              {selectedPackage ? (
+                <span className="text-xs text-gray-500 font-mono uppercase tracking-wider">
+                  {selectedPackage.name} &bull; {selectedPackage.bundleValue} (${currentPrice.toFixed(2)} AUD Checkout &bull; Exempt from GST)
+                </span>
+              ) : (
+                <span className="text-xs text-gray-400 font-mono uppercase tracking-wider">AUD (Exempt from GST)</span>
+              )}
             </div>
             
             <p className="text-xs text-gray-500 leading-relaxed max-w-xl">
               {product.longDescription}
             </p>
+
+            {packages.length > 0 && (
+              <div className="bg-gray-50 border border-gray-200/80 p-4 sm:p-5 rounded-2xl mt-4 space-y-3" id="package-selector">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="font-bold text-xs uppercase tracking-wider text-black">
+                      Select Package &amp; Bundle Value
+                    </h2>
+                    <p className="text-[11px] font-mono text-gray-500 mt-0.5">
+                      {packages.length} Options Available
+                    </p>
+                  </div>
+                  {selectedPackage && (
+                    <span className="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
+                      {selectedPackage.bundleValue}
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {packages.map((pkg) => {
+                    const isSelected = selectedPackage?.id === pkg.id;
+                    return (
+                      <button
+                        key={pkg.id}
+                        type="button"
+                        onClick={() => setSelectedPackageId(pkg.id)}
+                        aria-pressed={isSelected}
+                        id={`variation-package-${pkg.id}`}
+                        className={`p-3.5 min-h-[48px] text-left border rounded-xl transition-all duration-200 cursor-pointer flex flex-col justify-between gap-1 ${
+                          isSelected
+                            ? 'border-black bg-white ring-1 ring-black shadow-xs'
+                            : 'border-gray-200 bg-white/80 hover:border-gray-400 hover:bg-white'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 w-full">
+                          <span className="font-bold text-xs text-black">{pkg.name}</span>
+                          <span className="font-mono font-bold text-sm text-black shrink-0">{pkg.priceDisplay}</span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 w-full">
+                          <span className="text-xs font-semibold text-emerald-700">{pkg.bundleValue}</span>
+                          {isSelected && (
+                            <Check className="w-3.5 h-3.5 text-black shrink-0" />
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             
-            {product.category === 'australian-notes' && (
+            {product.sku.startsWith('AUD-') && (
               <div className="bg-gray-50 border border-gray-100 p-4 rounded-xl mt-4">
                 <p className="font-bold text-xs uppercase tracking-wider text-black mb-3">Value Received Per Stack</p>
                 {product.name.includes('New') ? (
@@ -304,119 +423,6 @@ export default function ProductDetailClient({ productId }: { productId: string }
 
           <hr className="border-gray-100" />
 
-          {/* DYNAMIC VARIATION FORM */}
-          <div className="space-y-6">
-            
-            {/* VARIATION 1: Aging Treatment options */}
-            <div className="space-y-3">
-              <div className="flex justify-between items-baseline">
-                <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider font-mono block">
-                  1. Distressing / Circulation level
-                </label>
-                <span className="text-[10px] text-gray-400 font-mono">Selected: {agingOption}</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {agingOptions.map((opt) => (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    onClick={() => setAgingOption(opt.label)}
-                    className={`p-3 text-left border rounded-xl transition-all duration-300 ${
-                      agingOption === opt.label 
-                        ? 'border-black bg-black/5 ring-0.5 ring-black' 
-                        : 'border-gray-100 bg-white hover:border-gray-400'
-                    }`}
-                    id={`variation-aging-${opt.label.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    <div className="flex justify-between font-bold text-xs text-black">
-                      <span>{opt.label}</span>
-                      {opt.cost > 0 && <span className="text-gold-dark font-mono">+${opt.cost.toFixed(2)}</span>}
-                    </div>
-                    <span className="text-[10px] text-gray-400 block mt-0.5 leading-tight">{opt.desc}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* VARIATION 2: Currency Band style options */}
-            <div className="space-y-3">
-              <div className="flex justify-between items-baseline">
-                <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider font-mono block">
-                  2. Packaging / Currency Band style
-                </label>
-                <span className="text-[10px] text-gray-400 font-mono">Selected: {bandOption}</span>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {bandOptions.map((opt) => (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    onClick={() => setBandOption(opt.label)}
-                    className={`p-2.5 text-center border rounded-xl transition-all duration-300 ${
-                      bandOption === opt.label 
-                        ? 'border-black bg-black/5 ring-0.5 ring-black' 
-                        : 'border-gray-100 bg-white hover:border-gray-400'
-                    }`}
-                    id={`variation-band-${opt.label.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    <span className="font-bold text-xs text-black block leading-tight">{opt.label}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* VARIATION 3: Custom Serial Numbers */}
-            <div className="space-y-3">
-              <div className="flex justify-between items-baseline">
-                <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider font-mono block">
-                  3. Serialization style
-                </label>
-                <span className="text-[10px] text-gray-400 font-mono">Selected: {serialOption}</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {serialOptions.map((opt) => (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    onClick={() => setSerialOption(opt.label)}
-                    className={`p-3 text-left border rounded-xl transition-all duration-300 ${
-                      serialOption === opt.label 
-                        ? 'border-black bg-black/5 ring-0.5 ring-black' 
-                        : 'border-gray-100 bg-white hover:border-gray-400'
-                    }`}
-                    id={`variation-serial-${opt.label.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    <div className="flex justify-between font-bold text-xs text-black">
-                      <span>{opt.label}</span>
-                      {opt.cost !== undefined && opt.cost > 0 && <span className="text-gold-dark font-mono">+${opt.cost.toFixed(2)}</span>}
-                    </div>
-                    <span className="text-[10px] text-gray-400 block mt-0.5 leading-tight">{opt.desc}</span>
-                  </button>
-                ))}
-              </div>
-              
-              {/* Optional custom specified serial textbox */}
-              {serialOption === 'Custom Specified' && (
-                <div className="space-y-1.5 animate-scale-in">
-                  <label className="text-[10px] uppercase font-bold text-gray-400 block font-mono">Enter Custom Letters/Numbers (Format: AA 12345678)</label>
-                  <input
-                    type="text"
-                    maxLength={15}
-                    value={serialText}
-                    onChange={(e) => setSerialText(e.target.value)}
-                    placeholder="e.g. JB 77001122"
-                    className="w-full bg-white border border-gray-200 p-2.5 text-xs rounded-xl focus:outline-gold focus:ring-0 uppercase text-black"
-                    id="input-variation-serial-text"
-                  />
-                  <p className="text-[9px] text-gray-400">Specify any custom sequence for specific high-definition camera pans.</p>
-                </div>
-              )}
-            </div>
-
-          </div>
-
-          <hr className="border-gray-100" />
-
           {/* QUANTITY SELECTOR, ADD TO BAG & WISHLIST ROW */}
           <div className="space-y-4">
             
@@ -426,25 +432,27 @@ export default function ProductDetailClient({ productId }: { productId: string }
               <span>Total value: <strong className="text-black font-bold font-sans">${totalPrice.toFixed(2)}</strong></span>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
               
               {/* Quantity selector */}
               <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-white shrink-0">
                 <button
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-black transition-colors"
+                  aria-label="Decrease quantity"
+                  className="min-w-[48px] min-h-[48px] flex items-center justify-center text-gray-600 hover:bg-gray-50 hover:text-black transition-colors font-bold"
                   id="btn-qty-minus"
                 >
                   -
                 </button>
-                <span className="px-5 py-2 text-xs font-bold text-black min-w-[36px] text-center font-mono">
+                <span className="px-4 py-2 text-xs font-bold text-black min-w-[36px] text-center font-mono">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity(quantity + 1)}
-                  className="px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-black transition-colors"
+                  aria-label="Increase quantity"
+                  className="min-w-[48px] min-h-[48px] flex items-center justify-center text-gray-600 hover:bg-gray-50 hover:text-black transition-colors font-bold"
                   id="btn-qty-plus"
                 >
                   +
@@ -455,7 +463,7 @@ export default function ProductDetailClient({ productId }: { productId: string }
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className={`flex-1 py-3.5 px-6 rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 shadow-md ${
+                className={`flex-1 py-3.5 px-6 min-h-[48px] rounded-xl font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 shadow-md ${
                   added 
                     ? 'bg-emerald-500 text-white' 
                     : 'bg-black text-white hover:bg-gold hover:text-black'
@@ -479,7 +487,7 @@ export default function ProductDetailClient({ productId }: { productId: string }
               <button
                 type="button"
                 onClick={handleWishlistToggle}
-                className={`p-3.5 rounded-xl border transition-all duration-300 shrink-0 ${
+                className={`min-w-[48px] min-h-[48px] flex items-center justify-center rounded-xl border transition-all duration-300 shrink-0 ${
                   isFavorited 
                     ? 'border-red-100 bg-red-50 text-red-500 hover:bg-red-100' 
                     : 'border-gray-200 text-gray-400 hover:border-black hover:text-black bg-white'
@@ -503,11 +511,11 @@ export default function ProductDetailClient({ productId }: { productId: string }
         <h2 className="sr-only">Product Specifications & Legal Compliance</h2>
         
         {/* Accordion Tabs selectors */}
-        <div className="flex border-b border-gray-100">
+        <div className="flex border-b border-gray-100 overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab('specs')}
-            className={`py-3 px-6 text-xs uppercase tracking-widest font-bold border-b-2 transition-all ${
+            className={`py-3 px-5 sm:px-6 min-h-[48px] text-xs uppercase tracking-widest font-bold border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'specs' 
                 ? 'border-gold text-black' 
                 : 'border-transparent text-gray-400 hover:text-black'
@@ -519,7 +527,7 @@ export default function ProductDetailClient({ productId }: { productId: string }
           <button
             type="button"
             onClick={() => setActiveTab('compliance')}
-            className={`py-3 px-6 text-xs uppercase tracking-widest font-bold border-b-2 transition-all ${
+            className={`py-3 px-5 sm:px-6 min-h-[48px] text-xs uppercase tracking-widest font-bold border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'compliance' 
                 ? 'border-gold text-black' 
                 : 'border-transparent text-gray-400 hover:text-black'
@@ -641,7 +649,7 @@ export default function ProductDetailClient({ productId }: { productId: string }
                 value={newReviewForm.name}
                 onChange={(e) => setNewReviewForm({...newReviewForm, name: e.target.value})}
                 placeholder="e.g. John K. (Grip)"
-                className="w-full border bg-white p-2.5 rounded-lg focus:outline-gold focus:ring-0 text-black"
+                className="w-full border bg-white px-3 py-3 min-h-[48px] rounded-lg focus:outline-gold focus:ring-0 text-black"
                 required
                 id="input-review-name"
               />
@@ -654,20 +662,21 @@ export default function ProductDetailClient({ productId }: { productId: string }
                 value={newReviewForm.role}
                 onChange={(e) => setNewReviewForm({...newReviewForm, role: e.target.value})}
                 placeholder="e.g. Director of Photography"
-                className="w-full border bg-white p-2.5 rounded-lg focus:outline-gold focus:ring-0 text-black"
+                className="w-full border bg-white px-3 py-3 min-h-[48px] rounded-lg focus:outline-gold focus:ring-0 text-black"
                 id="input-review-role"
               />
             </div>
 
             <div>
               <label className="text-[9px] uppercase font-bold text-gray-400 block mb-1">Set Rating</label>
-              <div className="flex gap-1.5 items-center bg-white border p-2 rounded-lg w-fit">
+              <div className="flex gap-1 items-center bg-white border p-1 rounded-lg w-fit">
                 {[1, 2, 3, 4, 5].map((starVal) => (
                   <button
                     key={starVal}
                     type="button"
                     onClick={() => setNewReviewForm({...newReviewForm, rating: starVal})}
-                    className="focus:outline-none"
+                    aria-label={`Rate ${starVal} out of 5 stars`}
+                    className="min-w-[48px] min-h-[48px] flex items-center justify-center focus:outline-none rounded-md hover:bg-gray-50 transition-colors"
                     id={`btn-review-star-${starVal}`}
                   >
                     <Star className={`w-5 h-5 ${starVal <= newReviewForm.rating ? 'fill-gold text-gold' : 'text-gray-200'}`} />
@@ -683,7 +692,7 @@ export default function ProductDetailClient({ productId }: { productId: string }
                 value={newReviewForm.comment}
                 onChange={(e) => setNewReviewForm({...newReviewForm, comment: e.target.value})}
                 placeholder="Describe how the notes handled under lighting, crispness of sound, or audience reaction..."
-                className="w-full border bg-white p-2.5 rounded-lg focus:outline-gold focus:ring-0 text-black leading-relaxed"
+                className="w-full border bg-white p-3 rounded-lg focus:outline-gold focus:ring-0 text-black leading-relaxed"
                 required
                 id="input-review-comment"
               />
@@ -691,7 +700,7 @@ export default function ProductDetailClient({ productId }: { productId: string }
 
             <button
               type="submit"
-              className="w-full bg-[#111111] hover:bg-gold text-white hover:text-black py-2.5 rounded-lg font-bold uppercase tracking-widest text-[10px] transition-all"
+              className="w-full bg-[#111111] hover:bg-gold text-white hover:text-black py-3 min-h-[48px] rounded-lg font-bold uppercase tracking-widest text-[10px] transition-all"
               id="btn-review-submit"
             >
               Post Set Review
@@ -732,11 +741,24 @@ export default function ProductDetailClient({ productId }: { productId: string }
                 <Link
                   href={`/product/${p.id}`}
                   key={p.id}
-                  className="bg-white border border-gray-100 p-3 rounded-2xl hover:border-gold hover:shadow-xs transition-all flex gap-3 items-center group cursor-pointer"
+                  className="bg-white border border-gray-200/80 p-3 rounded-lg hover:border-gold hover:shadow-xs transition-all flex gap-3 items-center group cursor-pointer"
                   id={`recent-link-${p.id}`}
                 >
-                  <div className="w-12 h-12 bg-zinc-950 rounded-lg flex items-center justify-center border border-zinc-800 shrink-0 font-mono text-white">
-                    <span className="text-gold font-bold text-[9px]">PROP</span>
+                  <div className="relative w-14 h-14 aspect-square bg-white rounded border border-gray-200 overflow-hidden shrink-0">
+                    {p.image ? (
+                      <Image
+                        src={p.image}
+                        alt={p.name}
+                        fill
+                        sizes="56px"
+                        referrerPolicy="no-referrer"
+                        className="object-cover object-center w-full h-full group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center font-mono text-[9px] text-zinc-500">
+                        PROP
+                      </div>
+                    )}
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-serif font-bold text-xs text-black line-clamp-1 group-hover:text-gold transition-colors">
@@ -748,6 +770,18 @@ export default function ProductDetailClient({ productId }: { productId: string }
               ))}
           </div>
         </div>
+      )}
+
+      {/* Lazy-loaded WooCommerce Standard Lightbox Preview Modal */}
+      {isLightboxOpen && activeImage && (
+        <ProductImageLightbox
+          activeImage={activeImage}
+          productName={product.name}
+          galleryImages={galleryImages}
+          activeImageIndex={activeImageIndex}
+          onSelectIndex={setActiveImageIndex}
+          onClose={() => setIsLightboxOpen(false)}
+        />
       )}
 
     </div>

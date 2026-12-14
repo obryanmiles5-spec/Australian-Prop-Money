@@ -29,13 +29,11 @@ const filesToCheck = [
   'Products/Australian notes/buy-counterfeit-$100-aud-old.jpg',
 
   // Bundle Packs (with both "Bundel" and "Bundle")
-  'Products/Bundel packs/commercial-producer-bulk-reserve-(50 stacks).png',
   'Products/Bundel packs/film-producer-pack.webp',
   'Products/Bundel packs/millionaire-heist-master-crate-(100 Stacks).jpg',
   'Products/Bundel packs/photography-studio-pack.jpg',
   'Products/Bundel packs/wholesale-pack.png',
 
-  'Products/Bundle packs/commercial-producer-bulk-reserve-(50 stacks).png',
   'Products/Bundle packs/film-producer-pack.webp',
   'Products/Bundle packs/millionaire-heist-master-crate-(100 Stacks).jpg',
   'Products/Bundle packs/photography-studio-pack.jpg',

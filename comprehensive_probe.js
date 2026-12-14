@@ -23,7 +23,6 @@ const assets = {
     'buy-counterfeit-$100-aud-old.jpg'
   ],
   bundle_packs: [
-    'commercial-producer-bulk-reserve-(50 stacks).png',
     'film-producer-pack.webp',
     'millionaire-heist-master-crate-(100 Stacks).jpg',
     'photography-studio-pack.jpg',

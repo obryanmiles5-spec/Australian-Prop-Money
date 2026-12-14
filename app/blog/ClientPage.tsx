@@ -5,69 +5,24 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, Clock, BookOpen, ChevronRight, X, Sparkles } from 'lucide-react';
 import { BLOG_POSTS, BlogPost } from '@/lib/products';
-import JsonLd from '@/components/JsonLd';
 
 
 export default function BlogPage() {
   const [activeArticle, setActiveArticle] = useState<BlogPost | null>(null);
 
-  const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-  const cleanBase = baseUrl.replace(/\/$/, '');
-
-  const blogSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Blog',
-    'name': 'Australian Prop Money Journals & Set Compliance Guides',
-    'description': 'Professional columns on film set design, lighting configurations, and Reserve Bank of Australia prop compliance.',
-    'publisher': {
-      '@type': 'Organization',
-      'name': 'Australian Prop Money'
-    },
-    'blogPost': BLOG_POSTS.map((post) => ({
-      '@type': 'BlogPosting',
-      'headline': post.title,
-      'description': post.excerpt,
-      'author': {
-        '@type': 'Organization',
-        'name': 'Australian Prop Money Specialist'
-      },
-      'url': `${cleanBase}/blog`
-    }))
-  };
-
-  const activePostSchema = activeArticle ? {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    'headline': activeArticle.title,
-    'description': activeArticle.excerpt,
-    'articleBody': activeArticle.content,
-    'author': {
-      '@type': 'Organization',
-      'name': 'Australian Prop Money Specialist'
-    },
-    'publisher': {
-      '@type': 'Organization',
-      'name': 'Australian Prop Money'
-    },
-    'mainEntityOfPage': {
-      '@type': 'WebPage',
-      '@id': `${cleanBase}/blog`
-    }
-  } : null;
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16 sm:space-y-24 animate-fade-in" id="blog-page-container">
-      <JsonLd schema={blogSchema} />
-      {activePostSchema && <JsonLd schema={activePostSchema} />}
       
       {/* Page Header */}
       <div className="space-y-4 text-center max-w-3xl mx-auto">
-        <span className="text-gold font-mono uppercase tracking-widest text-xs font-semibold block">Production Journals</span>
+        <span className="text-gold font-mono uppercase tracking-widest text-xs font-semibold block">
+          Prop Money Australia &bull; Prop Money Euro &bull; Prop Money UK
+        </span>
         <h1 className="font-serif font-bold text-3xl sm:text-4xl text-black tracking-tight">
-          Production Blog & Compliance Tutorials
+          Production Blog &amp; Compliance Tutorials
         </h1>
         <p className="text-xs sm:text-sm text-gray-500 max-w-2xl mx-auto leading-relaxed">
-          Read expert columns on film set decorating, lighting design for paper props, and regulatory updates from the Reserve Bank of Australia (RBA).
+          Read expert columns on film set decorating, lighting design for matte paper props, and regulatory updates covering <strong className="text-black font-semibold">Prop Money Australia</strong> (RBA), <strong className="text-black font-semibold">Prop Money Euro</strong> (ECB), and <strong className="text-black font-semibold">Prop Money UK</strong> (Bank of England).
         </p>
       </div>
 
@@ -79,28 +34,27 @@ export default function BlogPage() {
           <Link
             key={post.id}
             href={`/blog/${post.id}`}
-            className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+            className="h-full bg-white rounded-lg border border-gray-200/80 overflow-hidden shadow-2xs hover:shadow-md hover:border-gold transition-all duration-300 flex flex-col justify-between group cursor-pointer"
             id={`blog-card-${post.id}`}
           >
             <div>
-              {/* Cover Graphic Card */}
-              <div className="relative aspect-video bg-zinc-900 overflow-hidden flex items-center justify-center border-b border-zinc-800">
+              {/* Uniform 1:1 Square Cover Image */}
+              <div className="relative w-full aspect-square shrink-0 bg-[#f7f7f7] overflow-hidden flex items-center justify-center border-b border-gray-200/80">
                 {post.image ? (
-                  <Image 
-                    src={post.image} 
-                    alt={post.title} 
-                    fill 
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
                     loading="lazy"
                     decoding="async"
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover object-center w-full h-full group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                     referrerPolicy="no-referrer"
                   />
                 ) : (
                   <BookOpen className="w-8 h-8 text-gold opacity-50 group-hover:scale-110 transition-transform duration-300" />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10 pointer-events-none" />
-                <span className="absolute top-3 left-3 bg-black/85 backdrop-blur-xs text-gold text-[9px] uppercase font-bold tracking-widest px-2.5 py-1 rounded border border-gold/15 z-10">
+                <span className="absolute top-3 left-3 bg-white/95 text-black border border-gray-200 text-[9px] uppercase font-bold tracking-widest px-2.5 py-1 rounded shadow-2xs z-10">
                   {post.category}
                 </span>
               </div>
@@ -128,16 +82,15 @@ export default function BlogPage() {
               </div>
             </div>
 
-            {/* Read Button */}
+            {/* Read CTA */}
             <div className="p-6 pt-0">
-              <button
-                type="button"
-                className="text-xs font-bold uppercase tracking-widest text-black hover:text-gold flex items-center gap-1.5 transition-all group-hover:translate-x-1"
+              <span
+                className="text-xs font-bold uppercase tracking-widest text-black group-hover:text-gold flex items-center gap-1.5 transition-all group-hover:translate-x-1"
                 id={`btn-read-post-${post.id}`}
               >
                 Read Complete Journal
                 <ChevronRight className="w-4 h-4 text-gold" />
-              </button>
+              </span>
             </div>
           </Link>
         ))}

@@ -1,12 +1,13 @@
 import { Metadata } from 'next';
 import ClientPage from './ClientPage';
+import { getBaseUrl, getDefaultOgImage } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'Checkout | Australian Prop Money',
-  description: 'Securely complete your purchase of premium australian prop money and au prop money.',
+  title: 'Secure Checkout',
+  description: 'Complete your discreet requisition order for RBA, ECB, and Bank of England compliant Prop Money Australia, Euro, and UK studio stacks.',
   robots: {
     index: false,
     follow: false,
@@ -15,17 +16,25 @@ export const metadata: Metadata = {
     canonical: `${cleanBaseUrl}/checkout`,
   },
   openGraph: {
-    title: 'Checkout | Australian Prop Money',
-    description: 'Securely complete your purchase of premium australian prop money and au prop money.',
+    title: 'Secure Checkout | Australian Prop Money',
+    description: 'Complete your discreet requisition order for Prop Money Australia, Prop Money Euro, and Prop Money UK studio stacks.',
     url: `${cleanBaseUrl}/checkout`,
     type: 'website',
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: 'Australian Prop Money Checkout',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Checkout | Australian Prop Money',
-    description: 'Securely complete your purchase of premium australian prop money and au prop money.',
+    title: 'Secure Checkout | Australian Prop Money',
+    description: 'Complete your discreet studio requisition order with Australian Prop Money.',
+    images: [defaultOgImage],
   },
-
 };
 
 export default function Page() {

@@ -2,26 +2,36 @@ import React from 'react';
 import { RefreshCw, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
+import { getBaseUrl, getDefaultOgImage } from '@/lib/seo';
 
-const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-const cleanBaseUrl = baseUrl.replace(/\/$/, '');
+const cleanBaseUrl = getBaseUrl();
+const defaultOgImage = getDefaultOgImage();
 
 export const metadata: Metadata = {
-  title: 'Refund Policy | Australian Prop Money',
-  description: 'Read our refund and return policy for prop money au and prop australian money purchases.',
+  title: 'Refund & Return Policy',
+  description: 'Review our 14-day return and refund policy for unopened Prop Money Australia, Prop Money Euro, and Prop Money UK studio stacks and exchanges.',
   alternates: {
     canonical: `${cleanBaseUrl}/refund-policy`,
   },
   openGraph: {
-    title: 'Refund Policy | Australian Prop Money',
-    description: 'Read our refund and return policy for prop money au and prop australian money purchases.',
+    title: 'Refund & Return Policy | Australian Prop Money',
+    description: '14-day return and refund guidelines for unopened Prop Money Australia, Prop Money Euro, and Prop Money UK studio stacks.',
     url: `${cleanBaseUrl}/refund-policy`,
     type: 'website',
+    images: [
+      {
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: 'Australian Prop Money Refund & Return Policy',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Refund Policy | Australian Prop Money',
-    description: 'Read our refund and return policy for prop money au and prop australian money purchases.',
+    title: 'Refund & Return Policy | Australian Prop Money',
+    description: '14-day return and refund policy for unopened Prop Money Australia, Euro, and UK studio stacks.',
+    images: [defaultOgImage],
   },
 };
 
@@ -95,7 +105,7 @@ export default function RefundPolicyPage() {
           <ul className="space-y-2.5 pl-4 list-disc">
             <li><strong>• Broken Bands:</strong> Any prop money stack where the paper security band has been cut, broken, glued, or removed is strictly <strong>non-refundable</strong>.</li>
             <li><strong>• Distressed Props:</strong> Stacks or notes that show signs of creasing, corner folds, crumpling, wetness, or manual handling are ineligible for refunds.</li>
-            <li><strong>• Custom Aging Work:</strong> All custom-aging services (including burned edges, stained bills, or customized briefcases) are tailored to unique script requirements and are strictly <strong>final sale</strong>.</li>
+            <li><strong>• Custom Aging Work:</strong> All custom-aging services (including burned edges, stained bills, or customized bulk stacks) are tailored to unique script requirements and are strictly <strong>final sale</strong>.</li>
           </ul>
         </section>
 
