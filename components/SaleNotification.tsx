@@ -14,14 +14,14 @@ interface SaleItem {
 }
 
 const AustralianSales: SaleItem[] = [
-  { location: 'Sydney, NSW', product: 'Buy Counterfeit $50 AUD (Old Design) Stack', time: '2 minutes ago', qty: 2 },
-  { location: 'Melbourne, VIC', product: 'Buy Counterfeit $100 AUD (Old Design) Stack', time: '5 minutes ago', qty: 1 },
-  { location: 'Brisbane, QLD', product: 'Buy Counterfeit $20 AUD (Old Design) Stack', time: '12 minutes ago', qty: 3 },
-  { location: 'Adelaide, SA', product: 'Buy Counterfeit $50 AUD (Old Design) Stack', time: '21 minutes ago', qty: 1 },
-  { location: 'Perth, WA', product: 'Buy Counterfeit $100 AUD (Old Design) Stack', time: '34 minutes ago', qty: 4 },
-  { location: 'Gold Coast, QLD', product: 'Buy Counterfeit $10 AUD (Old Design) Stack', time: '41 minutes ago', qty: 2 },
-  { location: 'Newcastle, NSW', product: 'Buy Counterfeit $50 AUD (Old Design) Stack', time: '55 minutes ago', qty: 1 },
-  { location: 'Geelong, VIC', product: 'Buy Counterfeit $100 AUD (Old Design) Stack', time: '1 hour ago', qty: 2 },
+  { location: 'Sydney, NSW', product: '$50 AUD (Old Design) Prop Money Stack', time: '2 minutes ago', qty: 2 },
+  { location: 'Melbourne, VIC', product: '$100 AUD (New Series) Prop Money Stack', time: '5 minutes ago', qty: 1 },
+  { location: 'Brisbane, QLD', product: '€50 Euro Prop Money Studio Pack', time: '12 minutes ago', qty: 3 },
+  { location: 'Adelaide, SA', product: '$50 AUD (New Series) Prop Money Stack', time: '21 minutes ago', qty: 1 },
+  { location: 'Perth, WA', product: '$100 AUD (Old Design) Prop Money Stack', time: '34 minutes ago', qty: 4 },
+  { location: 'Gold Coast, QLD', product: '£50 UK Sterling Prop Money Pack', time: '41 minutes ago', qty: 2 },
+  { location: 'Newcastle, NSW', product: '$20 AUD (New Series) Prop Money Stack', time: '55 minutes ago', qty: 1 },
+  { location: 'Canberra, ACT', product: '€100 Euro Prop Money Studio Pack', time: '1 hour ago', qty: 2 },
 ];
 
 export default function SaleNotification() {
@@ -97,7 +97,7 @@ export default function SaleNotification() {
   if (!mounted || isDismissed || !currentSale) return null;
 
   return (
-    <div className="fixed bottom-6 left-6 z-[9999] pointer-events-none max-w-[340px] w-full px-4 sm:px-0" id="sale-notif-container">
+    <div className="fixed bottom-4 left-3 right-22 sm:bottom-6 sm:left-6 sm:right-auto z-[9998] pointer-events-none sm:w-[340px]" id="sale-notif-container">
       <AnimatePresence>
         {isVisible && (
           <motion.div

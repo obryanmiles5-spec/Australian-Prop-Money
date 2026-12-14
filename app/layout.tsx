@@ -239,15 +239,21 @@ const organizationSchema = {
   'alternateName': 'APM Prop Studios',
   'slogan': 'Prop Money Australia • Prop Money Euro • Prop Money UK',
   'description': 'Official studio supplier of Prop Money Australia, Prop Money Euro, and Prop Money UK for film, television, theatre, photography, and training.',
+  'foundingDate': '2021',
+  'areaServed': ['AU', 'GB', 'EU'],
   'knowsAbout': ['Prop Money Australia', 'Prop Money Euro', 'Prop Money UK'],
   'taxID': '50 181 247 291',
   'url': cleanBaseUrl,
-  'logo': `${cleanBaseUrl}/icon.svg`,
+  'logo': {
+    '@type': 'ImageObject',
+    'url': `${cleanBaseUrl}/icon.svg`
+  },
   'contactPoint': {
     '@type': 'ContactPoint',
     'telephone': '+61 480 802 872',
     'contactType': 'customer service',
     'email': 'info@australianpropmoney.org',
+    'areaServed': 'AU',
     'availableLanguage': 'en'
   },
   'sameAs': [
@@ -275,14 +281,18 @@ const websiteSchema = {
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['Store', 'LocalBusiness'],
   'name': 'Australian Prop Money',
   '@id': `${cleanBaseUrl}/#localbusiness`,
   'image': defaultOgImage,
+  'logo': `${cleanBaseUrl}/icon.svg`,
   'taxID': '50 181 247 291',
   'url': cleanBaseUrl,
   'telephone': '+61480802872',
+  'email': 'info@australianpropmoney.org',
   'priceRange': '$$',
+  'currenciesAccepted': 'AUD, EUR, GBP',
+  'paymentAccepted': 'Bank Transfer, PayID, Cryptocurrency',
   'address': {
     '@type': 'PostalAddress',
     'streetAddress': 'George Street',
@@ -296,6 +306,21 @@ const localBusinessSchema = {
     'latitude': -33.8688,
     'longitude': 151.2093
   },
+  'areaServed': [
+    { '@type': 'Country', 'name': 'Australia' },
+    { '@type': 'City', 'name': 'Sydney' },
+    { '@type': 'City', 'name': 'Melbourne' },
+    { '@type': 'City', 'name': 'Brisbane' },
+    { '@type': 'City', 'name': 'Perth' },
+    { '@type': 'City', 'name': 'Adelaide' },
+    { '@type': 'City', 'name': 'Canberra' },
+    { '@type': 'City', 'name': 'Gold Coast' }
+  ],
+  'sameAs': [
+    'https://www.facebook.com/australianpropmoney',
+    'https://www.instagram.com/australianpropmoney',
+    'https://tiktok.com/@australianpropmoney'
+  ],
   'openingHoursSpecification': {
     '@type': 'OpeningHoursSpecification',
     'dayOfWeek': [

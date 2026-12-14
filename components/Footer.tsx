@@ -185,7 +185,7 @@ export default function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="EMAIL ADDRESS"
-                    className="w-full min-h-[48px] bg-black/60 text-white text-xs px-3 py-2 focus:outline-none focus:bg-black/90 transition-all placeholder:text-gray-500"
+                    className="w-full min-h-[48px] bg-black/60 text-white text-base sm:text-xs px-3 py-2 focus:outline-none focus:bg-black/90 transition-all placeholder:text-gray-400"
                     id="input-footer-newsletter"
                     aria-label="Email address for newsletter"
                   />
@@ -209,22 +209,22 @@ export default function Footer() {
         </div>
 
         {/* Legal Disclaimer Box */}
-        <div className="bg-[#1A1A1A] px-2.5 py-1.5 rounded-lg border border-white/5 text-[9px] text-gray-500 leading-snug text-center font-serif italic mb-2">
+        <div className="bg-[#1A1A1A] px-2.5 py-1.5 rounded-lg border border-white/5 text-[10px] text-gray-400 leading-snug text-center font-serif italic mb-2">
           &quot;All products sold on this website are replica prop items intended exclusively for film production, television, theatre, photography, training, educational and novelty purposes. They are not legal tender and must not be used for any unlawful or fraudulent activity.&quot;
         </div>
 
         {/* SEO Text Box */}
-        <div className="text-[8.5px] text-gray-600 leading-snug text-center mb-2 max-w-4xl mx-auto px-4">
-          Looking for the best australian prop money? Whether you need prop money australia, prop bundles of money australia, prop money euro, or prop money uk—or are just wondering where to buy australian prop money—we are your #1 source. We supply high quality prop money, fake australian money prop, fake money props, aus prop money, realistic Euro banknotes, and UK Sterling studio notes to top film and television sets. All our movie prop money australia, prop money euro, and prop money uk is legally compliant and designed strictly for cameras. If you want to buy prop money near me securely, order today for fast AU delivery.
+        <div className="text-[10px] text-gray-400 leading-snug text-center mb-2 max-w-4xl mx-auto px-4">
+          Looking for the best australian prop money? Whether you need prop money australia, prop bundles of money australia, prop money euro, or prop money uk—or are just wondering where to buy australian prop money—we are your #1 source across Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra, and Gold Coast. We supply high quality prop money, fake australian money prop, fake money props, aus prop money, realistic Euro banknotes, and UK Sterling studio notes to top film and television sets. All our movie prop money australia, prop money euro, and prop money uk is legally compliant and designed strictly for cameras. Order today for fast AU delivery.
         </div>
 
         {/* Copy & Fineprint */}
-        <div className="pt-2 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[10px] text-gray-500">
-          <p>© 2026 Australian Prop Money. All rights reserved.</p>
-          <div className="flex gap-3 uppercase tracking-wider text-[9px]">
-            <Link href="/privacy-policy" className="hover:text-gold transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-gold transition-colors">Terms of Use</Link>
-            <a href="https://tiktok.com/@australianpropmoney" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">TikTok</a>
+        <div className="pt-2 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[11px] text-gray-400">
+          <p>© 2026 Australian Prop Money. Sydney, NSW Australia. All rights reserved.</p>
+          <div className="flex gap-3 uppercase tracking-wider text-[10px]">
+            <Link href="/privacy-policy" className="hover:text-gold transition-colors py-1">Privacy</Link>
+            <Link href="/terms" className="hover:text-gold transition-colors py-1">Terms of Use</Link>
+            <a href="https://tiktok.com/@australianpropmoney" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors py-1">TikTok</a>
           </div>
         </div>
 

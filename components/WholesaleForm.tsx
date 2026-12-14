@@ -218,19 +218,19 @@ export default function WholesaleForm() {
                       placeholder="e.g. Heist at Bondi, Season 3, Commercial Shoot"
                       value={formData.productionTitle}
                       onChange={handleInputChange}
-                      className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0" 
+                      className="w-full border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0" 
                       id="input-wholesale-title"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Production Type *</label>
+                      <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Production Type *</label>
                       <select 
                         name="productionType"
                         value={formData.productionType}
                         onChange={handleInputChange}
-                        className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold"
+                        className="w-full border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold"
                         id="select-wholesale-type"
                       >
                         <option>Feature Film</option>
@@ -245,14 +245,14 @@ export default function WholesaleForm() {
                     </div>
 
                     <div>
-                      <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Estimated Shoot Date *</label>
+                      <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Estimated Shoot Date *</label>
                       <input 
                         type="date" 
                         name="shootDate" 
                         required
                         value={formData.shootDate}
                         onChange={handleInputChange}
-                        className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold" 
+                        className="w-full border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold" 
                         id="input-wholesale-date"
                       />
                     </div>
@@ -282,8 +282,8 @@ export default function WholesaleForm() {
 
                 <div className="space-y-4">
                   <div>
-                    <label className="text-[10px] uppercase font-bold text-gray-500 block mb-2">Estimated Prop Volume Required *</label>
-                    <div className="grid grid-cols-2 gap-3 text-xs">
+                    <label className="text-[10px] uppercase font-bold text-gray-600 block mb-2">Estimated Prop Volume Required *</label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       {[
                         { val: 'under-10-stacks', label: 'Under 10 Stacks' },
                         { val: '10-50-stacks', label: '10 to 50 Stacks' },
@@ -342,7 +342,7 @@ export default function WholesaleForm() {
                       name="distressing"
                       value={formData.distressing}
                       onChange={handleInputChange}
-                      className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold"
+                      className="w-full border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold"
                       id="select-wholesale-distressing"
                     >
                       <option>Crisp & Banded (Brand New Stacks)</option>
@@ -386,33 +386,33 @@ export default function WholesaleForm() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Full Name *</label>
+                      <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Full Name *</label>
                       <input 
                         type="text" 
                         name="fullName" 
                         required
                         value={formData.fullName}
                         onChange={handleInputChange}
-                        className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0" 
+                        className="w-full border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0" 
                         id="input-wholesale-fullname"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Professional Email *</label>
+                      <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Professional Email *</label>
                       <input 
                         type="email" 
                         name="email" 
                         required
                         value={formData.email}
                         onChange={handleInputChange}
-                        className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0" 
+                        className="w-full border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0" 
                         id="input-wholesale-email"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Phone Number *</label>
+                    <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Phone Number *</label>
                     <input 
                       type="tel" 
                       name="phone" 
@@ -420,20 +420,20 @@ export default function WholesaleForm() {
                       placeholder="e.g. 0400 000 000"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0" 
+                      className="w-full border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0" 
                       id="input-wholesale-phone"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Special Instructions / Brief Description of Scene Needs</label>
+                    <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Special Instructions / Brief Description of Scene Needs</label>
                     <textarea 
                       name="specialInstructions"
                       rows={3}
                       placeholder="e.g. We require a bank vault scene with 40 stacks of $100 notes. Stacks must look freshly minted. Deliver to Sydney film studio."
                       value={formData.specialInstructions}
                       onChange={handleInputChange}
-                      className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold"
+                      className="w-full border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold"
                       id="textarea-wholesale-instructions"
                     />
                   </div>

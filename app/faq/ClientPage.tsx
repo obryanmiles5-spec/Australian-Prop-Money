@@ -54,7 +54,7 @@ export default function FAQPage() {
               setActiveCategory(cat.id);
               setActiveFaq(null); // Close active question on change
             }}
-            className={`px-4 py-2 rounded-xl text-xs uppercase tracking-widest font-bold transition-all ${
+            className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs uppercase tracking-widest font-bold transition-all cursor-pointer ${
               activeCategory === cat.id
                 ? 'bg-black text-white'
                 : 'bg-gray-50 hover:bg-gray-100 text-gray-600 border border-gray-200/50'
@@ -127,34 +127,32 @@ export default function FAQPage() {
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-sm mx-auto">
-          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-            <Link 
-              href="/contact" 
-              className="bg-gold hover:bg-gold-dark text-black py-3 px-5 rounded-lg text-xs uppercase tracking-widest font-bold transition-all text-center flex-1"
-              id="faq-cta-contact"
-            >
-              Contact Prop Masters
-            </Link>
-            <a 
-              href={`https://wa.me/${cleanWhatsAppNumber('61480802872')}`} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="bg-white/5 hover:bg-white/10 text-white border border-white/15 py-3 px-5 rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-1.5 flex-1"
-              id="faq-cta-whatsapp"
-            >
-              <SiWhatsapp title="" aria-hidden="true" color="currentColor" size={16} className="text-[#25D366] shrink-0" />
-              WhatsApp: +61 480 802 872
-            </a>
-            <a 
-              href="tel:+61480802872"
-              className="bg-white/5 hover:bg-white/10 text-white border border-white/15 py-3 px-5 rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-1.5 flex-1"
-              id="faq-cta-call"
-            >
-              <Phone className="w-4 h-4 text-gold" />
-              Call: +61 480 802 872
-            </a>
-          </div>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-2xl mx-auto">
+          <Link 
+            href="/contact" 
+            className="bg-gold hover:bg-gold-dark text-black py-3 px-5 min-h-[48px] rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center text-center flex-1 whitespace-nowrap"
+            id="faq-cta-contact"
+          >
+            Contact Prop Masters
+          </Link>
+          <a 
+            href={`https://wa.me/${cleanWhatsAppNumber('61480802872')}`} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="bg-white/5 hover:bg-white/10 text-white border border-white/15 py-3 px-5 min-h-[48px] rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-1.5 flex-1 whitespace-nowrap"
+            id="faq-cta-whatsapp"
+          >
+            <SiWhatsapp title="" aria-hidden="true" color="currentColor" size={16} className="text-[#25D366] shrink-0" />
+            WhatsApp Support
+          </a>
+          <a 
+            href="tel:+61480802872"
+            className="bg-white/5 hover:bg-white/10 text-white border border-white/15 py-3 px-5 min-h-[48px] rounded-lg text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-1.5 flex-1 whitespace-nowrap"
+            id="faq-cta-call"
+          >
+            <Phone className="w-4 h-4 text-gold shrink-0" />
+            Call +61 480 802 872
+          </a>
         </div>
       </div>
 

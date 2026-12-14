@@ -585,13 +585,13 @@ export const CATEGORIES: { id: string; name: string; description: string; image?
     id: 'prop-money-australia',
     name: 'Prop Money Australia',
     description: 'Shop camera-ready Prop Money Australia ($10–$100 AUD old and new series) crafted on non-glare matte paper under Reserve Bank of Australia guidelines for film and Screen Australia-calibre shoots.',
-    image: 'https://drive.google.com/thumbnail?id=18Lkpjp0VSgrZ2CHuB0Yo_gK-1pHbP-hU&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/18Lkpjp0VSgrZ2CHuB0Yo_gK-1pHbP-hU=w1000'
   },
   {
     id: 'prop-money-euro',
     name: 'Prop Money Euro',
     description: 'Order realistic Prop Money Euro (€10–€200 studio banknotes) printed on non-reflective matte paper aligned with European Central Bank standards for international cinema and IMDb-featured dramas.',
-    image: 'https://drive.google.com/thumbnail?id=1Ul3p4gB5lgf9blLh-oum3bm3VjFj1EL0&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1Ul3p4gB5lgf9blLh-oum3bm3VjFj1EL0=w1000'
   },
   {
     id: 'prop-money-uk',
@@ -628,7 +628,7 @@ From **fake notes australia** for indie films to a massive **1000 fake money** s
     date: '2026-08-25',
     category: 'Compliance',
     readTime: '6 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
 
   {
@@ -652,7 +652,7 @@ For fast, private dispatch across Sydney, Melbourne, Brisbane, and beyond, our s
     date: '2026-07-15',
     category: 'Production',
     readTime: '4 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'legality-of-prop-money-australia-crimes-currency-act-1981-explained',
@@ -675,7 +675,7 @@ Keep your shoot safe and secure. Learn more about our compliance standards or br
     date: '2026-07-14',
     category: 'Legal',
     readTime: '6 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'real-polymer-vs-matte-prop-money-keeping-film-sets-flare-free',
@@ -699,7 +699,7 @@ For professional results on your next television commercial or feature drama, ex
     date: '2026-07-13',
     category: 'Production',
     readTime: '5 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'how-to-style-high-stakes-heist-scenes-bulk-cash-stacks',
@@ -720,7 +720,7 @@ Want to achieve a massive visual scale for your heist? Request a [wholesale prod
     date: '2026-07-12',
     category: 'Tutorial',
     readTime: '5 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'guide-to-rba-compliant-disclaimers-on-replica-australian-banknotes',
@@ -742,7 +742,7 @@ Ensure compliance on your next shoot. Browse our certified [Prop Money Australia
     date: '2026-07-11',
     category: 'Legal',
     readTime: '4 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'how-prop-masters-manage-and-age-movie-money-vintage-grit',
@@ -764,7 +764,7 @@ Get started on your gritty indie project with our [Prop Money Australia](/shop/p
     date: '2026-07-09',
     category: 'Tutorial',
     readTime: '5 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'setting-up-realistic-bank-vault-scene-indie-budget',
@@ -787,7 +787,7 @@ Pair bulk stacks with individual old- and new-design Australian notes to add dep
     date: '2026-07-08',
     category: 'Production',
     readTime: '5 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'how-to-make-prop-money-look-and-feel-real',
@@ -809,7 +809,7 @@ When you buy fake australian money props from us, you're getting double-sided, m
     date: '2026-08-01',
     category: 'Tutorial',
     readTime: '4 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'is-prop-money-illegal-australia-laws',
@@ -829,7 +829,7 @@ If you are looking for where to buy australian prop money safely, explore our [d
     date: '2026-08-05',
     category: 'Legal',
     readTime: '5 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'is-prop-money-legal-in-australia-rba-reproduction-rules',
@@ -854,7 +854,7 @@ Whether you need a [$100 AUD new series prop stack](/product/100-aud-new-prop-mo
     date: '2026-08-10',
     category: 'Legal',
     readTime: '6 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'where-to-buy-prop-money-in-australia-delivery-guide',
@@ -876,7 +876,7 @@ Choose between full-print double-sided stacks like our [$100 AUD Old Design](/pr
     date: '2026-08-15',
     category: 'Production',
     readTime: '5 min read',
-    image: 'https://drive.google.com/thumbnail?id=1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR&sz=w1000'
+    image: 'https://lh3.googleusercontent.com/d/1KjvH98mJVQDUJKvTGL6O-Bl6xaggGuRR=w1000'
   },
   {
     id: 'prop-money-euro-guide-ecb-compliance-film-production',

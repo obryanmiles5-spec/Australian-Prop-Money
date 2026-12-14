@@ -27,11 +27,11 @@ export default function WhatsAppChat() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9999] flex flex-col items-end pointer-events-none" id="whatsapp-widget-container">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9999] flex flex-col items-end pointer-events-none" id="whatsapp-widget-container">
       {/* Expanded Chat Box */}
       {isOpen && (
         <div
-          className="w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden mb-4 pointer-events-auto transition-all duration-200"
+          className="w-[calc(100vw-2rem)] sm:w-96 max-w-96 bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden mb-4 pointer-events-auto transition-all duration-200"
           id="whatsapp-chat-box"
         >
           {/* Header */}
@@ -75,7 +75,7 @@ export default function WhatsAppChat() {
               onChange={(e) => setMessageText(e.target.value)}
               placeholder="Type your message..."
               rows={2}
-              className="w-full border border-gray-200 p-3 rounded-xl text-xs text-gray-800 focus:outline-[#075e54] focus:ring-0 resize-none font-sans"
+              className="w-full border border-gray-200 p-3 rounded-xl text-base sm:text-xs text-gray-800 focus:outline-[#075e54] focus:ring-0 resize-none font-sans"
               id="whatsapp-message-input"
             />
             <div className="flex gap-2">

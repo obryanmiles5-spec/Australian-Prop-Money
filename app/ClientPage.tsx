@@ -74,7 +74,7 @@ export default function HomePage() {
       {/* FEATURED PRODUCTS SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="featured-products">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="text-gold text-xs font-bold uppercase tracking-[0.4em] block mb-4">Set Favorites</span>
+          <span className="text-gold-accessible text-xs font-bold uppercase tracking-[0.4em] block mb-4">Set Favorites</span>
           <h2 className="text-3xl font-light text-black tracking-tight animate-fade-in" style={{ fontFamily: 'Georgia, serif' }}>Featured Prop Collections</h2>
           <div className="w-12 h-[1px] bg-gold mx-auto mt-6 mb-4"></div>
           <p className="text-xs text-gray-500 leading-relaxed font-sans max-w-md mx-auto">
@@ -107,7 +107,7 @@ export default function HomePage() {
       {/* PROP CATEGORIES SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="prop-categories">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-gold text-xs font-bold uppercase tracking-[0.4em] block mb-4">Browse Collection</span>
+          <span className="text-gold-accessible text-xs font-bold uppercase tracking-[0.4em] block mb-4">Browse Collection</span>
           <h2 className="text-3xl font-light text-black tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>Prop Categories</h2>
           <div className="w-12 h-[1px] bg-gold mx-auto mt-6 mb-4"></div>
           <p className="text-xs text-gray-500 leading-relaxed font-sans max-w-md mx-auto">
@@ -122,7 +122,7 @@ export default function HomePage() {
               title: 'Prop Money Australia',
               cta: 'Shop Prop Money Australia',
               icon: Sparkles,
-              image: 'https://drive.google.com/thumbnail?id=18Lkpjp0VSgrZ2CHuB0Yo_gK-1pHbP-hU&sz=w1000',
+              image: 'https://lh3.googleusercontent.com/d/18Lkpjp0VSgrZ2CHuB0Yo_gK-1pHbP-hU=w1000',
               label: 'AUD Series'
             },
             {
@@ -130,7 +130,7 @@ export default function HomePage() {
               title: 'Prop Money Euro',
               cta: 'Browse Prop Money Euro',
               icon: Globe,
-              image: 'https://drive.google.com/thumbnail?id=1Ul3p4gB5lgf9blLh-oum3bm3VjFj1EL0&sz=w1000',
+              image: 'https://lh3.googleusercontent.com/d/1Ul3p4gB5lgf9blLh-oum3bm3VjFj1EL0=w1000',
               label: '€20 Euro Series'
             },
             {
@@ -174,7 +174,7 @@ export default function HomePage() {
                 <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between bg-white">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] uppercase font-bold tracking-widest text-gold font-mono">
+                      <span className="text-[11px] uppercase font-bold tracking-widest text-gold-accessible font-mono">
                         {cat.label}
                       </span>
                       <div className="w-8 h-8 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-center text-zinc-500 group-hover:text-gold group-hover:border-gold/30 transition-colors">
@@ -288,7 +288,7 @@ export default function HomePage() {
       <section className="relative bg-white py-20 sm:py-28 border-y border-gray-200 text-black overflow-hidden" id="how-it-works">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <span className="text-gold text-xs font-bold uppercase tracking-[0.4em] block">The Process</span>
+            <span className="text-gold-accessible text-xs font-bold uppercase tracking-[0.4em] block">The Process</span>
             <h2 className="text-3xl sm:text-4xl font-light text-black tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>
               From Press to Production
             </h2>
@@ -388,7 +388,7 @@ export default function HomePage() {
       <section className="bg-white py-20 sm:py-28 text-black border-y border-gray-200" id="production-reviews">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <span className="text-gold text-xs font-bold uppercase tracking-[0.4em] block">Verified Set Reports</span>
+            <span className="text-gold-accessible text-xs font-bold uppercase tracking-[0.4em] block">Verified Set Reports</span>
             <h2 className="text-3xl sm:text-4xl font-light text-black tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>
               Trusted by Prop Masters
             </h2>
@@ -406,7 +406,7 @@ export default function HomePage() {
       {/* SECTION 8: HOMEPAGE FAQS */}
       <section className="max-w-4xl mx-auto px-6 sm:px-12 lg:px-16" id="homepage-faqs">
         <div className="text-center space-y-4 mb-12">
-          <span className="text-gold text-xs font-bold uppercase tracking-[0.4em] block">Legal & Buying Guide</span>
+          <span className="text-gold-accessible text-xs font-bold uppercase tracking-[0.4em] block">Legal & Buying Guide</span>
           <h2 className="text-3xl font-light text-black tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>
             Frequently Asked Questions
           </h2>
@@ -456,7 +456,7 @@ export default function HomePage() {
       <section className="bg-zinc-50/70 py-16 sm:py-24 border-t border-gray-200" id="seo-knowledge-hub">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-gold text-xs font-mono font-bold uppercase tracking-[0.3em] block">
+            <span className="text-gold-accessible text-xs font-mono font-bold uppercase tracking-[0.3em] block">
               Official Australian Currency Replica Authority
             </span>
             <h2 className="text-2xl sm:text-4xl font-light text-black tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>

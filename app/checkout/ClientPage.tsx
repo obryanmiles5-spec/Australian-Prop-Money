@@ -537,26 +537,26 @@ Please confirm receipt of this order and reply with tracking details once transf
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">First Name *</label>
+              <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">First Name *</label>
               <input
                 type="text"
                 name="firstName"
                 value={form.firstName}
                 onChange={handleInputChange}
-                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black font-sans"
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black font-sans"
                 required
                 placeholder="Sarah"
                 id="billing-firstName"
               />
             </div>
             <div>
-              <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Last Name *</label>
+              <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Last Name *</label>
               <input
                 type="text"
                 name="lastName"
                 value={form.lastName}
                 onChange={handleInputChange}
-                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black font-sans"
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black font-sans"
                 required
                 placeholder="Garrity"
                 id="billing-lastName"
@@ -565,38 +565,38 @@ Please confirm receipt of this order and reply with tracking details once transf
           </div>
 
           <div className="text-xs">
-            <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Production Agency / Creative Studio (Optional)</label>
+            <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Production Agency / Creative Studio (Optional)</label>
             <input
               type="text"
               name="productionName"
               value={form.productionName}
               onChange={handleInputChange}
-              className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black"
+              className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black"
               placeholder="Crimson Horizon Films Ltd"
               id="billing-productionName"
             />
           </div>
 
           <div className="text-xs">
-            <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Country / Region</label>
+            <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Country / Region</label>
             <input
               type="text"
               value="Australia (Fixed Dispatch Limits)"
               disabled
-              className="w-full bg-gray-50 border border-gray-100 p-3 rounded-xl text-gray-400 font-semibold font-sans cursor-not-allowed"
+              className="w-full bg-gray-50 border border-gray-100 p-3 rounded-xl text-base sm:text-xs text-gray-500 font-semibold font-sans cursor-not-allowed"
               id="billing-country"
             />
           </div>
 
           <div className="space-y-3 text-xs">
-            <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Street Address *</label>
+            <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Street Address *</label>
             <input
               type="text"
               name="addressLine1"
               value={form.addressLine1}
               onChange={handleInputChange}
               placeholder="House number and street name"
-              className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black"
+              className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black"
               required
               id="billing-addressLine1"
             />
@@ -606,47 +606,47 @@ Please confirm receipt of this order and reply with tracking details once transf
               value={form.addressLine2}
               onChange={handleInputChange}
               placeholder="Apartment, suite, unit, production floor, etc. (Optional)"
-              className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black"
+              className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black"
               id="billing-addressLine2"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
-              <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Suburb / City *</label>
+              <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Suburb / City *</label>
               <input
                 type="text"
                 name="city"
                 value={form.city}
                 onChange={handleInputChange}
-                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black"
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black"
                 required
                 placeholder="Sydney"
                 id="billing-city"
               />
             </div>
             <div>
-              <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">State *</label>
+              <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">State *</label>
               <input
                 type="text"
                 name="state"
                 value={form.state}
                 onChange={handleInputChange}
                 placeholder="NSW"
-                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black"
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black"
                 required
                 id="billing-state"
               />
             </div>
             <div>
-              <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Postcode *</label>
+              <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Postcode *</label>
               <input
                 type="text"
                 name="postcode"
                 value={form.postcode}
                 onChange={handleInputChange}
                 placeholder="2000"
-                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black"
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black"
                 required
                 id="billing-postcode"
               />
@@ -655,27 +655,27 @@ Please confirm receipt of this order and reply with tracking details once transf
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Phone Number *</label>
+              <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Phone Number *</label>
               <input
                 type="tel"
                 name="phone"
                 value={form.phone}
                 onChange={handleInputChange}
                 placeholder="e.g. 0400 123 456"
-                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black font-mono"
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black font-mono"
                 required
                 id="billing-phone"
               />
             </div>
             <div>
-              <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Email Address *</label>
+              <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Email Address *</label>
               <input
                 type="email"
                 name="email"
                 value={form.email}
                 onChange={handleInputChange}
                 placeholder="sarah@crimsonfilms.com"
-                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black font-sans"
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black font-sans"
                 required
                 id="billing-email"
               />
@@ -683,14 +683,14 @@ Please confirm receipt of this order and reply with tracking details once transf
           </div>
 
           <div className="text-xs">
-            <label className="text-[10px] uppercase font-bold text-gray-500 block mb-1">Special Order Notes (Optional)</label>
+            <label className="text-[10px] uppercase font-bold text-gray-600 block mb-1">Special Order Notes (Optional)</label>
             <textarea
               name="specialNotes"
               value={form.specialNotes}
               onChange={handleInputChange}
               rows={3}
               placeholder="Add specific instructions for courier, e.g. 'Leave with prop office', 'Incorporate heavily weathered edges if possible'..."
-              className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-black leading-relaxed"
+              className="w-full bg-white border border-gray-200 p-3 rounded-xl focus:outline-gold focus:ring-0 text-base sm:text-xs text-black leading-relaxed"
               id="billing-notes"
             />
           </div>

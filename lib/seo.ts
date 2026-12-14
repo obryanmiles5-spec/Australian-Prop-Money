@@ -2,7 +2,10 @@ export const SITE_NAME = 'Australian Prop Money';
 export const DEFAULT_BASE_URL = 'https://www.australianpropmoney.org';
 
 export function getBaseUrl(): string {
-  const raw = process.env.APP_URL || DEFAULT_BASE_URL;
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    process.env.APP_URL?.trim() ||
+    DEFAULT_BASE_URL;
   return raw.replace(/\/$/, '');
 }
 

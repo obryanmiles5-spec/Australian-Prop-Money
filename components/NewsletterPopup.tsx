@@ -113,7 +113,7 @@ export default function NewsletterPopup() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your crew email address..."
-                  className="w-full bg-gray-50 border border-gray-200/80 pl-10 pr-4 py-3 rounded-xl focus:outline-gold focus:bg-white text-black text-xs font-sans"
+                  className="w-full bg-gray-50 border border-gray-200/80 pl-10 pr-4 py-3 rounded-xl focus:outline-gold focus:bg-white text-black text-base sm:text-xs font-sans"
                   required
                   id="newsletter-email-input"
                   aria-label="Email address for introductory discount"

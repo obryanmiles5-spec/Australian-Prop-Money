@@ -170,7 +170,7 @@ export default function ShopPage({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search prop notes..."
-              className="w-full bg-white text-xs pl-10 pr-4 py-3 min-h-[48px] border border-gray-200 rounded-xl focus:outline-gold focus:ring-0 text-black placeholder-gray-400"
+              className="w-full bg-white text-base sm:text-xs pl-10 pr-4 py-3 min-h-[48px] border border-gray-200 rounded-xl focus:outline-gold focus:ring-0 text-black placeholder-gray-400"
               id="shop-search-input"
             />
             <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -187,7 +187,7 @@ export default function ShopPage({
               id="denom-select"
               value={selectedDenom}
               onChange={(e) => setSelectedDenom(e.target.value)}
-              className="w-full bg-white border border-gray-200 rounded-xl py-3 px-3 min-h-[48px] text-xs text-black focus:outline-gold"
+              className="w-full bg-white border border-gray-200 rounded-xl py-3 px-3 min-h-[48px] text-base sm:text-xs text-black focus:outline-gold"
             >
               <option value="all">All Denominations</option>
               <option value="500">€500 Notes</option>
@@ -207,7 +207,7 @@ export default function ShopPage({
               id="price-range-select"
               value={selectedPriceRange}
               onChange={(e) => setSelectedPriceRange(e.target.value)}
-              className="w-full bg-white border border-gray-200 rounded-xl py-3 px-3 min-h-[48px] text-xs text-black focus:outline-gold"
+              className="w-full bg-white border border-gray-200 rounded-xl py-3 px-3 min-h-[48px] text-base sm:text-xs text-black focus:outline-gold"
             >
               <option value="all">All Prices</option>
               <option value="under-60">Under AUD $60</option>
@@ -223,7 +223,7 @@ export default function ShopPage({
               id="sort-by-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="w-full bg-white border border-gray-200 rounded-xl py-3 px-3 min-h-[48px] text-xs text-black focus:outline-gold"
+              className="w-full bg-white border border-gray-200 rounded-xl py-3 px-3 min-h-[48px] text-base sm:text-xs text-black focus:outline-gold"
             >
               <option value="default">Featured & Suggested</option>
               <option value="price-asc">Price: Low to High</option>

@@ -212,7 +212,7 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={handleInputChange}
-                    className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0 text-black" 
+                    className="w-full min-h-[48px] border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0 text-black" 
                     id="input-contact-name"
                   />
                 </div>
@@ -224,7 +224,7 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0 text-black" 
+                    className="w-full min-h-[48px] border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0 text-black" 
                     id="input-contact-email"
                   />
                 </div>
@@ -239,7 +239,7 @@ export default function ContactPage() {
                     placeholder="e.g. 0400 000 000"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0 text-black" 
+                    className="w-full min-h-[48px] border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold focus:ring-0 text-black" 
                     id="input-contact-phone"
                   />
                 </div>
@@ -249,7 +249,7 @@ export default function ContactPage() {
                     name="subject"
                     value={formData.subject}
                     onChange={handleInputChange}
-                    className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold text-black"
+                    className="w-full min-h-[48px] border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold text-black"
                     id="select-contact-subject"
                   >
                     <option>General Inquiry</option>
@@ -273,7 +273,7 @@ export default function ContactPage() {
                   placeholder="Tell us about your production layout requirements, shoot timeline, or specific questions..."
                   value={formData.message}
                   onChange={handleInputChange}
-                  className="w-full border p-3 text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold text-black"
+                  className="w-full border p-3 text-base sm:text-sm rounded-lg bg-gray-50 focus:bg-white focus:outline-gold text-black"
                   id="textarea-contact-message"
                 />
               </div>

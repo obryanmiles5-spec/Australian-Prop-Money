@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { getBaseUrl } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.APP_URL || 'https://www.australianpropmoney.org';
-  const cleanBase = baseUrl.replace(/\/$/, '');
+  const cleanBase = getBaseUrl();
 
   return {
     rules: [
