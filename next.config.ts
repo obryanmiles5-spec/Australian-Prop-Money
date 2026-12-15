@@ -219,7 +219,10 @@ export default function createNextConfig(phase: string): NextConfig {
       ];
     },
     images: {
-      formats: ['image/webp'],
+      // Serve pre-optimized static assets directly from /images/* so Vercel
+      // deployments never fail with 402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED
+      // when Image Optimization quota is exhausted.
+      unoptimized: true,
       remotePatterns: [
         {
           protocol: 'https',
